@@ -3,6 +3,33 @@
   "retention_days": 60,
   "notifications": [
     {
+      "id": "broken-link-conference-conference-2501021-url-https-idv-sinica-edu-tw-ma-16e91dcbee",
+      "key": "broken-link:conference:conference-2501021:url:https://idv.sinica.edu.tw/mathas/202501SCV/index.html",
+      "type": "broken_link",
+      "title": "外部連結失效：Nevanlinna 理論、雙曲性與算術動力系統導論",
+      "message": "url 回傳 HTTP 404：https://idv.sinica.edu.tw/mathas/202501SCV/index.html",
+      "created_at": "2026-12-01T06:48:01.126275Z",
+      "updated_at": "2026-12-01T06:48:01.126306Z",
+      "starred": false,
+      "read": false,
+      "status": "open",
+      "source_url": "https://idv.sinica.edu.tw/mathas/202501SCV/index.html",
+      "payload": {
+        "url": "https://idv.sinica.edu.tw/mathas/202501SCV/index.html",
+        "target_type": "conference",
+        "entry_id": "conference-2501021",
+        "field": "url",
+        "label": "Nevanlinna 理論、雙曲性與算術動力系統導論",
+        "http_status": 404
+      },
+      "actions": [
+        {
+          "id": "edit",
+          "label": "前往修改"
+        }
+      ]
+    },
+    {
       "id": "contact-b6e5ac87-d870-46b9-aea1-b7617fa9337b-1f3adb43c5",
       "key": "contact:b6e5ac87-d870-46b9-aea1-b7617fa9337b",
       "type": "contact",
