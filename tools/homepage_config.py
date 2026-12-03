@@ -139,6 +139,10 @@ def activity_visible_on_activities(item: dict[str, Any], today: date) -> bool:
     """Date when a scheduled item first enters the public Activities page."""
     kind = str(item.get("type") or "")
     start = str(item.get("start_date") or "")
+    if kind == "conference":
+        # Future conferences are not public Activities, even when the
+        # homepage's Upcoming selection omits them. Keep undated records.
+        return not start or start <= today.isoformat()
     if kind in {"organization", "visit"}:
         return bool(start and start <= today.isoformat())
     if kind == "talk":

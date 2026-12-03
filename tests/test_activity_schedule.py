@@ -58,6 +58,45 @@ class ActivityScheduleTests(unittest.TestCase):
             ["visit", "conference"],
         )
 
+    def test_unselected_conference_stays_off_activities_before_start(self) -> None:
+        extra = {
+            "id": "later-conference",
+            "type": "conference",
+            "start_date": "2027-02-01",
+            "end_date": "2027-02-03",
+            "title": {"en": "Later conference", "zh": "稍後的會議"},
+        }
+        self.items.append(extra)
+        before = date(2027, 1, 8)
+        for config in (
+            {"mode": "soonest", "limit": 1, "selected_ids": []},
+            {"mode": "manual", "limit": 5, "selected_ids": ["conference"]},
+        ):
+            with self.subTest(config=config):
+                self.data["settings"]["homepage"]["activities"] = config
+                self.assertNotIn(extra, homepage_activities(self.data, before))
+                self.assertNotIn(extra["id"], self.visible_ids(before))
+
+        # A conference not selected for Home may appear once it starts.
+        self.assertNotIn(extra["id"], self.visible_ids(date(2027, 1, 31)))
+        self.assertIn(extra["id"], self.visible_ids(date(2027, 2, 1)))
+        self.assertIn(extra["id"], self.visible_ids(date(2027, 2, 4)))
+
+        # Legacy entries without a date keep their previous visibility.
+        extra.pop("start_date")
+        extra.pop("end_date")
+        self.assertIn(extra["id"], self.visible_ids(before))
+
+    def test_homepage_conference_moves_to_activities_after_ending(self) -> None:
+        conference = self.items[3]
+        for today in (date(2027, 1, 8), date(2027, 1, 11), date(2027, 1, 14)):
+            with self.subTest(today=today):
+                self.assertIn(conference, homepage_activities(self.data, today))
+                self.assertNotIn(conference["id"], self.visible_ids(today))
+        after = date(2027, 1, 15)
+        self.assertNotIn(conference, homepage_activities(self.data, after))
+        self.assertIn(conference["id"], self.visible_ids(after))
+
     def test_visit_badge_is_localized_and_expires_after_end_date(self) -> None:
         visit = self.items[2]
         for today in (date(2027, 1, 11), date(2027, 1, 14)):
