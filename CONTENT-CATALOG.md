@@ -86,6 +86,7 @@
 | conference | The 62nd TMS Annual Meeting | 中華民國數學會第 62 屆年會 | `conference-2701181` |
 | conference | East Asia Core Doctoral Forum on Mathematics 2027 | 2027 東亞數學博士生論壇 | `conference-2701111` |
 | conference | The 12th POSTECH PMI NCTS Joint Workshop on Number Theory | 第 12 屆 POSTECH PMI NCTS 數論聯合研討會 | `conference-2612281` |
+| conference | NCTS Mini-Workshop on Arithmetic and Representation Theory | NCTS 算術與表現論小型研討會 | `conference-2612241` |
 | conference | The 2nd Multiple Eisenstein Series Research Meeting | 第二屆多重 Eisenstein 級數研究會 | `conference-2611081` |
 | conference | The 73rd Kansai Multiple Zeta Workshop | 第 73 回關西多重 zeta 值研討會 | `conference-2611071` |
 | conference | The 33rd Number Theory Summer School: Arithmetic of Function Fields | 第 33 屆數論暑期學校：函數體的算術 | `conference-2608241` |

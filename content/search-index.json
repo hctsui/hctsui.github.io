@@ -52,6 +52,13 @@
     },
     {
       "language": "en",
+      "title": "NCTS Mini-Workshop on Arithmetic and Representation Theory",
+      "description": "National Tsing Hua University · National Tsing Hua University, Hsinchu, Taiwan · Hsinchu · Taiwan",
+      "url": "/index.html#conference-2612241",
+      "kind": "conference"
+    },
+    {
+      "language": "en",
       "title": "NCTS One-Day Workshop on Number Theory",
       "description": "National Tsing Hua University · National Tsing Hua University, Hsinchu, Taiwan · Hsinchu · Taiwan",
       "url": "/activities.html#conference-2412181",
@@ -97,13 +104,6 @@
       "title": "The 17th MSJ-SI Developments of Multiple Zeta Values, Week 2",
       "description": "Kindai University, Osaka, Japan",
       "url": "/activities.html#conference-2502171",
-      "kind": "conference"
-    },
-    {
-      "language": "en",
-      "title": "The 19th MSJ-SI Complex, Algebraic, and Arithmetic Dynamics, Week 1",
-      "description": "Waseda University · Waseda University, Tokyo, Japan · Tokyo · Japan",
-      "url": "/index.html#conference-2703081",
       "kind": "conference"
     },
     {
@@ -640,6 +640,13 @@
     },
     {
       "language": "zh",
+      "title": "NCTS 算術與表現論小型研討會",
+      "description": "國立清華大學 · 國立清華大學, 新竹, 臺灣 · 新竹 · 臺灣",
+      "url": "/zh/index.html#conference-2612241",
+      "kind": "conference"
+    },
+    {
+      "language": "zh",
       "title": "Nevanlinna 理論、雙曲性與算術動力系統導論",
       "description": "中央研究院 · 中央研究院, 臺北, 臺灣 · 臺北 · 臺灣",
       "url": "/zh/activities.html#conference-2501021",
@@ -741,13 +748,6 @@
       "title": "第 17 屆日本數學會季節研究所「多重 zeta 值的發展」第二週",
       "description": "近畿大學, 大阪, 日本",
       "url": "/zh/activities.html#conference-2502171",
-      "kind": "conference"
-    },
-    {
-      "language": "zh",
-      "title": "第 19 屆日本數學會季節研究所「複動力系統、代數動力系統與算術動力系統」第一週",
-      "description": "早稻田大學 · 早稻田大學, 東京, 日本 · 東京 · 日本",
-      "url": "/zh/index.html#conference-2703081",
       "kind": "conference"
     },
     {
