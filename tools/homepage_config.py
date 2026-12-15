@@ -177,7 +177,6 @@ def homepage_activities(data: dict[str, Any], today: date) -> list[dict[str, Any
     items = [
         item for item in data.get("activities", [])
         if _active_activity(item, today)
-        and not item.get("homepage_hidden")
         and (
             item.get("type") == "conference"
             or (item.get("type") == "visit" and str(item.get("start_date") or "") > today.isoformat())
