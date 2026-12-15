@@ -2682,10 +2682,6 @@
     {
       "type": "conference",
       "category_id": "activity-conferences",
-      "role": {
-        "en": "Participant",
-        "zh": "參與者"
-      },
       "start_date": "2026-12-24",
       "end_date": "2026-12-24",
       "title": {
@@ -2706,12 +2702,12 @@
       },
       "url": "https://ncts.ntu.edu.tw/news/Events/conferences/6614",
       "description": {
-        "en": "Lecture Room B, 4th Floor, Third General Building, National Tsing Hua University, Hsinchu, Taiwan",
-        "zh": "國立清華大學綜合三館 4 樓 B 演講室，新竹，臺灣"
+        "en": "National Tsing Hua University, Hsinchu, Taiwan",
+        "zh": "國立清華大學, 新竹, 臺灣"
       },
       "description_html": {
-        "en": "Lecture Room B, 4th Floor, Third General Building, National Tsing Hua University, Hsinchu, Taiwan",
-        "zh": "國立清華大學綜合三館 4 樓 B 演講室，新竹，臺灣"
+        "en": "National Tsing Hua University, Hsinchu, Taiwan",
+        "zh": "國立清華大學, 新竹, 臺灣"
       },
       "title_html": {
         "en": "NCTS Mini-Workshop on Arithmetic and Representation Theory",
@@ -2722,10 +2718,6 @@
       "venue_html": {
         "en": "National Tsing Hua University",
         "zh": "國立清華大學"
-      },
-      "role_html": {
-        "en": "Participant",
-        "zh": "參與者"
       },
       "order": 28
     }
