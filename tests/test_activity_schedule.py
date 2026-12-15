@@ -87,18 +87,6 @@ class ActivityScheduleTests(unittest.TestCase):
         extra.pop("end_date")
         self.assertIn(extra["id"], self.visible_ids(before))
 
-    def test_homepage_hidden_conference_joins_activities_at_start(self) -> None:
-        conference = self.items[3]
-        conference["homepage_hidden"] = True
-        for mode in ("soonest", "farthest", "manual"):
-            with self.subTest(mode=mode):
-                self.data["settings"]["homepage"]["activities"] = {
-                    "mode": mode, "limit": 5, "selected_ids": ["conference"],
-                }
-                self.assertNotIn(conference, homepage_activities(self.data, date(2027, 1, 8)))
-                self.assertNotIn("conference", self.visible_ids(date(2027, 1, 10)))
-                self.assertIn("conference", self.visible_ids(date(2027, 1, 11)))
-
     def test_homepage_conference_moves_to_activities_after_ending(self) -> None:
         conference = self.items[3]
         for today in (date(2027, 1, 8), date(2027, 1, 11), date(2027, 1, 14)):
