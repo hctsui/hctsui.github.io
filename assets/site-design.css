@@ -301,6 +301,11 @@ html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-entry-style][data-lab] bod
  background-image:linear-gradient(#eff1ea 1px,transparent 1px),linear-gradient(90deg,#eff1ea 1px,transparent 1px)!important;
  background-size:24px 24px;
  padding:clamp(11px,1.35vw,19px);}
+@media (min-width:781px) {
+  html[data-final-site][data-mast] body[data-page=home] [data-studio] > :is(.studio-papers,.studio-events) {
+    align-self: stretch;
+  }
+}
 html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-entry-style][data-lab] body[data-page=home] [data-studio] :is(.studio-papers .publication,.studio-events .timeline-item){
  border:0!important;
  padding:6px 0;}
