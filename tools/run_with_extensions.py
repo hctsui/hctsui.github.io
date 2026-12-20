@@ -240,7 +240,6 @@ def main() -> None:
         module = importlib.import_module("build_site")
         cms_extensions.patch_build_site(module)
         r2_build_fix.patch_build_site(module)
-        site_fixes.patch_build_site(module)
         module.main()
         return
     if target.name == "build_cv.py":

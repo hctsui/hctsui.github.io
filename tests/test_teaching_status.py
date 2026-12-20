@@ -28,6 +28,15 @@ class TeachingStatusTests(unittest.TestCase):
         self.assertTrue(teaching_finished(fall, date(2027, 2, 1)))
         self.assertNotIn("activity-finish-divider", render_teaching_groups([fall], "zh", date(2027, 2, 1), lambda c: c["id"]))
 
+    def test_nthu_courses_move_at_the_start_of_each_break(self):
+        group = {"group_id": "national-tsing-hua-university"}
+        fall = course("Fall", {"en": "Fall 2026"}) | group
+        spring = course("Spring", {"en": "Spring 2027"}) | group
+        self.assertFalse(teaching_finished(fall, date(2026, 12, 27)))
+        self.assertTrue(teaching_finished(fall, date(2026, 12, 28)))
+        self.assertFalse(teaching_finished(spring, date(2027, 6, 6)))
+        self.assertTrue(teaching_finished(spring, date(2027, 6, 7)))
+
     def test_no_past_label_when_only_future_courses_exist(self):
         spring = course("Spring", {"en": "Spring 2027"})
         markup = render_teaching_groups([spring], "zh", date(2026, 12, 20), lambda c: c["id"])

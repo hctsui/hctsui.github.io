@@ -333,13 +333,13 @@ def default_error_page() -> dict[str, Any]:
         "show_footer": True,
         "auto_redirect": {"enabled": False, "seconds": 8},
         "colors": {
-            "background": "#f8f6f2",
-            "surface": "#ffffff",
-            "accent": "#304858",
-            "text": "#26313d",
-            "muted": "#69727a",
-            "button": "#2c4758",
-            "button_text": "#ffffff",
+            "background": "#ffffff",
+            "surface": "#fafbf7",
+            "accent": "#151515",
+            "text": "#111111",
+            "muted": "#454b43",
+            "button": "#f3f3f1",
+            "button_text": "#111111",
         },
     }
 

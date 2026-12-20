@@ -31,30 +31,6 @@ def install_publication_labels() -> None:
     core.normalize_publication = normalize_publication
 
 
-def patch_build_site(module: Any) -> None:
-    """Show only the publication year in automatically generated biblatex."""
-    if getattr(module, "_hctsui_publication_biblatex_fixed", False):
-        return
-    original = module.publication_bibtex
-
-    def publication_bibtex(entry: dict[str, Any]) -> str:
-        # Honor a manually entered biblatex record exactly as written.
-        if str(entry.get("bibtex") or "").strip():
-            return original(entry)
-        journal = module.normalized_journal(entry)
-        full_date = journal.get("date", "")
-        if not full_date:
-            return original(entry)
-        # Copy instead of mutating CMS metadata: sorting and editing still see YYYY-MM-DD.
-        public_entry = dict(entry)
-        public_entry["journal"] = dict(entry.get("journal") or {})
-        public_entry["journal"]["date"] = full_date[:4]
-        return original(public_entry)
-
-    module.publication_bibtex = publication_bibtex
-    module._hctsui_publication_biblatex_fixed = True
-
-
 def patch_build_cv(module: Any) -> None:
     """Restart publication numbering by group and omit duplicate journal year."""
     if getattr(module, "_hctsui_cv_publications_fixed", False):

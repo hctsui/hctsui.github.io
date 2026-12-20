@@ -975,13 +975,13 @@
         "seconds": 8
       },
       "colors": {
-        "background": "#f8f6f2",
-        "surface": "#ffffff",
-        "accent": "#304858",
-        "text": "#26313d",
-        "muted": "#69727a",
-        "button": "#2c4758",
-        "button_text": "#ffffff"
+        "background": "#ffffff",
+        "surface": "#fafbf7",
+        "accent": "#151515",
+        "text": "#111111",
+        "muted": "#454b43",
+        "button": "#f3f3f1",
+        "button_text": "#111111"
       }
     },
     "contact_form": {
@@ -2908,7 +2908,8 @@
       "code_url": "",
       "bibtex": "",
       "bibitem": "",
-      "display_placements": []
+      "display_placements": [],
+      "primary_category": "math.NT"
     },
     {
       "id": "publication-2504002",
@@ -2989,7 +2990,8 @@
       "code_url": "",
       "bibtex": "",
       "bibitem": "",
-      "display_placements": []
+      "display_placements": [],
+      "primary_category": "math.NT"
     },
     {
       "id": "publication-2603003",
@@ -3074,7 +3076,8 @@
       "code_url": "",
       "bibtex": "",
       "bibitem": "",
-      "display_placements": []
+      "display_placements": [],
+      "primary_category": "math.NT"
     },
     {
       "id": "publication-2604004",
@@ -3247,7 +3250,8 @@
       },
       "id": "publication-2609005",
       "display_placements": [],
-      "order": 3
+      "order": 3,
+      "primary_category": "math.NT"
     },
     {
       "type": "publication",
@@ -3328,7 +3332,8 @@
       },
       "id": "publication-2609006",
       "display_placements": [],
-      "order": 2
+      "order": 2,
+      "primary_category": "math.NT"
     },
     {
       "type": "publication",
@@ -3409,7 +3414,8 @@
       },
       "id": "publication-2609007",
       "display_placements": [],
-      "order": 1
+      "order": 1,
+      "primary_category": "math.NT"
     },
     {
       "type": "publication",
@@ -3490,7 +3496,8 @@
       },
       "id": "publication-2610008",
       "display_placements": [],
-      "order": 0
+      "order": 0,
+      "primary_category": "math.NT"
     }
   ],
   "teaching": [
