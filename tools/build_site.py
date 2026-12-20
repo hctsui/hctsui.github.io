@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = ROOT / "content" / "site.json"
 PAGE_FILES = [ROOT / p for p in ("index.html", "cv.html", "publications.html", "activities.html", "teaching.html", "contact.html", "zh/index.html", "zh/cv.html", "zh/publications.html", "zh/activities.html", "zh/teaching.html", "zh/contact.html")]
 PEOPLE = load_people()
+SITE_ICON_VERSION = "20261220-bw"
 INDEXABLE_PAGE_IDS = {"home", "cv", "publications", "activities", "teaching", "contact"}
 
 
@@ -1377,9 +1378,9 @@ def apply_static_asset_paths(text: str, lang: str, page_path: str = "") -> str:
     text = re.sub(r'<link\b[^>]*\brel=["\'](?:shortcut )?icon["\'][^>]*>', '', text, flags=re.I)
     text = re.sub(r'<link\b[^>]*\brel=["\']apple-touch-icon["\'][^>]*>', '', text, flags=re.I)
     icon_links = (
-        f'<link rel="icon" href="{prefix}assets/images/favicon.ico" sizes="any">'
-        f'<link rel="icon" href="{prefix}assets/images/carlitz-period-512.png" type="image/png">'
-        f'<link rel="apple-touch-icon" href="{prefix}assets/images/carlitz-period-180.png" sizes="180x180">'
+        f'<link rel="icon" href="{prefix}assets/images/favicon.ico?v={SITE_ICON_VERSION}" sizes="any">'
+        f'<link rel="icon" href="{prefix}assets/images/carlitz-period-512.png?v={SITE_ICON_VERSION}" type="image/png">'
+        f'<link rel="apple-touch-icon" href="{prefix}assets/images/carlitz-period-180.png?v={SITE_ICON_VERSION}" sizes="180x180">'
     )
     text = text.replace('</head>', icon_links + '\n</head>', 1)
     compact = f'<link rel="stylesheet" href="{prefix}assets/compact.css?v=20261116-contact-hc">'
@@ -1409,8 +1410,8 @@ def render_404_page(data: dict[str, Any], today: date) -> str:
     css_url = _absolute_url(base, "assets/style.css")
     compact_url = _absolute_url(base, "assets/compact.css?v=20261116-contact-hc")
     script_url = _absolute_url(base, "assets/script.js") + "?v=20261220"
-    favicon_url = _absolute_url(base, "assets/images/favicon.ico")
-    touch_url = _absolute_url(base, "assets/images/carlitz-period-180.png")
+    favicon_url = _absolute_url(base, f"assets/images/favicon.ico?v={SITE_ICON_VERSION}")
+    touch_url = _absolute_url(base, f"assets/images/carlitz-period-180.png?v={SITE_ICON_VERSION}")
     language_payload = json.dumps({"home": home, "redirect": error["auto_redirect"]}, ensure_ascii=False, separators=(",", ":"))
 
     def language_panel(lang: str) -> str:
@@ -1566,7 +1567,7 @@ def build(today: date, update_date: bool = True) -> list[Path]:
         # Contact is rebuilt from another page's shell; keep its own style revision.
         new = re.sub(
             r'(assets/site-interior\.css)(?:\?[^"]*)?',
-            r'\g<1>?v=20261220-contact-inset',
+            r'\g<1>?v=20261220-contact-aligned',
             new,
             count=1,
         )

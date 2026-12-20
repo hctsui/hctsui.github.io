@@ -26,7 +26,7 @@ class ApprovedPublicDesignTest(unittest.TestCase):
         for prefix in ("", "zh/"):
             with self.subTest(language=prefix or "en"):
                 text = (ROOT / f"{prefix}contact.html").read_text()
-                self.assertIn("assets/site-interior.css?v=20261220-contact-inset", text)
+                self.assertIn("assets/site-interior.css?v=20261220-contact-aligned", text)
                 self.assertIn('id="contact-form"', text)
                 if '<form class="contact-form"' in text:
                     self.assertIn('href="#contact-form"', text)
