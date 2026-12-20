@@ -22,6 +22,12 @@ class ApprovedPublicDesignTest(unittest.TestCase):
         for path in ("site-design.css", "site-interior.css", "site-design.js"):
             self.assertRegex(error_page, rf'https://[^"]+/assets/{re.escape(path)}\?')
 
+    def test_generated_contact_loads_its_contact_style_revision(self):
+        for prefix in ("", "zh/"):
+            with self.subTest(language=prefix or "en"):
+                text = (ROOT / f"{prefix}contact.html").read_text()
+                self.assertIn("assets/site-interior.css?v=20261220-detail", text)
+
     def test_cms_does_not_load_the_public_design(self):
         text = (ROOT / "admin/index.html").read_text()
         for marker in ("data-final-site", "site-design.css", "site-interior.css", "site-design.js"):

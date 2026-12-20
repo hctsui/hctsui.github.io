@@ -1563,6 +1563,13 @@ def build(today: date, update_date: bool = True) -> list[Path]:
             new = re.sub(r'<nav\b(?=[^>]*\bclass="[^"]*\bsite-nav\b[^"]*")[^>]*>.*?</nav>', "", new, count=1, flags=re.S)
             new = re.sub(r'<button\b(?=[^>]*\bclass="[^"]*\bmenu-button\b[^"]*")[^>]*>.*?</button>', "", new, count=1, flags=re.S)
         new = apply_contact_page_design(new, contact_design)
+        # Contact is rebuilt from another page's shell; keep its own style revision.
+        new = re.sub(
+            r'(assets/site-interior\.css)(?:\?[^"]*)?',
+            r'\g<1>?v=20261220-detail',
+            new,
+            count=1,
+        )
         new = apply_seo_metadata(new, data, contact_page, lang)
         updated_value = f"{today.year}/{today.month}/{today.day}" if update_date else _existing_updated(old, lang, today)
         if contact_design.get("show_footer", True):
