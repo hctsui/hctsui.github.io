@@ -212,7 +212,8 @@ html[data-final-site] body[data-page]:not([data-page=home]) main .citation-panel
   text-decoration: underline;
   text-underline-offset: .25em;
 }
-html[data-final-site] body[data-page]:not([data-page=home]) main :is(.citation-panel button,.pub-citation-toggle)::after {
+html[data-final-site] body[data-page]:not([data-page=home]) main .citation-panel button::after,
+html[data-final-site] body[data-page]:not([data-page=home],[data-page=publications]) main .pub-citation-toggle::after {
   content: none;
 }
 
