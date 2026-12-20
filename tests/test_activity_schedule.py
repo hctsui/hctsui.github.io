@@ -1,101 +1,76 @@
-"""Boundary dates for the daily homepage and Activities build."""
+"""Public activity visibility is independent of homepage selection and dates."""
 from __future__ import annotations
 
 import sys
 import unittest
 from datetime import date
 from pathlib import Path
-from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from build_site import render_activity  # noqa: E402
+from build_site import render_activity, render_category  # noqa: E402
 from homepage_config import homepage_activities  # noqa: E402
-from r2_build_fix import filter_upcoming_from_activities  # noqa: E402
+from category_config import categories_for_page  # noqa: E402
 
 
 class ActivityScheduleTests(unittest.TestCase):
     def setUp(self) -> None:
+        kinds = {"organization": "activity-organization", "talk": "activity-presentations",
+                 "visit": "activity-visits", "conference": "activity-conferences"}
         self.items = [
-            {"id": kind, "type": kind, "start_date": "2027-01-11", "end_date": "2027-01-14",
+            {"id": kind, "type": kind, "category_id": category_id,
+             "start_date": "2027-01-11", "end_date": "2027-01-14",
              "title": {"en": kind, "zh": kind}}
-            for kind in ("organization", "talk", "visit", "conference")
+            for kind, category_id in kinds.items()
         ]
-        self.data = {"activities": self.items, "settings": {"homepage": {
-            "activities": {"mode": "soonest", "limit": 5, "selected_ids": []},
-        }}}
-        self.builder = SimpleNamespace(homepage_activities=homepage_activities)
+        self.data = {"activities": self.items, "settings": {
+            "homepage": {"activities": {"mode": "soonest", "limit": 4, "selected_ids": []}},
+            "categories": [
+                {"id": category_id, "page_id": "activities", "kind": kind,
+                 "title": {"en": kind, "zh": kind}, "show_on_web": True}
+                for kind, category_id in kinds.items()
+            ],
+        }}
 
-    def visible_ids(self, today: date) -> set[str]:
-        category = {"page_id": "activities", "kind": "conference"}
-        return {item["id"] for item in filter_upcoming_from_activities(
-            self.builder, self.data, category, today, self.items
-        )}
-
-    def test_daily_boundaries_for_home_and_activities(self) -> None:
-        before = date(2027, 1, 8)
-        two_days_before = date(2027, 1, 9)
-        starts = date(2027, 1, 11)
-        ends = date(2027, 1, 14)
-        finished = date(2027, 1, 15)
-        for today in (before, two_days_before, starts, ends, finished):
-            with self.subTest(today=today):
-                upcoming = {item["id"] for item in homepage_activities(self.data, today)}
-                self.assertNotIn("organization", upcoming)
-                self.assertNotIn("talk", upcoming)
-                self.assertEqual("visit" in upcoming, today < starts)
-                self.assertEqual("organization" in self.visible_ids(today), today >= starts)
-                self.assertEqual("talk" in self.visible_ids(today), today >= two_days_before)
-                self.assertEqual("visit" in self.visible_ids(today), today >= starts)
-
-        self.data["settings"]["homepage"]["activities"] = {
-            "mode": "manual", "limit": 5,
-            "selected_ids": ["organization", "talk", "visit", "conference"],
-        }
-        self.assertEqual(
-            [item["id"] for item in homepage_activities(self.data, before)],
-            ["visit", "conference"],
+    def activity_markup(self, today: date, lang: str) -> str:
+        return "".join(
+            render_category(self.data, category, lang, today, index)
+            for index, category in enumerate(categories_for_page(self.data, "activities"))
         )
 
-    def test_unselected_conference_stays_off_activities_before_start(self) -> None:
-        extra = {
-            "id": "later-conference",
-            "type": "conference",
-            "start_date": "2027-02-01",
-            "end_date": "2027-02-03",
-            "title": {"en": "Later conference", "zh": "稍後的會議"},
-        }
-        self.items.append(extra)
+    def test_all_public_activity_types_show_in_both_languages_before_the_start(self):
+        for today in (date(2026, 12, 1), date(2027, 1, 9), date(2027, 1, 11),
+                      date(2027, 1, 14), date(2027, 1, 15)):
+            for lang in ("en", "zh"):
+                with self.subTest(today=today, lang=lang):
+                    html = self.activity_markup(today, lang)
+                    for item in self.items:
+                        self.assertEqual(html.count(f'data-entry-id="{item["id"]}"'), 1)
+                    self.assertIn("organization-item", html)
+
+    def test_homepage_limit_and_retirement_do_not_remove_activities(self):
         before = date(2027, 1, 8)
-        for config in (
-            {"mode": "soonest", "limit": 1, "selected_ids": []},
-            {"mode": "manual", "limit": 5, "selected_ids": ["conference"]},
-        ):
-            with self.subTest(config=config):
-                self.data["settings"]["homepage"]["activities"] = config
-                self.assertNotIn(extra, homepage_activities(self.data, before))
-                self.assertNotIn(extra["id"], self.visible_ids(before))
-
-        # A conference not selected for Home may appear once it starts.
-        self.assertNotIn(extra["id"], self.visible_ids(date(2027, 1, 31)))
-        self.assertIn(extra["id"], self.visible_ids(date(2027, 2, 1)))
-        self.assertIn(extra["id"], self.visible_ids(date(2027, 2, 4)))
-
-        # Legacy entries without a date keep their previous visibility.
-        extra.pop("start_date")
-        extra.pop("end_date")
-        self.assertIn(extra["id"], self.visible_ids(before))
-
-    def test_homepage_conference_moves_to_activities_after_ending(self) -> None:
-        conference = self.items[3]
-        for today in (date(2027, 1, 8), date(2027, 1, 11), date(2027, 1, 14)):
-            with self.subTest(today=today):
-                self.assertIn(conference, homepage_activities(self.data, today))
-                self.assertNotIn(conference["id"], self.visible_ids(today))
         after = date(2027, 1, 15)
-        self.assertNotIn(conference, homepage_activities(self.data, after))
-        self.assertIn(conference["id"], self.visible_ids(after))
+        later = dict(self.items[-1], id="later-conference", start_date="2027-02-01", end_date="2027-02-03")
+        self.items.append(later)
+        self.data["settings"]["homepage"]["activities"] = {
+            "mode": "manual", "limit": 1, "selected_ids": ["conference"]
+        }
+        self.assertEqual([item["id"] for item in homepage_activities(self.data, before)], ["conference"])
+        self.assertEqual(homepage_activities(self.data, after), [])
+        for today in (before, after):
+            html = self.activity_markup(today, "en")
+            self.assertIn('data-entry-id="conference"', html)
+            self.assertIn('data-entry-id="later-conference"', html)
+
+    def test_hidden_category_stays_out_of_public_activity_list_and_home(self):
+        conference = next(item for item in self.items if item["type"] == "conference")
+        category = next(row for row in self.data["settings"]["categories"] if row["id"] == conference["category_id"])
+        category["show_on_web"] = False
+        for day in (date(2027, 1, 8), date(2027, 1, 11), date(2027, 1, 15)):
+            self.assertNotIn('data-entry-id="conference"', self.activity_markup(day, "en"))
+            self.assertNotIn(conference, homepage_activities(self.data, day))
 
     def test_visit_badge_is_localized_and_expires_after_end_date(self) -> None:
         visit = self.items[2]

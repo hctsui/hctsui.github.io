@@ -121,7 +121,9 @@ function homepageItemTitle(item){return title(item)||item?.id||'未命名項目'
 function homepageDate(item,section){return section==='activities'?String(item?.start_date||''):String(item?.date||item?.year||'')}
 function homepageCandidates(data,section){
   const today=homepageToday();
+  const hiddenCategories=new Set((data?.settings?.categories||[]).filter(category=>category.show_on_web===false).map(category=>String(category.id)));
   const items=section==='publications'?[...(data?.publications||[])]:[...(data?.activities||[])].filter(item=>
+    !hiddenCategories.has(String(item.category_id||''))&&
     String(item.end_date||item.start_date||'')>=today&&
     (item.type==='conference'||(item.type==='visit'&&String(item.start_date||'')>today))
   );
@@ -149,7 +151,7 @@ function homepageAvailableHtml(data,section,config){
   if(config.mode!=='manual')return'';
   const candidates=homepageCandidates(data,section),selected=new Set(homepageResolvedIds(data,section,config));
   const available=candidates.filter(item=>!selected.has(String(item.id))).map(item=>`<button class="homepage-choice" data-home-add="${esc(section)}:${esc(item.id)}"><span>加入</span><strong>${esc(homepageItemTitle(item))}</strong><small>${esc(homepageDate(item,section))}</small></button>`).join('');
-  return`<div class="homepage-manual"><h4>可加入項目</h4><div class="homepage-choice-list">${available||'<p class="muted">沒有其他可加入項目。</p>'}</div>${section==='activities'?'<p class="field-hint">首頁只顯示會議與尚未開始的訪問；籌辦經歷到開始日、演講提前兩天、訪問開始當日會由每日建置顯示在 Activities。</p>':''}</div>`;
+  return`<div class="homepage-manual"><h4>可加入項目</h4><div class="homepage-choice-list">${available||'<p class="muted">沒有其他可加入項目。</p>'}</div>${section==='activities'?'<p class="field-hint">這裡只控制首頁的會議與尚未開始的訪問。公開類別的活動發布後，會立即顯示在指定頁面，不受這裡的選取與日期限制。</p>':''}</div>`;
 }
 function homepageSectionBodyHtml(data,section){
   const config=homepageDraft[section],isPublications=section==='publications';

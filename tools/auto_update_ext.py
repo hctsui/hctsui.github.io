@@ -1,7 +1,7 @@
-"""Additive CMS extension for scheduled updates and public activity visibility.
+"""Additive CMS extension for scheduled updates and completed-record exports.
 
 No content is deleted or reclassified. It changes only website/CV rendering,
-search-index data, and the site-settings save/undo layer.
+dossier data, and the site-settings save/undo layer.
 """
 from __future__ import annotations
 
@@ -141,28 +141,6 @@ def _install_dossier_visibility() -> None:
     category_config.items_for_category = completed_only
 
 
-def _install_search_visibility() -> None:
-    # The index reads all content directly; match the pages' date gates so an
-    # entry becomes searchable when it first appears in Upcoming or Activities.
-    import process_request as core
-    from homepage_config import activity_visible_on_activities, homepage_activities
-    original = core.migrate_data
-
-    def public_only(data):
-        result = original(data)
-        public = copy.deepcopy(result)
-        today = local_today(public)
-        upcoming = {str(row.get("id") or "") for row in homepage_activities(public, today)}
-        public["activities"] = [
-            row for row in public.get("activities", [])
-            if str(row.get("id") or "") in upcoming
-            or activity_visible_on_activities(row, today)
-        ]
-        return public
-
-    core.migrate_data = public_only
-
-
 def _install_admin_script() -> None:
     """Inject the script into the ACTUAL deployed Admin HTML, idempotently."""
     root = Path(__file__).resolve().parents[1]
@@ -196,8 +174,6 @@ def install() -> None:
     name = Path(sys.argv[0]).name
     if name == "build_dossier.py":
         _install_dossier_visibility()
-    if name == "build_search_index.py":
-        _install_search_visibility()
     if (Path(__file__).resolve().parents[1] / "admin/index.html").is_file():
         _install_admin_script()
 

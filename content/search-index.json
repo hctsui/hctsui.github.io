@@ -12,7 +12,7 @@
       "language": "en",
       "title": "East Asia Core Doctoral Forum on Mathematics 2027",
       "description": "Tohoku University · Tohoku University, Sendai, Japan · Sendai · Japan",
-      "url": "/index.html#conference-2701111",
+      "url": "/activities.html#conference-2701111",
       "kind": "conference"
     },
     {
@@ -54,7 +54,7 @@
       "language": "en",
       "title": "NCTS Mini-Workshop on Arithmetic and Representation Theory",
       "description": "National Tsing Hua University · National Tsing Hua University, Hsinchu, Taiwan · Hsinchu · Taiwan",
-      "url": "/index.html#conference-2612241",
+      "url": "/activities.html#conference-2612241",
       "kind": "conference"
     },
     {
@@ -89,7 +89,7 @@
       "language": "en",
       "title": "The 12th POSTECH PMI NCTS Joint Workshop on Number Theory",
       "description": "National Taiwan University · National Taiwan University, Taipei, Taiwan · Taipei · Taiwan",
-      "url": "/index.html#conference-2612281",
+      "url": "/activities.html#conference-2612281",
       "kind": "conference"
     },
     {
@@ -104,6 +104,20 @@
       "title": "The 17th MSJ-SI Developments of Multiple Zeta Values, Week 2",
       "description": "Kindai University, Osaka, Japan",
       "url": "/activities.html#conference-2502171",
+      "kind": "conference"
+    },
+    {
+      "language": "en",
+      "title": "The 19th MSJ-SI Complex, Algebraic, and Arithmetic Dynamics, Week 1",
+      "description": "Waseda University · Waseda University, Tokyo, Japan · Tokyo · Japan",
+      "url": "/activities.html#conference-2703081",
+      "kind": "conference"
+    },
+    {
+      "language": "en",
+      "title": "The 19th MSJ-SI Complex, Algebraic, and Arithmetic Dynamics, Week 2",
+      "description": "The University of Tokyo · The University of Tokyo, Tokyo, Japan · Tokyo · Japan",
+      "url": "/activities.html#conference-2703151",
       "kind": "conference"
     },
     {
@@ -159,7 +173,7 @@
       "language": "en",
       "title": "The 62nd TMS Annual Meeting",
       "description": "National Taiwan University · National Taiwan University, Taipei, Taiwan · Taipei · Taiwan",
-      "url": "/index.html#conference-2701181",
+      "url": "/activities.html#conference-2701181",
       "kind": "conference"
     },
     {
@@ -273,6 +287,13 @@
       "description": "",
       "url": "/cv.html#interest-2600002",
       "kind": "interest"
+    },
+    {
+      "language": "en",
+      "title": "East Asia Core Doctoral Forum on Mathematics 2027",
+      "description": "Tohoku University · Tohoku University, Sendai, Japan · Sendai · Japan",
+      "url": "/activities.html#organization-2700001",
+      "kind": "organization"
     },
     {
       "language": "en",
@@ -419,6 +440,13 @@
       "title": "National Tsing Hua University",
       "description": "",
       "url": "/teaching.html#teaching-national-tsing-hua-university",
+      "kind": "section"
+    },
+    {
+      "language": "en",
+      "title": "Organization",
+      "description": "",
+      "url": "/activities.html#activity-organization",
       "kind": "section"
     },
     {
@@ -614,7 +642,7 @@
       "language": "zh",
       "title": "2027 東亞數學博士生論壇",
       "description": "東北大學 · 東北大學, 仙台, 日本 · 仙台 · 日本",
-      "url": "/zh/index.html#conference-2701111",
+      "url": "/zh/activities.html#conference-2701111",
       "kind": "conference"
     },
     {
@@ -642,7 +670,7 @@
       "language": "zh",
       "title": "NCTS 算術與表現論小型研討會",
       "description": "國立清華大學 · 國立清華大學, 新竹, 臺灣 · 新竹 · 臺灣",
-      "url": "/zh/index.html#conference-2612241",
+      "url": "/zh/activities.html#conference-2612241",
       "kind": "conference"
     },
     {
@@ -684,7 +712,7 @@
       "language": "zh",
       "title": "中華民國數學會第 62 屆年會",
       "description": "國立臺灣大學 · 國立臺灣大學, 臺北, 臺灣 · 臺北 · 臺灣",
-      "url": "/zh/index.html#conference-2701181",
+      "url": "/zh/activities.html#conference-2701181",
       "kind": "conference"
     },
     {
@@ -733,7 +761,7 @@
       "language": "zh",
       "title": "第 12 屆 POSTECH PMI NCTS 數論聯合研討會",
       "description": "國立臺灣大學 · 國立臺灣大學, 臺北, 臺灣 · 臺北 · 臺灣",
-      "url": "/zh/index.html#conference-2612281",
+      "url": "/zh/activities.html#conference-2612281",
       "kind": "conference"
     },
     {
@@ -748,6 +776,20 @@
       "title": "第 17 屆日本數學會季節研究所「多重 zeta 值的發展」第二週",
       "description": "近畿大學, 大阪, 日本",
       "url": "/zh/activities.html#conference-2502171",
+      "kind": "conference"
+    },
+    {
+      "language": "zh",
+      "title": "第 19 屆日本數學會季節研究所「複動力系統、代數動力系統與算術動力系統」第一週",
+      "description": "早稻田大學 · 早稻田大學, 東京, 日本 · 東京 · 日本",
+      "url": "/zh/activities.html#conference-2703081",
+      "kind": "conference"
+    },
+    {
+      "language": "zh",
+      "title": "第 19 屆日本數學會季節研究所「複動力系統、代數動力系統與算術動力系統」第二週",
+      "description": "東京大學 · 東京大學, 東京, 日本 · 東京 · 日本",
+      "url": "/zh/activities.html#conference-2703151",
       "kind": "conference"
     },
     {
@@ -878,6 +920,13 @@
     },
     {
       "language": "zh",
+      "title": "2027 東亞數學博士論壇",
+      "description": "東北大學 · 東北大學, 仙台, 日本 · 仙台 · 日本",
+      "url": "/zh/activities.html#organization-2700001",
+      "kind": "organization"
+    },
+    {
+      "language": "zh",
       "title": "學術審查資料",
       "description": "彙整研究、論文、報告、教學與學術背景的審查資料。",
       "url": "/zh/dossier.html",
@@ -993,6 +1042,13 @@
       "title": "學術報告",
       "description": "",
       "url": "/zh/activities.html#activity-talks",
+      "kind": "section"
+    },
+    {
+      "language": "zh",
+      "title": "學術活動籌辦",
+      "description": "",
+      "url": "/zh/activities.html#activity-organization",
       "kind": "section"
     },
     {

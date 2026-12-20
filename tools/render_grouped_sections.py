@@ -6,8 +6,8 @@ single site builder renders them together with every other page category.
 
 This wrapper calls ``build_site.build()`` a second time during deploy. It must
 therefore install the same CMS/build-site patches as the primary build step;
-otherwise that second build can silently undo post-build behavior such as the
-homepage-Upcoming exclusion from the Activities page.
+otherwise that second build can silently undo fixes for external media URLs
+and the rendering of custom course sections.
 """
 from __future__ import annotations
 
