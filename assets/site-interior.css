@@ -516,3 +516,32 @@ html[data-final-site] body[data-page]:not([data-page=home]) main .organization-i
   content: "·";
   margin-inline-end: .45rem;
 }
+
+/* Leave room for a complete date range; never let it touch the title column. */
+html[data-final-site][data-entry-style] body[data-page=activities] main .managed-category .timeline-item {
+  grid-template-columns: clamp(12rem,18vw,14rem) minmax(0,1fr);
+  column-gap: clamp(1rem,2.55vw,2.15rem);
+}
+html[data-final-site][data-entry-style] body[data-page=activities] main .managed-category .timeline-item > time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+html[data-final-site] body[data-page=activities] main .activity-finish-divider {
+  display: flex;
+  align-items: center;
+  gap: .62rem;
+  margin: .2rem 0 .85rem;
+  color: #171717;
+  font: 650 1rem/1 var(--inner-body);
+}
+html[data-final-site] body[data-page=activities] main .activity-finish-divider::before {
+  content: "";
+  flex: 1 1 auto;
+  border-bottom: 1.5px solid currentColor;
+}
+@media (max-width: 700px) {
+  html[data-final-site][data-entry-style] body[data-page=activities] main .managed-category .timeline-item {
+    grid-template-columns: minmax(0,1fr);
+    row-gap: .35rem;
+  }
+}
