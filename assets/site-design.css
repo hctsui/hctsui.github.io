@@ -295,12 +295,13 @@ html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-lab] body:is([data-page=ho
 html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-lab] body:is([data-page=home],[data-page=publications]) .studio-papers .citation-panel:has([data-citation-view=bibtex]:not([hidden])) [data-t07-copy=bibtex],
 html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-lab] body:is([data-page=home],[data-page=publications]) .studio-papers .citation-panel:has([data-citation-view=bibitem]:not([hidden])) [data-t07-copy=bibitem]{display:inline-flex}
 html:is([data-e07-edit=t06],[data-e07-edit=t07]) .studio-papers .citation-panel pre{background:#f8f9f6;color:#20231f;font-size:.76rem;padding:.65rem .73rem;}
-/* One paper sheet for each homepage list, including its heading. */
-html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-entry-style][data-lab] body[data-page=home] [data-studio] :is(.studio-papers,.studio-events){box-sizing:border-box;min-width:0;
+/* One paper sheet for each homepage section, including its heading. */
+html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-entry-style][data-lab] body[data-page=home] [data-studio] :is(.studio-papers,.studio-events,.studio-contact){box-sizing:border-box;min-width:0;
  background-color:#fafbf7!important;
  background-image:linear-gradient(#eff1ea 1px,transparent 1px),linear-gradient(90deg,#eff1ea 1px,transparent 1px)!important;
- background-size:24px 24px;
- padding:clamp(11px,1.35vw,19px);}
+ background-size:24px 24px!important;}
+html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-entry-style][data-lab] body[data-page=home] [data-studio] :is(.studio-papers,.studio-events){padding:clamp(11px,1.35vw,19px);}
+html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-entry-style][data-lab] body[data-page=home] [data-studio] .studio-contact{padding-inline:clamp(11px,1.35vw,19px);}
 @media (min-width:781px) {
   html[data-final-site][data-mast] body[data-page=home] [data-studio] > :is(.studio-papers,.studio-events) {
     align-self: stretch;
