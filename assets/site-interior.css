@@ -284,22 +284,78 @@ html[data-final-site] body[data-page=dossier] main .dossier-card h2 {
 html[data-final-site] body[data-page=dossier] main :is(.dossier-entry,.dossier-profile-row) {
   border-color: var(--inner-rule);
 }
-html[data-final-site] body[data-page=404] {
-  --nf-background: #fff;
-  --nf-surface: #fff;
-  --nf-accent: #111;
-  --nf-button: #111;
+/* The bilingual 404 uses the same paper, typography, and frame as the inner pages. */
+html[data-final-site] body[data-page="404"] {
+  margin: 0;
+  background: var(--nf-background, #fff);
+  color: var(--nf-text, #111);
 }
-html[data-final-site] body[data-page=404] main .not-found-card {
-  background: var(--inner-paper) var(--inner-grid) 0 0 / 24px 24px!important;
-  border: 0!important;
-  border-top: 7px solid #151515!important;
+html[data-final-site] body[data-page="404"] .not-found-language:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
-html[data-final-site] body[data-page=404] main .not-found-card h1 {
-  font: 630 clamp(2rem,4.4vw,3.8rem)/1.04 var(--inner-heading)!important;
+html[data-final-site] body[data-page="404"] .not-found-main {
+  flex: 1 0 auto;
+  box-sizing: border-box;
+  max-width: var(--inner-measure);
+  width: calc(100% - 2 * var(--inner-inset));
+  margin: 0 auto;
+  padding: clamp(8px,1.4vw,20px) 0 clamp(30px,5vw,65px);
 }
-html[data-final-site] body[data-page=404] main :is(.not-found-code,.not-found-description) {
-  color: var(--inner-muted);
+html[data-final-site] body[data-page="404"] .not-found-card {
+  box-sizing: border-box;
+  padding: clamp(24px,4vw,52px) clamp(18px,3vw,40px) !important;
+  border: 0 !important;
+  border-top: 7px solid var(--nf-accent, #151515) !important;
+  border-radius: 0;
+  box-shadow: none;
+  background-color: var(--nf-surface, #fafbf7) !important;
+  background-image: var(--inner-grid) !important;
+  background-position: 0 0 !important;
+  background-size: 24px 24px !important;
+}
+html[data-final-site] body[data-page="404"] .not-found-kicker {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .45em .75em;
+  margin: 0 0 .7rem;
+  color: var(--nf-muted, #454b43);
+  font: 600 .85rem/1.4 var(--inner-body);
+}
+html[data-final-site] body[data-page="404"] .not-found-code {
+  color: var(--nf-accent, #151515);
+  font: 650 .84rem/1.4 ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+html[data-final-site] body[data-page="404"] .not-found-card h1 {
+  color: var(--nf-text, #111);
+}
+html[data-final-site] body[data-page="404"] .not-found-description {
+  max-width: 59ch;
+  margin: .8rem 0 0;
+  color: var(--nf-muted, #454b43);
+}
+html[data-final-site] body[data-page="404"] .not-found-redirect {
+  margin: .6rem 0 0;
+  color: var(--nf-muted, #454b43);
+}
+html[data-final-site] body[data-page="404"] .not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem .8rem;
+  margin-top: 1.15rem;
+}
+html[data-final-site] body[data-page="404"] main .not-found-button.primary:not(:hover,:focus-visible) {
+  color: var(--nf-button-text, #111) !important;
+  background: var(--nf-button, #f3f3f1) !important;
+}
+html[data-final-site] body[data-page="404"] main .not-found-button.secondary:not(:hover,:focus-visible) {
+  background: transparent !important;
+}
+html[data-final-site] body[data-page="404"] .nav-language-button {
+  cursor: pointer;
 }
 @media (max-width:700px) {
   html[data-final-site] body[data-page]:not([data-page=home]) main .managed-category :is(.publication,.timeline-item,.compact-list article,.teaching-card) {

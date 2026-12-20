@@ -27,7 +27,6 @@ import build_site
 # idempotent, so this is also safe if a caller already installed them.
 cms_extensions.patch_build_site(build_site)
 r2_build_fix.patch_build_site(build_site)
-site_fixes.patch_build_site(build_site)
 
 
 def main() -> None:

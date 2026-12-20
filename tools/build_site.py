@@ -204,6 +204,17 @@ def _bibtex_escape(value: Any, *, preserve_math: bool = False) -> str:
     return text.replace("\\", r"\textbackslash{}")
 
 
+def _arxiv_citation_metadata(entry: dict[str, Any]) -> tuple[str, str]:
+    """Use a verified class where present; retain versions and legacy IDs."""
+    identifier = str(entry.get("arxiv") or entry.get("arxiv_url") or "").strip()
+    identifier = re.sub(r"^(?:arxiv:\s*|https?://(?:www\.)?arxiv\.org/(?:abs|pdf)/)", "", identifier, flags=re.I)
+    identifier = re.split(r"[?#]", identifier, maxsplit=1)[0].removesuffix(".pdf")
+    if not re.fullmatch(r"(?:\d{4}\.\d{4,5}|[a-zA-Z][\w.-]*/\d{7})(?:v\d+)?", identifier):
+        return "", ""
+    subject = str(entry.get("primary_category") or entry.get("primary_class") or "").strip()
+    return identifier, subject if re.fullmatch(r"[a-zA-Z][a-zA-Z-]*(?:\.[A-Z]{2})?", subject) else ""
+
+
 def publication_bibtex(entry: dict[str, Any]) -> str:
     manual = str(entry.get("bibtex") or "").strip()
     if manual:
@@ -211,16 +222,16 @@ def publication_bibtex(entry: dict[str, Any]) -> str:
     authors = " and ".join(_split_english_authors(plain_value(entry, "authors", "en")))
     title = plain_value(entry, "title", "en")
     year = str(entry.get("year") or str(entry.get("date") or "")[:4] or "")
-    arxiv = str(entry.get("arxiv") or "").strip()
+    arxiv, primary_class = _arxiv_citation_metadata(entry)
     journal = normalized_journal(entry)
     state = publication_state(entry)
     journal_like = bool(journal["journaltitle"] or state in {"forthcoming", "published"})
-    entry_type = "article" if journal_like else "online"
+    entry_type = "article" if journal_like else ("misc" if arxiv else "unpublished")
     fields: list[tuple[str, str]] = [("title", title), ("author", authors)]
     if journal_like:
         fields.extend((
             ("journal", journal["journaltitle"]),
-            ("date", journal["date"] or year),
+            ("year", journal["date"][:4] or year),
             ("volume", journal["volume"]),
             ("number", journal["number"]),
             ("pages", journal["pages"]),
@@ -230,12 +241,16 @@ def publication_bibtex(entry: dict[str, Any]) -> str:
         if state == "forthcoming":
             fields.append(("note", "To appear"))
     else:
-        fields.append(("date", year))
+        fields.append(("year", year))
         if arxiv:
-            fields.extend((("eprint", arxiv), ("eprinttype", "arxiv")))
-            primary_class = str(entry.get("primary_category") or entry.get("primary_class") or "").strip()
-            if primary_class:
-                fields.append(("eprintclass", primary_class))
+            fields.extend((
+                ("eprint", arxiv),
+                ("archivePrefix", "arXiv"),
+                ("primaryClass", primary_class),
+                ("url", f"https://arxiv.org/abs/{arxiv}"),
+            ))
+        else:
+            fields.append(("note", "Preprint"))
     rows = [f"  {name} = {{{_bibtex_escape(value, preserve_math=name == 'title')}}}" for name, value in fields if value]
     return f"@{entry_type}{{{_bibtex_key(entry)},\n" + ",\n".join(rows) + "\n}"
 
@@ -288,7 +303,7 @@ def publication_bibitem(entry: dict[str, Any]) -> str:
     journal = normalized_journal(entry)
     state = publication_state(entry)
     year = str(journal["date"][:4] or entry.get("year") or str(entry.get("date") or "")[:4] or "").strip()
-    arxiv = _latex_citation_escape(str(entry.get("arxiv") or "").strip())
+    arxiv, primary_class = _arxiv_citation_metadata(entry)
     doi = _latex_citation_escape(journal["doi"])
 
     details: list[str] = []
@@ -313,14 +328,13 @@ def publication_bibitem(entry: dict[str, Any]) -> str:
         if journal_citation:
             details.append(journal_citation)
     else:
-        if state == "submitted":
-            details.append("submitted")
-        elif state == "under_review":
-            details.append("under review")
         if arxiv:
-            details.append(f"arXiv:{arxiv}")
+            subject = f" [{_latex_citation_escape(primary_class)}]" if primary_class else ""
+            details.append(f"arXiv:{_latex_citation_escape(arxiv)}{subject}")
+        else:
+            details.append("preprint")
         if year:
-            details.append(f"({year})")
+            details.append(year)
 
     if doi:
         details.append(f"doi: {doi}")
@@ -340,12 +354,12 @@ def bibtex_controls(entry: dict[str, Any], lang: str) -> str:
     bibtex_id = f"{identifier}-bibtex"
     bibitem_id = f"{identifier}-bibitem"
     copied_label = "已複製" if lang == "zh" else "Copied"
-    copy_bibtex = "複製 biblatex" if lang == "zh" else "Copy biblatex"
+    copy_bibtex = "複製 BibTeX" if lang == "zh" else "Copy BibTeX"
     copy_bibitem = r"複製 \bibitem" if lang == "zh" else r"Copy \bibitem"
     dialog_label = "引用格式" if lang == "zh" else "Citation formats"
     choose_label = "選擇格式後可直接複製" if lang == "zh" else "Choose a format, then copy it."
     close_label = "關閉" if lang == "zh" else "Close"
-    bibtex_format_label = "biblatex"
+    bibtex_format_label = "BibTeX"
     bibitem_format_label = r"LaTeX \bibitem"
     return (
         f'<button class="publication-action pub-citation-toggle" type="button" '
@@ -359,7 +373,7 @@ def bibtex_controls(entry: dict[str, Any], lang: str) -> str:
         f'<div class="citation-format-tabs" role="tablist" aria-label="{esc(dialog_label)}">'
         f'<button type="button" class="citation-format-tab active" role="tab" aria-selected="true" '
         f'aria-controls="{esc(bibtex_id)}" data-citation-panel="{esc(identifier)}" '
-        f'data-citation-format="bibtex"><span>biblatex</span><small>.bib</small></button>'
+        f'data-citation-format="bibtex"><span>BibTeX</span><small>.bib</small></button>'
         f'<button type="button" class="citation-format-tab" role="tab" aria-selected="false" '
         f'aria-controls="{esc(bibitem_id)}" data-citation-panel="{esc(identifier)}" '
         f'data-citation-format="bibitem"><span>LaTeX \\bibitem</span><small>thebibliography</small></button></div>'
@@ -722,12 +736,25 @@ def render_activity_groups(
     return render_status_groups(items, render_item, lambda item: activity_finished(item, today), *labels, lang)
 
 
+# The break starts, not the ends of the administrative semesters, determine
+# when teaching moves into the archive. See the NTHU 115 academic calendar:
+# https://dgaa.site.nthu.edu.tw/var/file/209/1209/img/275/646100356.pdf
+NTHU_BREAK_STARTS = {
+    (2026, 9): date(2026, 12, 28),
+    (2027, 3): date(2027, 6, 7),
+}
+
+
 def teaching_finished(item: dict[str, Any], today: date) -> bool:
-    # Use typical academic term boundaries, not an individual course's final exam.
     year, season = (int(part) for part in date_key(item).split("-")[:2])
     if not year or season not in {3, 6, 9, 12}:
         return True
-    boundary = {3: (year, 7), 6: (year, 9), 9: (year + 1, 2), 12: (year + 1, 3)}
+    if item.get("group_id") == "national-tsing-hua-university":
+        break_start = NTHU_BREAK_STARTS.get((year, season))
+        if break_start is not None:
+            return today >= break_start
+    # For terms without a published break date, use a conservative boundary.
+    boundary = {3: (year, 8), 6: (year, 9), 9: (year + 1, 2), 12: (year + 1, 3)}
     return today >= date(*boundary[season], 1)
 
 
@@ -1506,7 +1533,7 @@ def render_404_page(data: dict[str, Any], today: date) -> str:
           {header}
           <main class="not-found-main" id="main-{lang}">
             <section class="not-found-card">
-              <div class="not-found-code">404</div>
+              <div class="not-found-kicker"><span class="not-found-code">404</span><span>{esc(error["eyebrow"][lang])}</span></div>
               <h1>{esc(error["title"][lang])}</h1>
               <p class="not-found-description">{esc(error["description"][lang])}</p>
               {redirect}
@@ -1532,24 +1559,10 @@ def render_404_page(data: dict[str, Any], today: date) -> str:
   <script defer src="{esc(script_url)}"></script>
   <style>
     :root{{--nf-background:{colors["background"]};--nf-surface:{colors["surface"]};--nf-accent:{colors["accent"]};--nf-text:{colors["text"]};--nf-muted:{colors["muted"]};--nf-button:{colors["button"]};--nf-button-text:{colors["button_text"]}}}
-    body{{margin:0;background:var(--nf-background);color:var(--nf-text)}}
-    .not-found-language{{min-height:100vh;display:flex;flex-direction:column}}
-    .not-found-main{{width:min(900px,calc(100% - 32px));margin:auto;flex:1;display:grid;place-items:center;padding:48px 0 72px}}
-    .not-found-card{{width:100%;text-align:center;padding:clamp(36px,7vw,76px);border:1px solid color-mix(in srgb,var(--nf-text) 14%,transparent);border-radius:28px;background:var(--nf-surface);box-shadow:0 24px 60px color-mix(in srgb,var(--nf-text) 10%,transparent)}}
-    .not-found-code{{font:800 clamp(4.5rem,16vw,9rem)/.85 Georgia,"Times New Roman",serif;color:color-mix(in srgb,var(--nf-accent) 18%,transparent)}}
-    .not-found-eyebrow{{margin:1.3rem 0 .5rem;text-transform:uppercase;letter-spacing:.15em;color:var(--nf-accent);font-size:.78rem;font-weight:900}}
-    .not-found-card h1{{margin:.25rem 0 1rem;color:var(--nf-text);font-size:clamp(2rem,6vw,4.2rem)}}
-    .not-found-description{{max-width:680px;margin:0 auto;color:var(--nf-muted);font-size:1.08rem}}
-    .not-found-redirect{{margin:1rem 0 0;color:var(--nf-accent);font-weight:800}}
-    .not-found-actions{{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}}
-    .not-found-button{{display:inline-flex;padding:11px 17px;border-radius:999px;font-weight:850;text-decoration:none;border:1px solid var(--nf-button)}}
-    .not-found-button.primary{{background:var(--nf-button);color:var(--nf-button-text)}}.not-found-button.secondary{{background:transparent;color:var(--nf-button)}}
-    .not-found-language .site-footer{{margin-top:auto}}
-    .nav-language-button{{font:inherit;cursor:pointer}}
   </style>
   <link rel="stylesheet" href="{esc(compact_url)}">
   <link rel="stylesheet" href="{esc(_absolute_url(base, 'assets/site-design.css'))}?v=20261220">
-  <link rel="stylesheet" href="{esc(_absolute_url(base, 'assets/site-interior.css'))}?v=20261220">
+  <link rel="stylesheet" href="{esc(_absolute_url(base, 'assets/site-interior.css'))}?v=20261220-not-found">
   <script defer src="{esc(_absolute_url(base, 'assets/site-design.js'))}?v=20261220"></script>
 </head>
 <body data-page="404">

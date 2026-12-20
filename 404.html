@@ -19,25 +19,11 @@
   <link rel="stylesheet" href="https://hctsui.org/assets/style.css">
   <script defer src="https://hctsui.org/assets/script.js?v=20261220"></script>
   <style>
-    :root{--nf-background:#f8f6f2;--nf-surface:#ffffff;--nf-accent:#304858;--nf-text:#26313d;--nf-muted:#69727a;--nf-button:#2c4758;--nf-button-text:#ffffff}
-    body{margin:0;background:var(--nf-background);color:var(--nf-text)}
-    .not-found-language{min-height:100vh;display:flex;flex-direction:column}
-    .not-found-main{width:min(900px,calc(100% - 32px));margin:auto;flex:1;display:grid;place-items:center;padding:48px 0 72px}
-    .not-found-card{width:100%;text-align:center;padding:clamp(36px,7vw,76px);border:1px solid color-mix(in srgb,var(--nf-text) 14%,transparent);border-radius:28px;background:var(--nf-surface);box-shadow:0 24px 60px color-mix(in srgb,var(--nf-text) 10%,transparent)}
-    .not-found-code{font:800 clamp(4.5rem,16vw,9rem)/.85 Georgia,"Times New Roman",serif;color:color-mix(in srgb,var(--nf-accent) 18%,transparent)}
-    .not-found-eyebrow{margin:1.3rem 0 .5rem;text-transform:uppercase;letter-spacing:.15em;color:var(--nf-accent);font-size:.78rem;font-weight:900}
-    .not-found-card h1{margin:.25rem 0 1rem;color:var(--nf-text);font-size:clamp(2rem,6vw,4.2rem)}
-    .not-found-description{max-width:680px;margin:0 auto;color:var(--nf-muted);font-size:1.08rem}
-    .not-found-redirect{margin:1rem 0 0;color:var(--nf-accent);font-weight:800}
-    .not-found-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
-    .not-found-button{display:inline-flex;padding:11px 17px;border-radius:999px;font-weight:850;text-decoration:none;border:1px solid var(--nf-button)}
-    .not-found-button.primary{background:var(--nf-button);color:var(--nf-button-text)}.not-found-button.secondary{background:transparent;color:var(--nf-button)}
-    .not-found-language .site-footer{margin-top:auto}
-    .nav-language-button{font:inherit;cursor:pointer}
+    :root{--nf-background:#ffffff;--nf-surface:#fafbf7;--nf-accent:#151515;--nf-text:#111111;--nf-muted:#454b43;--nf-button:#f3f3f1;--nf-button-text:#111111}
   </style>
   <link rel="stylesheet" href="https://hctsui.org/assets/compact.css?v=20261116-contact-hc">
   <link rel="stylesheet" href="https://hctsui.org/assets/site-design.css?v=20261220">
-  <link rel="stylesheet" href="https://hctsui.org/assets/site-interior.css?v=20261220">
+  <link rel="stylesheet" href="https://hctsui.org/assets/site-interior.css?v=20261220-not-found">
   <script defer src="https://hctsui.org/assets/site-design.js?v=20261220"></script>
 </head>
 <body data-page="404">
@@ -45,7 +31,7 @@
           <header class="site-header"><div class="container nav-wrap"><a class="brand" href="https://hctsui.org/index.html">HC Tsui</a><button aria-controls="site-nav-en" aria-expanded="false" class="menu-button" type="button">Menu</button><nav aria-label="Primary navigation" class="site-nav" id="site-nav-en"><div class="nav-tabs" role="group" aria-label="Pages"><a data-nav="home" href="https://hctsui.org/index.html">Home</a><a data-nav="cv" href="https://hctsui.org/cv.html">CV</a><a data-nav="publications" href="https://hctsui.org/publications.html">Publications</a><a data-nav="activities" href="https://hctsui.org/activities.html">Activities</a><a data-nav="teaching" href="https://hctsui.org/teaching.html">Teaching</a><a data-nav="contact" href="https://hctsui.org/contact.html">Contact</a></div><div class="site-search" data-site-search><label class="sr-only" for="site-search-en-404">Search this website</label><input id="site-search-en-404" type="search" autocomplete="off" placeholder="Search" aria-label="Search this website" data-search-index="https://hctsui.org/content/search-index.json" data-search-language="en"><div class="site-search-results" data-search-results hidden></div></div><button aria-label="切換至中文版" class="language-toggle nav-language-button" type="button" data-switch-language>中文</button></nav></div></header>
           <main class="not-found-main" id="main-en">
             <section class="not-found-card">
-              <div class="not-found-code">404</div>
+              <div class="not-found-kicker"><span class="not-found-code">404</span><span>Page not found</span></div>
               <h1>This page does not exist.</h1>
               <p class="not-found-description">The address may be outdated or mistyped. You can return to the homepage or continue browsing the website.</p>
               
@@ -61,7 +47,7 @@
           <header class="site-header"><div class="container nav-wrap"><a class="brand" href="https://hctsui.org/zh/index.html">HC Tsui</a><button aria-controls="site-nav-zh" aria-expanded="false" class="menu-button" type="button">選單</button><nav aria-label="Primary navigation" class="site-nav" id="site-nav-zh"><div class="nav-tabs" role="group" aria-label="Pages"><a data-nav="home" href="https://hctsui.org/zh/index.html">首頁</a><a data-nav="cv" href="https://hctsui.org/zh/cv.html">履歷</a><a data-nav="publications" href="https://hctsui.org/zh/publications.html">論文</a><a data-nav="activities" href="https://hctsui.org/zh/activities.html">學術活動</a><a data-nav="teaching" href="https://hctsui.org/zh/teaching.html">教學</a><a data-nav="contact" href="https://hctsui.org/zh/contact.html">聯絡</a></div><div class="site-search" data-site-search><label class="sr-only" for="site-search-zh-404">搜尋這個網站</label><input id="site-search-zh-404" type="search" autocomplete="off" placeholder="搜尋" aria-label="搜尋這個網站" data-search-index="https://hctsui.org/content/search-index.json" data-search-language="zh"><div class="site-search-results" data-search-results hidden></div></div><button aria-label="Switch to English" class="language-toggle nav-language-button" type="button" data-switch-language>English</button></nav></div></header>
           <main class="not-found-main" id="main-zh">
             <section class="not-found-card">
-              <div class="not-found-code">404</div>
+              <div class="not-found-kicker"><span class="not-found-code">404</span><span>找不到頁面</span></div>
               <h1>這個頁面不存在。</h1>
               <p class="not-found-description">網址可能已更新或輸入有誤。你可以返回首頁，或繼續瀏覽網站內容。</p>
               

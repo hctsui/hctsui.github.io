@@ -144,14 +144,31 @@ class BibtexTests(unittest.TestCase):
         item = self.publication()
         item["primary_category"] = "math.NT"
         text = publication_bibtex(item)
-        self.assertIn("@online{CT26,", text)
+        self.assertIn("@misc{CT26,", text)
         self.assertIn("title = {Algebra Structures of Multiple Eisenstein Series}", text)
         self.assertIn("author = {Ting-Wei Chang and Hung-Chun Tsui}", text)
         self.assertIn("eprint = {2603.10376}", text)
-        self.assertIn("eprinttype = {arxiv}", text)
-        self.assertIn("eprintclass = {math.NT}", text)
-        self.assertNotIn("url =", text)
+        self.assertIn("archivePrefix = {arXiv}", text)
+        self.assertIn("primaryClass = {math.NT}", text)
+        self.assertIn("year = {2026}", text)
+        self.assertIn("url = {https://arxiv.org/abs/2603.10376}", text)
+        self.assertNotIn("date =", text)
         self.assertNotIn("doi =", text)
+
+    def test_arxiv_versions_and_missing_subject(self) -> None:
+        entry = self.publication()
+        entry["arxiv"] = "https://arxiv.org/pdf/math/0301128v2.pdf?download=1"
+        output = publication_bibtex(entry)
+        self.assertIn("eprint = {math/0301128v2}", output)
+        self.assertIn("url = {https://arxiv.org/abs/math/0301128v2}", output)
+        self.assertNotIn("primaryClass", output)
+
+    def test_arxiv_bibitem_is_independent_of_editorial_status(self) -> None:
+        entry = self.publication()
+        entry.update({"primary_category": "math.NT", "publication_state": "under_review"})
+        output = publication_bibitem(entry)
+        self.assertIn("arXiv:2603.10376 [math.NT], 2026.", output)
+        self.assertNotIn("under review", output)
 
     def test_duplicate_author_year_keys_receive_letter_suffixes(self) -> None:
         first = self.publication()
@@ -160,7 +177,7 @@ class BibtexTests(unittest.TestCase):
         assign_citation_keys(data)
         self.assertEqual(first["_citation_key"], "CT26a")
         self.assertEqual(second["_citation_key"], "CT26b")
-        self.assertIn("@online{CT26a,", publication_bibtex(first))
+        self.assertIn("@misc{CT26a,", publication_bibtex(first))
         self.assertIn(r"\bibitem{CT26b}", publication_bibitem(second))
 
     def test_manual_bibtex_wins(self) -> None:
@@ -267,6 +284,7 @@ class BibtexTests(unittest.TestCase):
         self.assertIn("journal = {International Mathematics Research Notices}", biblatex)
         self.assertNotIn("journaltitle =", biblatex)
         self.assertNotIn("shortjournal =", biblatex)
+        self.assertIn("year = {2026}", biblatex)
         self.assertIn("note = {To appear}", biblatex)
         self.assertNotIn("pubstate =", biblatex)
         self.assertIn("doi = {10.1093/imrn/example}", biblatex)
