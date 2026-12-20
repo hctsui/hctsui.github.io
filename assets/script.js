@@ -272,6 +272,7 @@ document.querySelectorAll("img[data-photo-candidates]").forEach((image) => {
 });
 
 /* Publication citation panels, format tabs, and clipboard copy. */
+const citationCopyState = new WeakMap();
 document.addEventListener("click", async (event) => {
   const toggle = event.target.closest(
     "[data-citation-toggle], [data-bibtex-toggle]",
@@ -347,7 +348,13 @@ document.addEventListener("click", async (event) => {
   const target = document.getElementById(targetId);
   const text = target?.querySelector("code")?.textContent || "";
   if (!text) return;
-  const original = copyButton.textContent;
+  let state = citationCopyState.get(copyButton);
+  if (!state) {
+    state = { label: copyButton.textContent, timer: null, attempt: 0 };
+    citationCopyState.set(copyButton, state);
+  }
+  clearTimeout(state.timer);
+  const attempt = ++state.attempt;
   let copied = false;
   try {
     await navigator.clipboard.writeText(text);
@@ -365,15 +372,16 @@ document.addEventListener("click", async (event) => {
       area.remove();
     }
   }
+  if (attempt !== state.attempt) return;
   copyButton.textContent = copied
     ? copyButton.dataset.copiedLabel || "Copied"
     : document.documentElement.lang.startsWith("zh")
       ? "複製失敗；請手動選取"
       : "Copy failed; select manually";
   if (!copied) target.querySelector("pre")?.focus({ preventScroll: true });
-  setTimeout(() => {
-    copyButton.textContent = original;
-  }, copied ? 1800 : 2600);
+  state.timer = setTimeout(() => {
+    if (attempt === state.attempt) copyButton.textContent = state.label;
+  }, copied ? 1450 : 2600);
 });
 
 /* Optional Web3Forms / Cloudflare Worker contact form. */

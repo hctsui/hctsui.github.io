@@ -1408,7 +1408,7 @@ def render_404_page(data: dict[str, Any], today: date) -> str:
     secondary = {lang: _absolute_url(base, error["secondary_url"][lang]) for lang in ("en", "zh")}
     css_url = _absolute_url(base, "assets/style.css")
     compact_url = _absolute_url(base, "assets/compact.css?v=20261116-contact-hc")
-    script_url = _absolute_url(base, "assets/script.js") + "?v=20260925-visible-math"
+    script_url = _absolute_url(base, "assets/script.js") + "?v=20261220"
     favicon_url = _absolute_url(base, "assets/images/favicon.ico")
     touch_url = _absolute_url(base, "assets/images/carlitz-period-180.png")
     language_payload = json.dumps({"home": home, "redirect": error["auto_redirect"]}, ensure_ascii=False, separators=(",", ":"))
@@ -1444,7 +1444,7 @@ def render_404_page(data: dict[str, Any], today: date) -> str:
         </div>'''
 
     page = f'''<!doctype html>
-<html lang="en">
+<html data-final-site="" data-design="v23" data-mast="h07" data-round="four" data-lab="news" data-splitstyle="t07" data-entry-style="e07" data-e07-edit="t07" data-contact-style="c02" data-foot-style="f06" lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1472,6 +1472,9 @@ def render_404_page(data: dict[str, Any], today: date) -> str:
     .nav-language-button{{font:inherit;cursor:pointer}}
   </style>
   <link rel="stylesheet" href="{esc(compact_url)}">
+  <link rel="stylesheet" href="{esc(_absolute_url(base, 'assets/site-design.css'))}?v=20261220">
+  <link rel="stylesheet" href="{esc(_absolute_url(base, 'assets/site-interior.css'))}?v=20261220">
+  <script defer src="{esc(_absolute_url(base, 'assets/site-design.js'))}?v=20261220"></script>
 </head>
 <body data-page="404">
   {language_panel("en")}
