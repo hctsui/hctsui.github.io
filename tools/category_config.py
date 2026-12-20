@@ -237,7 +237,7 @@ def _base_categories(data: dict[str, Any]) -> list[dict[str, Any]]:
 
     defaults = {
         "home_publications": ({"en": "Recent work", "zh": "近期成果"}, {"en": "Selected Publications", "zh": "精選論文"}),
-        "home_upcoming": ({"en": "Calendar", "zh": "行程"}, {"en": "Upcoming", "zh": "近期活動"}),
+        "home_upcoming": ({"en": "Calendar", "zh": "行程"}, {"en": "Upcoming Events", "zh": "近期活動"}),
         "home_contact": ({"en": "Contact", "zh": "聯絡資訊"}, {"en": "Get in touch", "zh": "聯絡"}),
         "cv_research": ({"en": "Fields", "zh": "研究方向"}, {"en": "Research Interests", "zh": "研究領域"}),
         "cv_education": ({"en": "Degrees", "zh": "學位"}, {"en": "Education", "zh": "學歷"}),

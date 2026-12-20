@@ -12,7 +12,7 @@ HEADING_DEFAULTS: dict[str, dict[str, dict[str, str]]] = {
     },
     "home_upcoming": {
         "label": {"en": "Calendar", "zh": "行程"},
-        "title": {"en": "Upcoming", "zh": "近期活動"},
+        "title": {"en": "Upcoming Events", "zh": "近期活動"},
     },
     "home_contact": {
         "label": {"en": "Contact", "zh": "聯絡資訊"},
