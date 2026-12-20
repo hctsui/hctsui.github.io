@@ -51,8 +51,8 @@
     heading.textContent = zh ? "關於我" : "About me";
     const text = document.createElement("p");
     text.innerHTML = zh
-      ? "我研究正特徵下的多重 zeta 值、Carlitz 多重 polylogarithms 和多重 Eisenstein 級數，尤其關心如何用 <i>t</i>-模組與 <i>t</i>-動機理解這些特殊值之間的關係。"
-      : "I study multiple zeta values, Carlitz multiple polylogarithms, and multiple Eisenstein series in positive characteristic, using <i>t</i>-modules and <i>t</i>-motives to understand relations among these special values.";
+      ? "我的研究興趣包括算術幾何、超越數論、函數體算術與多重 zeta 值，尤其關注這些領域的交會。我用 <i>t</i>-模組與 <i>t</i>-動機研究函數體上自然出現的算術結構，以及相關的特殊函數與特殊值，例如多重 polylogarithms 和 zeta 值。"
+      : "I am interested in arithmetic geometry, transcendence theory, function field arithmetic, and multiple zeta values, especially where these areas intersect. I use <i>t</i>-modules and <i>t</i>-motives to study the arithmetic structures that arise over function fields, as well as related special functions and values, such as multiple polylogarithms and zeta values.";
     about.append(heading, text);
   }
   copy.classList.add("studio-intro");
