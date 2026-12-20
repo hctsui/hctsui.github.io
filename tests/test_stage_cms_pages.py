@@ -32,6 +32,13 @@ class StageCmsPagesTests(unittest.TestCase):
         for relative in expected:
             self.assertEqual((self.destination / relative).read_text(encoding="utf-8"), relative)
 
+    def test_stages_valid_id_truncated_at_a_separator(self):
+        long_id = "a" * 63 + "-suffix"
+        generated = "a" * 63 + "-.html"
+        self.write_page(generated)
+        self.stage({"id": long_id})
+        self.assertTrue((self.destination / generated).is_file())
+
     def test_declared_path_cannot_override_cms_generated_path(self):
         self.write_page("service.html")
         self.stage({"id": "service", "path": {"en": "../private.html"}})

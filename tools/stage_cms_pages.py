@@ -8,7 +8,7 @@ import sys
 
 from category_config import PAGE_DEFAULTS, normalized_pages
 
-SLUG = r"[a-z0-9]+(?:-[a-z0-9]+)*"
+SLUG = r"[a-z0-9][a-z0-9-]{0,63}"
 
 
 def stage_pages(root: Path, destination: Path, data: dict) -> None:
