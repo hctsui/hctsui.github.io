@@ -339,7 +339,7 @@ html[data-final-site] body[data-page]:not([data-page=home]) main > .managed-cate
 }
 
 /* Publications use the homepage's individual paper cards rather than a shared sheet. */
-html[data-final-site] body[data-page=publications] main.studio-papers {
+html[data-final-site] body[data-page=publications] main.studio-papers > .managed-category {
   counter-reset: paper-order;
 }
 html[data-final-site][data-e07-edit] body[data-page=publications] main.studio-papers > .managed-category.section > .container {
