@@ -3,14 +3,12 @@
 from __future__ import annotations
 
 import json
-import os
-from datetime import date, datetime
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
-from zoneinfo import ZoneInfo
 
 from category_config import all_items, categories_for_page, migrate_category_data, validate_category_data
-from homepage_config import activity_visible_on_activities, homepage_activities, validate_homepage_config
+from homepage_config import validate_homepage_config
 from people_config import load_people, validate_people
 from site_settings_config import current_site_settings, validate_site_settings
 from process_request import migrate_data
@@ -131,11 +129,6 @@ page_files = {
     "teaching": ("teaching.html", "zh/teaching.html"),
     "contact": ("contact.html", "zh/contact.html"),
 }
-today_override = os.environ.get("SITE_TODAY", "")
-today = date.fromisoformat(today_override) if today_override else datetime.now(
-    ZoneInfo(data.get("settings", {}).get("timezone", "Asia/Tokyo"))
-).date()
-upcoming_ids = {str(item.get("id") or "") for item in homepage_activities(data, today)}
 for page_id, files in page_files.items():
     categories = [c for c in categories_for_page(data, page_id) if c.get("show_on_web", True)]
     for rel in files:
@@ -148,15 +141,11 @@ for page_id, files in page_files.items():
         for category in categories:
             category_id = category["id"]
             count = text.count(f'data-category-id="{category_id}"')
-            # The generated Activities page applies the same date gates and
-            # omits items already shown in homepage Upcoming.
             has_items = any(
                 item.get("category_id") == category_id
-                and (
-                    page_id != "activities"
-                    or (activity_visible_on_activities(item, today)
-                        and str(item.get("id") or "") not in upcoming_ids)
-                )
+                or any(placement.get("category_id") == category_id
+                       for placement in item.get("display_placements", [])
+                       if isinstance(placement, dict))
                 for item in all_items(data)
             )
             if has_items and count != 1:

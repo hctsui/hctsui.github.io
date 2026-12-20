@@ -496,3 +496,23 @@ html[data-final-site] body[data-page=contact] main #contact-form {
     row-gap: 13px;
   }
 }
+
+/* Organization entries share the public activity role treatment. */
+html[data-final-site] body[data-page]:not([data-page=home]) main .organization-item .organization-meta:empty {
+  display: none;
+}
+html[data-final-site] body[data-page]:not([data-page=home]) main .organization-item .organization-badge {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #111;
+  font: 650 .8rem/1.4 Inter,Arial,sans-serif;
+  white-space: normal;
+}
+html[data-final-site] body[data-page]:not([data-page=home]) main .organization-item .organization-badge + .organization-badge::before {
+  content: "·";
+  margin-inline-end: .45rem;
+}

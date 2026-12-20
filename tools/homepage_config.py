@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 import copy
-from datetime import date, timedelta
+from datetime import date
 from typing import Any
 
+from category_config import normalized_categories
 from people_config import link_people_html, load_people
 
 MAX_HOMEPAGE_ITEMS = 50
@@ -135,21 +136,6 @@ def _active_activity(item: dict[str, Any], today: date) -> bool:
     return bool(final_date and final_date >= today.isoformat())
 
 
-def activity_visible_on_activities(item: dict[str, Any], today: date) -> bool:
-    """Date when a scheduled item first enters the public Activities page."""
-    kind = str(item.get("type") or "")
-    start = str(item.get("start_date") or "")
-    if kind == "conference":
-        # Future conferences are not public Activities, even when the
-        # homepage's Upcoming selection omits them. Keep undated records.
-        return not start or start <= today.isoformat()
-    if kind in {"organization", "visit"}:
-        return bool(start and start <= today.isoformat())
-    if kind == "talk":
-        return bool(start and start <= (today + timedelta(days=2)).isoformat())
-    return True
-
-
 def _preferred_order(items: list[dict[str, Any]], selected_ids: list[str]) -> list[dict[str, Any]]:
     """Keep the selected set, but apply an optional user-defined relative order."""
     by_id = {str(item.get("id")): item for item in items}
@@ -174,9 +160,14 @@ def homepage_publications(data: dict[str, Any]) -> list[dict[str, Any]]:
 
 def homepage_activities(data: dict[str, Any], today: date) -> list[dict[str, Any]]:
     config = normalized_homepage_config(data)["activities"]
+    hidden_categories = {
+        category["id"] for category in normalized_categories(data)
+        if not category.get("show_on_web", True)
+    }
     items = [
         item for item in data.get("activities", [])
-        if _active_activity(item, today)
+        if item.get("category_id") not in hidden_categories
+        and _active_activity(item, today)
         and (
             item.get("type") == "conference"
             or (item.get("type") == "visit" and str(item.get("start_date") or "") > today.isoformat())

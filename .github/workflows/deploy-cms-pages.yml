@@ -63,6 +63,7 @@ jobs:
           test -f tools/process_request.py
           test -f tools/process_batch_request.py
           test -f tools/build_site.py
+          test -f tools/stage_cms_pages.py
           test -f tools/people_config.py
           test -f tools/publication_config.py
           test -f tools/markup_config.py
@@ -207,6 +208,7 @@ jobs:
           cp index.html cv.html publications.html activities.html teaching.html contact.html dossier.html 404.html robots.txt sitemap.xml _site/
           cp google*.html _site/
           cp -R assets zh admin content files _site/
+          python3 tools/stage_cms_pages.py _site
           touch _site/.nojekyll
 
       - name: Configure GitHub Pages
