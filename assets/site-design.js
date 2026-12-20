@@ -26,6 +26,11 @@
     center.append(link);
   });
 
+  const publicationPage = document.querySelector("body[data-page=publications] main");
+  if (publicationPage) {
+    publicationPage.classList.add("studio-papers");
+    decoratePublications(publicationPage);
+  }
   const main = document.querySelector("body[data-page=home] main");
   if (!main) return;
   const hero = main.querySelector(".home-hero");
@@ -99,55 +104,59 @@
     heading.before(row);
     row.append(heading, all);
   }
-  papers?.querySelectorAll(".publication").forEach(article => {
-    const title = article.querySelector("h3");
-    if (!title) return;
-    const venue = article.querySelector(".venue");
-    const journal = venue?.querySelector(":scope > strong");
-    const label = document.createElement("p");
-    label.className = "t07-journal";
-    if (journal?.textContent.trim()) {
-      label.dataset.kind = "journal";
-      label.append(journal);
-      if (!venue.textContent.trim() && !venue.children.length) venue.remove();
-    } else {
-      label.dataset.kind = "preprint";
-      label.textContent = "Preprint";
-    }
-    const meta = document.createElement("div");
-    meta.className = "t07-paper-meta";
-    const year = article.querySelector(":scope > .pub-year");
-    if (year) meta.append(year);
-    meta.append(label);
-    title.before(meta);
-    const pdf = [...article.querySelectorAll(".pub-links a[href]")].find(link => {
-      const url = new URL(link.href);
-      return /^https?:$/.test(url.protocol) && /\.pdf$/i.test(url.pathname);
-    });
-    if (pdf && !title.querySelector("a")) {
-      const link = document.createElement("a");
-      link.className = "t07-pdf-title";
-      for (const name of ["href", "target", "rel", "download"]) {
-        if (pdf.hasAttribute(name)) link.setAttribute(name, pdf.getAttribute(name));
+  decoratePublications(papers);
+
+  function decoratePublications(scope) {
+    scope?.querySelectorAll(".publication").forEach(article => {
+      const title = article.querySelector("h3");
+      if (!title) return;
+      const venue = article.querySelector(".venue");
+      const journal = venue?.querySelector(":scope > strong");
+      const label = document.createElement("p");
+      label.className = "t07-journal";
+      if (journal?.textContent.trim()) {
+        label.dataset.kind = "journal";
+        label.append(journal);
+        if (!venue.textContent.trim() && !venue.children.length) venue.remove();
+      } else {
+        label.dataset.kind = "preprint";
+        label.textContent = "Preprint";
       }
-      link.append(...title.childNodes);
-      title.append(link);
-    }
-  });
-  papers?.querySelectorAll(".citation-panel").forEach(panel => {
-    const tabs = panel.querySelector(".citation-format-tabs");
-    const close = panel.querySelector("[data-citation-close]");
-    const header = panel.querySelector(".citation-panel-header");
-    if (!tabs || !close || !header) return;
-    const copies = [...panel.querySelectorAll("[data-copy-citation]")];
-    for (const copy of copies) {
-      const format = copy.closest("[data-citation-view]")?.dataset.citationView;
-      if (format) copy.dataset.t07Copy = format;
-    }
-    header.classList.add("t07-citation-tools");
-    const actions = document.createElement("div");
-    actions.className = "t07-citation-actions";
-    actions.append(...copies, close);
-    header.replaceChildren(tabs, actions);
-  });
+      const meta = document.createElement("div");
+      meta.className = "t07-paper-meta";
+      const year = article.querySelector(":scope > .pub-year");
+      if (year) meta.append(year);
+      meta.append(label);
+      title.before(meta);
+      const pdf = [...article.querySelectorAll(".pub-links a[href]")].find(link => {
+        const url = new URL(link.href);
+        return /^https?:$/.test(url.protocol) && /\.pdf$/i.test(url.pathname);
+      });
+      if (pdf && !title.querySelector("a")) {
+        const link = document.createElement("a");
+        link.className = "t07-pdf-title";
+        for (const name of ["href", "target", "rel", "download"]) {
+          if (pdf.hasAttribute(name)) link.setAttribute(name, pdf.getAttribute(name));
+        }
+        link.append(...title.childNodes);
+        title.append(link);
+      }
+    });
+    scope?.querySelectorAll(".citation-panel").forEach(panel => {
+      const tabs = panel.querySelector(".citation-format-tabs");
+      const close = panel.querySelector("[data-citation-close]");
+      const header = panel.querySelector(".citation-panel-header");
+      if (!tabs || !close || !header) return;
+      const copies = [...panel.querySelectorAll("[data-copy-citation]")];
+      for (const copy of copies) {
+        const format = copy.closest("[data-citation-view]")?.dataset.citationView;
+        if (format) copy.dataset.t07Copy = format;
+      }
+      header.classList.add("t07-citation-tools");
+      const actions = document.createElement("div");
+      actions.className = "t07-citation-actions";
+      actions.append(...copies, close);
+      header.replaceChildren(tabs, actions);
+    });
+  }
 })();

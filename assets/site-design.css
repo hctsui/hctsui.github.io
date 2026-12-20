@@ -273,10 +273,10 @@ html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-lab] [data-studio] .studio
 html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-lab] [data-studio] .studio-papers .t07-paper-meta .pub-year::after{content:"·";padding-inline-start:.53em;color:#6b7166}
 html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-lab] [data-studio] .studio-papers .t07-paper-meta .t07-journal{color:#111;margin:0;min-width:0}
 html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-lab] [data-studio] :is(.studio-papers,.studio-events) .home-section-head{border-bottom:1px solid #c3c8bd;padding-bottom:8px;margin-bottom:13px;}
-html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-lab] body[data-page=home] .studio-papers button[data-citation-toggle],
-html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-lab] body[data-page=home] .studio-papers button[data-citation-toggle][aria-expanded=true]{background:#f3f3f1!important;color:#111!important;border-color:#cececa!important;box-shadow:none!important;}
-html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-lab] body[data-page=home] .studio-papers button[data-citation-toggle]:is(:hover,:focus-visible){background:#e5e6e2!important}
-html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-lab] body[data-page=home] .studio-papers button[data-citation-toggle][aria-expanded=true]:is(:hover,:focus-visible){background:#f3f3f1!important}
+html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-lab] body:is([data-page=home],[data-page=publications]) .studio-papers button[data-citation-toggle],
+html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-lab] body:is([data-page=home],[data-page=publications]) .studio-papers button[data-citation-toggle][aria-expanded=true]{background:#f3f3f1!important;color:#111!important;border-color:#cececa!important;box-shadow:none!important;}
+html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-lab] body:is([data-page=home],[data-page=publications]) .studio-papers button[data-citation-toggle]:is(:hover,:focus-visible){background:#e5e6e2!important}
+html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-lab] body:is([data-page=home],[data-page=publications]) .studio-papers button[data-citation-toggle][aria-expanded=true]:is(:hover,:focus-visible){background:#f3f3f1!important}
 html:is([data-e07-edit=t06],[data-e07-edit=t07]) .studio-papers :is([data-citation-toggle][aria-expanded=true],.citation-close)::before,
 html:is([data-e07-edit=t06],[data-e07-edit=t07]) .studio-papers :is([data-citation-toggle][aria-expanded=true],.citation-close)::after{content:none!important;display:none!important}
 html:is([data-e07-edit=t06],[data-e07-edit=t07]) .studio-papers .citation-panel{background:#fff;border:1px solid #d9dcd4;border-radius:0;box-shadow:none;
@@ -286,14 +286,14 @@ html:is([data-e07-edit=t06],[data-e07-edit=t07]) .studio-papers .t07-citation-to
 html:is([data-e07-edit=t06],[data-e07-edit=t07]) .studio-papers .t07-citation-tools :is(.citation-format-tabs,.t07-citation-actions){display:flex;align-items:center;gap:3px 10px;margin:0;padding:0;background:none;border:0;flex-wrap:wrap;}
 html:is([data-e07-edit=t06],[data-e07-edit=t07]) .studio-papers .t07-citation-tools .citation-format-tab small,
 html:is([data-e07-edit=t06],[data-e07-edit=t07]) .studio-papers .citation-format-view .citation-toolbar{display:none}
-html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-lab] body[data-page=home] .studio-papers .t07-citation-tools :is(.citation-format-tab,.citation-copy,.citation-close){display:inline-flex;align-items:center;justify-content:center;min-height:32px;
+html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-lab] body:is([data-page=home],[data-page=publications]) .studio-papers .t07-citation-tools :is(.citation-format-tab,.citation-copy,.citation-close){display:inline-flex;align-items:center;justify-content:center;min-height:32px;
  border:0;border-radius:0;box-shadow:none;background:transparent!important;color:#111!important;padding:3px 5px;line-height:1.25;}
-html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-lab] body[data-page=home] .studio-papers .t07-citation-tools :is(.citation-format-tab,.citation-copy){font:550 .79rem/1.25 system-ui,sans-serif}
+html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-lab] body:is([data-page=home],[data-page=publications]) .studio-papers .t07-citation-tools :is(.citation-format-tab,.citation-copy){font:550 .79rem/1.25 system-ui,sans-serif}
 html:is([data-e07-edit=t06],[data-e07-edit=t07]) .studio-papers .t07-citation-tools .citation-format-tab span{font-weight:inherit}
 html:is([data-e07-edit=t06],[data-e07-edit=t07]) .studio-papers .t07-citation-tools .citation-format-tab.active{text-decoration:underline;text-underline-offset:.25em;font-weight:720}
-html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-lab] body[data-page=home] .studio-papers .t07-citation-tools [data-t07-copy]{display:none}
-html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-lab] body[data-page=home] .studio-papers .citation-panel:has([data-citation-view=bibtex]:not([hidden])) [data-t07-copy=bibtex],
-html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-lab] body[data-page=home] .studio-papers .citation-panel:has([data-citation-view=bibitem]:not([hidden])) [data-t07-copy=bibitem]{display:inline-flex}
+html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-lab] body:is([data-page=home],[data-page=publications]) .studio-papers .t07-citation-tools [data-t07-copy]{display:none}
+html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-lab] body:is([data-page=home],[data-page=publications]) .studio-papers .citation-panel:has([data-citation-view=bibtex]:not([hidden])) [data-t07-copy=bibtex],
+html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-lab] body:is([data-page=home],[data-page=publications]) .studio-papers .citation-panel:has([data-citation-view=bibitem]:not([hidden])) [data-t07-copy=bibitem]{display:inline-flex}
 html:is([data-e07-edit=t06],[data-e07-edit=t07]) .studio-papers .citation-panel pre{background:#f8f9f6;color:#20231f;font-size:.76rem;padding:.65rem .73rem;}
 html:is([data-e07-edit=t06],[data-e07-edit=t07])[data-entry-style][data-lab] body[data-page=home] [data-studio] :is(.studio-papers .publication,.studio-events .timeline-item){background-color:#fafbf7!important;
  background-image:linear-gradient(#eff1ea 1px,transparent 1px),linear-gradient(90deg,#eff1ea 1px,transparent 1px)!important;
