@@ -1566,7 +1566,7 @@ def build(today: date, update_date: bool = True) -> list[Path]:
         # Contact is rebuilt from another page's shell; keep its own style revision.
         new = re.sub(
             r'(assets/site-interior\.css)(?:\?[^"]*)?',
-            r'\g<1>?v=20261220-contact',
+            r'\g<1>?v=20261220-contact-inset',
             new,
             count=1,
         )
