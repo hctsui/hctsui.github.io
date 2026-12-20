@@ -34,7 +34,7 @@ html[data-final-site] body[data-page]:not([data-page=home]) main > :is(.page-her
   max-width: var(--inner-measure);
   width: calc(100% - 2 * var(--inner-inset));
   margin: clamp(8px,1.4vw,20px) auto 0;
-  padding: clamp(20px,4vw,48px) 0;
+  padding: clamp(20px,4vw,48px) 0 clamp(14px,2.75vw,32px);
   overflow: visible;
   border: 0;
   border-top: 7px solid #151515;
@@ -75,6 +75,10 @@ html[data-final-site] body[data-page]:not([data-page=home]) main > :is(.section,
   border: 0;
   background: transparent;
   padding-block: clamp(24px,3vw,38px) 0;
+}
+/* Tighten only the lead-in to the first content block, not subsequent sections. */
+html[data-final-site] body[data-page]:not([data-page=home]) main > :is(.page-hero,.contact-page-hero) + :is(.section,.contact-details-section,.contact-page-section) {
+  padding-block-start: clamp(16px,2vw,26px);
 }
 html[data-final-site] body[data-page]:not([data-page=home]) main > :is(.section,.contact-details-section,.contact-page-section):last-child {
   padding-bottom: clamp(30px,5vw,65px);
