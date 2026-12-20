@@ -315,3 +315,25 @@ html[data-final-site] body[data-page=404] main :is(.not-found-code,.not-found-de
     width: 100%;
   }
 }
+/* One continuous sheet per category, with no second grid behind its entries. */
+html[data-final-site] body[data-page]:not([data-page=home]) main > .managed-category.section > .container {
+  box-sizing: border-box;
+  padding: clamp(14px,2.4vw,32px);
+  background-color: var(--inner-paper) !important;
+  background-image: var(--inner-grid) !important;
+  background-size: 24px 24px;
+}
+html[data-final-site] body[data-page]:not([data-page=home]) main > .managed-category.section .section-title {
+  padding-top: .64rem;
+}
+html[data-final-site] body[data-page]:not([data-page=home]) main > .managed-category.section :is(.publication,.timeline-item,.compact-list article,.interest-summary-item,.teaching-card) {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0;
+  box-shadow: none;
+  padding-inline: 0;
+}
+html[data-final-site] body[data-page]:not([data-page=home]) main > .managed-category.section :is(.publication-list,.timeline,.compact-list,.interest-summary,.teaching-grid) {
+  background: transparent;
+  margin-bottom: 0;
+}
