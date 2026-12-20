@@ -440,9 +440,12 @@ html[data-final-site] body[data-page=activities] main .timeline-item h3 .role-no
   font: 650 .8rem/1.4 Inter,Arial,sans-serif;
   white-space: normal;
 }
+html[data-final-site] body[data-page=contact] main {
+  --contact-sheet-inset: clamp(18px,2.65vw,40px);
+}
 html[data-final-site] body[data-page=contact] main .contact-form-shell {
   box-sizing: border-box;
-  padding: clamp(14px,2.4vw,32px);
+  padding: clamp(14px,2.4vw,32px) var(--contact-sheet-inset);
   background-color: var(--inner-paper);
   background-image: var(--inner-grid);
   background-size: 24px 24px;
@@ -451,7 +454,7 @@ html[data-final-site] body[data-page=contact] main .contact-form-shell {
 /* The contact directory follows the homepage's C02 arrangement and type. */
 html[data-final-site][data-contact-style=c02] body[data-page=contact] main > .contact-details-section > .container {
   box-sizing: border-box;
-  padding: clamp(18px,2.65vw,40px);
+  padding: var(--contact-sheet-inset);
   background-color: var(--inner-paper);
   background-image: var(--inner-grid);
   background-size: 24px 24px;
