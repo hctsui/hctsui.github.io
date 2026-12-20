@@ -72,6 +72,23 @@ class ActivityScheduleTests(unittest.TestCase):
             self.assertNotIn('data-entry-id="conference"', self.activity_markup(day, "en"))
             self.assertNotIn(conference, homepage_activities(self.data, day))
 
+    def test_unfinished_group_precedes_separator_and_preserves_order(self):
+        past = dict(self.items[-1], id="past", order=0, start_date="2026-12-10", end_date="2026-12-11")
+        ongoing = dict(self.items[-1], id="ongoing", order=2, start_date="2027-01-06", end_date="2027-01-11")
+        undated = dict(self.items[-1], id="undated", order=3, start_date="", end_date="")
+        self.items[-1]["order"] = 1
+        self.items.extend([past, ongoing, undated])
+        category = next(c for c in categories_for_page(self.data, "activities") if c["kind"] == "conference")
+        for lang in ("en", "zh"):
+            today = date(2027, 1, 11)
+            rendered = render_category(self.data, category, lang, today, 0)
+            marks = ['data-entry-id="conference"', 'data-entry-id="ongoing"', 'activity-finish-divider',
+                     'data-entry-id="past"', 'data-entry-id="undated"']
+            self.assertEqual([rendered.index(m) for m in marks], sorted(rendered.index(m) for m in marks))
+            self.assertEqual(rendered.count('activity-finish-divider'), 1)
+            self.assertNotIn('activity-finish-divider',
+                             render_category(self.data, category, lang, date(2027, 1, 15), 0))
+
     def test_visit_badge_is_localized_and_expires_after_end_date(self) -> None:
         visit = self.items[2]
         for today in (date(2027, 1, 11), date(2027, 1, 14)):

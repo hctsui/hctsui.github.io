@@ -8,6 +8,7 @@ import json
 import os
 import posixpath
 import re
+from collections.abc import Callable
 from datetime import date, datetime
 from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
@@ -15,6 +16,7 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 import process_request as core
+from auto_update_ext import activity_finished
 from category_config import categories_for_page, items_for_category, migrate_category_data, normalized_pages
 from homepage_config import homepage_activities, homepage_publications
 from markup_config import rich_html as safe_rich_html, stored_rich_html
@@ -687,6 +689,24 @@ def category_items(data: dict[str, Any], category: dict[str, Any], today: date) 
     return items_for_category(data, category["id"])
 
 
+def render_activity_groups(
+    items: list[dict[str, Any]], lang: str, today: date,
+    render_item: Callable[[dict[str, Any]], str],
+) -> str:
+    """Keep CMS order within each group and separate dated unfinished activities."""
+    unfinished, rest = [], []
+    for item in items:
+        (rest if activity_finished(item, today) else unfinished).append(render_item(item))
+    if not unfinished:
+        return "".join(rest)
+    label = "上方為未結束的活動" if lang == "zh" else "Unfinished activities above"
+    separator = (
+        f'<div class="activity-finish-divider" role="separator" aria-label="{esc(label)}">'
+        '<span aria-hidden="true">↑</span></div>'
+    )
+    return "".join(unfinished) + separator + "".join(rest)
+
+
 def category_body(data: dict[str, Any], category: dict[str, Any], lang: str, today: date) -> tuple[str, int]:
     kind = category["kind"]
     items = category_items(data, category, today)
@@ -704,10 +724,18 @@ def category_body(data: dict[str, Any], category: dict[str, Any], lang: str, tod
         return '<div class="timeline compact-timeline">' + "".join(render_honor(x, lang) for x in items) + '</div>', len(items)
     if kind == "publication":
         return '<ol class="publication-list">' + "".join(f'<li>{render_publication_article(x, lang)}</li>' for x in items) + '</ol>', len(items)
-    if kind in {"visit", "talk", "conference"}:
-        return '<div class="timeline compact-timeline">' + "".join(render_activity(x, lang, today) for x in items) + '</div>', len(items)
-    if kind == "organization":
-        return '<div class="timeline organization-timeline">' + "".join(render_organization(x, lang) for x in items) + '</div>', len(items)
+    if kind in {"visit", "talk", "conference", "organization"}:
+        wrapper = "organization-timeline" if kind == "organization" else "compact-timeline"
+
+        def entry_markup(item: dict[str, Any]) -> str:
+            if kind == "organization":
+                return render_organization(item, lang)
+            return render_activity(item, lang, today)
+
+        body = (render_activity_groups(items, lang, today, entry_markup)
+                if category.get("page_id") == "activities"
+                else "".join(map(entry_markup, items)))
+        return f'<div class="timeline {wrapper}">{body}</div>', len(items)
     if kind == "teaching":
         return '<div class="teaching-grid">' + "".join(render_teaching(data, x, lang) for x in items) + '</div>', len(items)
     if kind == "personal":

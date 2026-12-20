@@ -620,7 +620,13 @@ def patch_build_site(module: Any) -> None:
         if category.get("kind") != MIXED_KIND:
             return original(data, category, lang, today)
         items = module.category_items(data, category, today)
-        return '<div class="mixed-content">' + "".join(render_one(data, item, lang, today) for item in items) + "</div>", len(items)
+        def render_entry(item: dict[str, Any]) -> str:
+            return render_one(data, item, lang, today)
+
+        body = (module.render_activity_groups(items, lang, today, render_entry)
+                if category.get("page_id") == "activities"
+                else "".join(map(render_entry, items)))
+        return f'<div class="mixed-content">{body}</div>', len(items)
 
     module.category_body = category_body
     module._cms_extensions_patched = True
