@@ -292,6 +292,7 @@ class SiteSettingsTests(unittest.TestCase):
             '<meta name="robots" content="noindex,nofollow">', 'data-language="en"',
             'data-language="zh"', 'data-switch-language', '--nf-accent:#123456',
             '"enabled":true,"seconds":12',
+            'class="not-found-actions home-actions"',
         ):
             self.assertIn(marker, rendered)
 

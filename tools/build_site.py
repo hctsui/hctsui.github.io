@@ -1526,7 +1526,7 @@ def render_404_page(data: dict[str, Any], today: date) -> str:
             )
         secondary_button = ""
         if error["secondary_label"][lang]:
-            secondary_button = f'<a class="not-found-button secondary" href="{esc(secondary[lang])}">{esc(error["secondary_label"][lang])}</a>'
+            secondary_button = f'<a href="{esc(secondary[lang])}">{esc(error["secondary_label"][lang])}</a>'
         footer = render_footer(data, lang, today) if error["show_footer"] else ""
         header = render_site_header(data, "404", lang, absolute=True, language_button=True) if error["show_navigation"] else ""
         return f'''<div class="not-found-language" data-language="{lang}" hidden>
@@ -1537,8 +1537,8 @@ def render_404_page(data: dict[str, Any], today: date) -> str:
               <h1>{esc(error["title"][lang])}</h1>
               <p class="not-found-description">{esc(error["description"][lang])}</p>
               {redirect}
-              <div class="not-found-actions">
-                <a class="not-found-button primary" href="{esc(home[lang])}">{esc(error["home_label"][lang])}</a>
+              <div class="not-found-actions home-actions">
+                <a href="{esc(home[lang])}">{esc(error["home_label"][lang])}</a>
                 {secondary_button}
               </div>
             </section>
@@ -1558,11 +1558,11 @@ def render_404_page(data: dict[str, Any], today: date) -> str:
   <link rel="stylesheet" href="{esc(css_url)}">
   <script defer src="{esc(script_url)}"></script>
   <style>
-    :root{{--nf-background:{colors["background"]};--nf-surface:{colors["surface"]};--nf-accent:{colors["accent"]};--nf-text:{colors["text"]};--nf-muted:{colors["muted"]};--nf-button:{colors["button"]};--nf-button-text:{colors["button_text"]}}}
+    html[data-final-site] body[data-page="404"]{{--nf-background:{colors["background"]};--nf-surface:{colors["surface"]};--nf-accent:{colors["accent"]};--nf-text:{colors["text"]};--nf-muted:{colors["muted"]};--nf-button:{colors["button"]};--nf-button-text:{colors["button_text"]}}}
   </style>
   <link rel="stylesheet" href="{esc(compact_url)}">
   <link rel="stylesheet" href="{esc(_absolute_url(base, 'assets/site-design.css'))}?v=20261220">
-  <link rel="stylesheet" href="{esc(_absolute_url(base, 'assets/site-interior.css'))}?v=20261220-not-found">
+  <link rel="stylesheet" href="{esc(_absolute_url(base, 'assets/site-interior.css'))}?v=20261220-not-found-mono">
   <script defer src="{esc(_absolute_url(base, 'assets/site-design.js'))}?v=20261220"></script>
 </head>
 <body data-page="404">
