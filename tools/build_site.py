@@ -29,6 +29,7 @@ DATA_FILE = ROOT / "content" / "site.json"
 PAGE_FILES = [ROOT / p for p in ("index.html", "cv.html", "publications.html", "activities.html", "teaching.html", "contact.html", "zh/index.html", "zh/cv.html", "zh/publications.html", "zh/activities.html", "zh/teaching.html", "zh/contact.html")]
 PEOPLE = load_people()
 SITE_ICON_VERSION = "20261220-bw"
+INNER_STYLE_VERSION = "20261220-compact-head"
 INDEXABLE_PAGE_IDS = {"home", "cv", "publications", "activities", "teaching", "contact"}
 
 
@@ -1389,6 +1390,15 @@ def page_theme_style(color: str) -> str:
     return f"--accent:{value};--accent-dark:{dark};--accent-soft:{soft}"
 
 
+def revision_inner_stylesheet(text: str) -> str:
+    return re.sub(
+        r'(assets/site-interior\.css)(?:\?[^"]*)?',
+        lambda match: f"{match[1]}?v={INNER_STYLE_VERSION}",
+        text,
+        count=1,
+    )
+
+
 def apply_static_asset_paths(text: str, lang: str, page_path: str = "") -> str:
     prefix = "../" * len(PurePosixPath(page_path).parent.parts) if page_path else ("../" if lang == "zh" else "")
     text = re.sub(r'((?:href|src)=["\'])(?:\.\./)*assets/', rf'\1{prefix}assets/', text)
@@ -1566,6 +1576,8 @@ def build(today: date, update_date: bool = True) -> list[Path]:
             new = replace_main(old, content)
             new = replace_navigation(new, data, page_id, lang, rel)
             new = apply_static_asset_paths(new, lang, rel)
+            if page_id != "home":
+                new = revision_inner_stylesheet(new)
             new = apply_page_theme(new, page)
             new = apply_seo_metadata(new, data, page, lang)
             updated_value = f"{today.year}/{today.month}/{today.day}" if update_date else _existing_updated(old, lang, today)
@@ -1591,13 +1603,7 @@ def build(today: date, update_date: bool = True) -> list[Path]:
             new = re.sub(r'<nav\b(?=[^>]*\bclass="[^"]*\bsite-nav\b[^"]*")[^>]*>.*?</nav>', "", new, count=1, flags=re.S)
             new = re.sub(r'<button\b(?=[^>]*\bclass="[^"]*\bmenu-button\b[^"]*")[^>]*>.*?</button>', "", new, count=1, flags=re.S)
         new = apply_contact_page_design(new, contact_design)
-        # Contact is rebuilt from another page's shell; keep its own style revision.
-        new = re.sub(
-            r'(assets/site-interior\.css)(?:\?[^"]*)?',
-            r'\g<1>?v=20261220-contact-no-shortcut',
-            new,
-            count=1,
-        )
+        new = revision_inner_stylesheet(new)
         new = apply_seo_metadata(new, data, contact_page, lang)
         updated_value = f"{today.year}/{today.month}/{today.day}" if update_date else _existing_updated(old, lang, today)
         if contact_design.get("show_footer", True):

@@ -26,7 +26,7 @@ class ApprovedPublicDesignTest(unittest.TestCase):
         for prefix in ("", "zh/"):
             with self.subTest(language=prefix or "en"):
                 text = (ROOT / f"{prefix}contact.html").read_text()
-                self.assertIn("assets/site-interior.css?v=20261220-contact-no-shortcut", text)
+                self.assertIn("assets/site-interior.css?v=20261220-compact-head", text)
                 self.assertIn('id="contact-form"', text)
                 self.assertNotIn('data-system-entry="contact-form"', text)
                 home = (ROOT / f"{prefix}index.html").read_text()
