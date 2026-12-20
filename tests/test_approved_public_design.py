@@ -26,10 +26,12 @@ class ApprovedPublicDesignTest(unittest.TestCase):
         for prefix in ("", "zh/"):
             with self.subTest(language=prefix or "en"):
                 text = (ROOT / f"{prefix}contact.html").read_text()
-                self.assertIn("assets/site-interior.css?v=20261220-contact-aligned", text)
+                self.assertIn("assets/site-interior.css?v=20261220-contact-no-shortcut", text)
                 self.assertIn('id="contact-form"', text)
+                self.assertNotIn('data-system-entry="contact-form"', text)
+                home = (ROOT / f"{prefix}index.html").read_text()
                 if '<form class="contact-form"' in text:
-                    self.assertIn('href="#contact-form"', text)
+                    self.assertIn('data-system-entry="contact-form"', home)
 
     def test_cms_does_not_load_the_public_design(self):
         text = (ROOT / "admin/index.html").read_text()

@@ -877,7 +877,6 @@ def render_contact_page_main(data: dict[str, Any], lang: str) -> str:
     form = render_contact_form(data, lang)
     details = managed_contact_items(data)
     details_title = "聯絡方式" if lang == "zh" else "Get in touch"
-    form_link = contact_form_home_card(data, lang, href="#contact-form") if form else ""
     if not form:
         unavailable = "聯絡表單目前尚未開放。" if lang == "zh" else "The contact form is currently unavailable."
         form = f'<div class="contact-form-unavailable">{esc(unavailable)}</div>'
@@ -885,7 +884,7 @@ def render_contact_page_main(data: dict[str, Any], lang: str) -> str:
         f'<section class="contact-page-hero page-hero-quiet" data-title="{esc(design["title"][lang])}"><div class="container">'
         f'<h1>{title}</h1>'
         '</div></section>'
-        f'<section class="contact-details-section"><div class="container"><h2>{details_title}</h2>{render_contact(details, lang, extra_card=form_link)}</div></section>'
+        f'<section class="contact-details-section"><div class="container"><h2>{details_title}</h2>{render_contact(details, lang)}</div></section>'
         '<section class="contact-page-section" id="contact-form"><div class="container contact-page-container">'
         f'{form}</div></section>'
     )
@@ -1595,7 +1594,7 @@ def build(today: date, update_date: bool = True) -> list[Path]:
         # Contact is rebuilt from another page's shell; keep its own style revision.
         new = re.sub(
             r'(assets/site-interior\.css)(?:\?[^"]*)?',
-            r'\g<1>?v=20261220-contact-aligned',
+            r'\g<1>?v=20261220-contact-no-shortcut',
             new,
             count=1,
         )
