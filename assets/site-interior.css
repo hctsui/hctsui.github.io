@@ -560,16 +560,16 @@ html[data-final-site] body[data-page=cv] main .managed-category.section.category
   }
 }
 
-html[data-final-site] body[data-page=activities] main .activity-finish-divider {
+html[data-final-site] body:is([data-page=activities],[data-page=teaching]) main .activity-finish-divider {
   display: flex;
   align-items: center;
-  gap: .62rem;
-  margin: .2rem 0 .85rem;
+  gap: clamp(.3rem,1vw,.75rem);
+  margin: .35rem 0 .85rem;
   color: #171717;
-  font: 650 1rem/1 var(--inner-body);
+  font: 650 clamp(.72rem,1.15vw,.84rem)/1.25 var(--inner-body);
 }
-html[data-final-site] body[data-page=activities] main .activity-finish-divider::before {
-  content: "";
+html[data-final-site] body:is([data-page=activities],[data-page=teaching]) main .status-divider-rule {
   flex: 1 1 auto;
+  min-width: 1.2rem;
   border-bottom: 1.5px solid currentColor;
 }

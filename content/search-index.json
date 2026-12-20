@@ -563,6 +563,13 @@
     },
     {
       "language": "en",
+      "title": "MATH1600 Basic Number Theory",
+      "description": "Spring 2027",
+      "url": "/teaching.html#teaching-2701014",
+      "kind": "teaching"
+    },
+    {
+      "language": "en",
       "title": "MATH2010 Advanced Calculus I",
       "description": "Fall 2023",
       "url": "/teaching.html#teaching-2303001",
@@ -615,6 +622,13 @@
       "title": "MATH5410 Modern Algebra I",
       "description": "Fall 2026",
       "url": "/teaching.html#teaching-2603010",
+      "kind": "teaching"
+    },
+    {
+      "language": "en",
+      "title": "MATH5420 Modern Algebra II",
+      "description": "Spring 2027",
+      "url": "/teaching.html#teaching-2701013",
       "kind": "teaching"
     },
     {
@@ -1193,6 +1207,13 @@
     },
     {
       "language": "zh",
+      "title": "MATH1600 基礎數論",
+      "description": "2027 春",
+      "url": "/zh/teaching.html#teaching-2701014",
+      "kind": "teaching"
+    },
+    {
+      "language": "zh",
       "title": "MATH2010 高等微積分（一）",
       "description": "2023 秋",
       "url": "/zh/teaching.html#teaching-2303001",
@@ -1245,6 +1266,13 @@
       "title": "MATH5410 近世代數（一）",
       "description": "2026 秋",
       "url": "/zh/teaching.html#teaching-2603010",
+      "kind": "teaching"
+    },
+    {
+      "language": "zh",
+      "title": "MATH5420 近世代數二",
+      "description": "2027 春",
+      "url": "/zh/teaching.html#teaching-2701013",
       "kind": "teaching"
     },
     {

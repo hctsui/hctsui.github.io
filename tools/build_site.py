@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 import process_request as core
 from auto_update_ext import activity_finished
 from category_config import categories_for_page, items_for_category, migrate_category_data, normalized_pages
+from chronological_ids import date_key
 from homepage_config import homepage_activities, homepage_publications
 from markup_config import rich_html as safe_rich_html, stored_rich_html
 from site_settings_config import current_site_settings
@@ -29,7 +30,7 @@ DATA_FILE = ROOT / "content" / "site.json"
 PAGE_FILES = [ROOT / p for p in ("index.html", "cv.html", "publications.html", "activities.html", "teaching.html", "contact.html", "zh/index.html", "zh/cv.html", "zh/publications.html", "zh/activities.html", "zh/teaching.html", "zh/contact.html")]
 PEOPLE = load_people()
 SITE_ICON_VERSION = "20261220-bw"
-INNER_STYLE_VERSION = "20261220-compact-head"
+INNER_STYLE_VERSION = "20261220-course-status"
 INDEXABLE_PAGE_IDS = {"home", "cv", "publications", "activities", "teaching", "contact"}
 
 
@@ -690,22 +691,53 @@ def category_items(data: dict[str, Any], category: dict[str, Any], today: date) 
     return items_for_category(data, category["id"])
 
 
+def render_status_groups(
+    items: list[dict[str, Any]], render_item: Callable[[dict[str, Any]], str],
+    is_finished: Callable[[dict[str, Any]], bool],
+    above: str, below: str, label: str, lang: str,
+) -> str:
+    """Keep CMS order within both status groups."""
+    current, past = [], []
+    for item in items:
+        (past if is_finished(item) else current).append(render_item(item))
+    if not current:
+        return "".join(past)
+    before = f'<span class="status-divider-past" aria-hidden="true">{esc(below)} ↓</span>' if past else ""
+    name = f"{label}；{below}在下方" if past and lang == "zh" else (
+        f"{label}; {below.lower()} below" if past else label)
+    divider = (
+        f'<div class="activity-finish-divider" role="separator" aria-label="{esc(name)}">'
+        f'{before}<span class="status-divider-rule" aria-hidden="true"></span>'
+        f'<span class="status-divider-current" aria-hidden="true">{esc(above)} ↑</span></div>'
+    )
+    return "".join(current) + divider + "".join(past)
+
+
 def render_activity_groups(
     items: list[dict[str, Any]], lang: str, today: date,
     render_item: Callable[[dict[str, Any]], str],
 ) -> str:
-    """Keep CMS order within each group and separate dated unfinished activities."""
-    unfinished, rest = [], []
-    for item in items:
-        (rest if activity_finished(item, today) else unfinished).append(render_item(item))
-    if not unfinished:
-        return "".join(rest)
-    label = "上方為未結束的活動" if lang == "zh" else "Unfinished activities above"
-    separator = (
-        f'<div class="activity-finish-divider" role="separator" aria-label="{esc(label)}">'
-        '<span aria-hidden="true">↑</span></div>'
-    )
-    return "".join(unfinished) + separator + "".join(rest)
+    labels = ("進行中與即將舉行", "已結束", "上方為未結束活動") if lang == "zh" else (
+        "Current & upcoming", "Past events", "Current and upcoming events above")
+    return render_status_groups(items, render_item, lambda item: activity_finished(item, today), *labels, lang)
+
+
+def teaching_finished(item: dict[str, Any], today: date) -> bool:
+    # Use typical academic term boundaries, not an individual course's final exam.
+    year, season = (int(part) for part in date_key(item).split("-")[:2])
+    if not year or season not in {3, 6, 9, 12}:
+        return True
+    boundary = {3: (year, 7), 6: (year, 9), 9: (year + 1, 2), 12: (year + 1, 3)}
+    return today >= date(*boundary[season], 1)
+
+
+def render_teaching_groups(
+    items: list[dict[str, Any]], lang: str, today: date,
+    render_item: Callable[[dict[str, Any]], str],
+) -> str:
+    labels = ("本學期與未來課程", "歷年課程", "上方為本學期與未來課程") if lang == "zh" else (
+        "Current & upcoming", "Past courses", "Current and upcoming courses above")
+    return render_status_groups(items, render_item, lambda item: teaching_finished(item, today), *labels, lang)
 
 
 def category_body(data: dict[str, Any], category: dict[str, Any], lang: str, today: date) -> tuple[str, int]:
@@ -738,7 +770,13 @@ def category_body(data: dict[str, Any], category: dict[str, Any], lang: str, tod
                 else "".join(map(entry_markup, items)))
         return f'<div class="timeline {wrapper}">{body}</div>', len(items)
     if kind == "teaching":
-        return '<div class="teaching-grid">' + "".join(render_teaching(data, x, lang) for x in items) + '</div>', len(items)
+        def course_markup(item: dict[str, Any]) -> str:
+            return render_teaching(data, item, lang)
+
+        body = (render_teaching_groups(items, lang, today, course_markup)
+                if category.get("page_id") == "teaching"
+                else "".join(map(course_markup, items)))
+        return f'<div class="teaching-grid">{body}</div>', len(items)
     if kind == "personal":
         return render_contact(items, lang), len(items)
     return '<div class="timeline">' + "".join(render_generic(x, lang) for x in items) + '</div>', len(items)
