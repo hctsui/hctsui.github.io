@@ -446,3 +446,49 @@ html[data-final-site] body[data-page=contact] main .contact-form-shell {
   background-image: var(--inner-grid);
   background-size: 24px 24px;
 }
+
+/* The contact directory follows the homepage's C02 arrangement and type. */
+html[data-final-site] body[data-page=contact] main .contact-details-section > .container {
+  box-sizing: border-box;
+  padding: clamp(14px,2.4vw,32px);
+  background-color: var(--inner-paper);
+  background-image: var(--inner-grid);
+  background-size: 24px 24px;
+}
+html[data-final-site] body[data-page=contact] main .contact-details-section > .container > h2 {
+  margin: 0 0 21px;
+  padding: 20px 0 0;
+  border-top: 5px solid #171717;
+  border-bottom: 0;
+  color: #151815;
+  font: 620 clamp(1.65rem,2.7vw,2.35rem)/1.12 var(--displayface),Georgia,serif;
+  letter-spacing: normal;
+}
+html[data-final-site] body[data-page=contact] main .contact-details-section .contact-grid {
+  grid-template-columns: minmax(0,1.1fr) minmax(0,1.15fr) minmax(0,.65fr);
+  gap: 17px clamp(12px,2.2vw,30px);
+  margin: 0;
+}
+html[data-final-site] body[data-page=contact] main .contact-details-section .contact-grid > div {
+  gap: 3px;
+  border: 0 !important;
+}
+html[data-final-site] body[data-page=contact] main .contact-details-section .contact-grid > :is(.contact-location,[data-entry-id="contact-2600003"],:has(> a[href*="google.com/maps"])) {
+  grid-column: 1/-1;
+}
+html[data-final-site] body[data-page=contact] main .contact-details-section .contact-grid > div > span {
+  color: #4b534a;
+  font: 570 .78rem/1.4 system-ui,sans-serif;
+}
+html[data-final-site] body[data-page=contact] main .contact-details-section .contact-grid :is(a,p) {
+  font: 530 clamp(.95rem,1.27vw,1.08rem)/1.42 var(--displayface),Georgia,serif;
+}
+html[data-final-site] body[data-page=contact] main #contact-form {
+  scroll-margin-block-start: 5.5rem;
+}
+@media (max-width: 780px) {
+  html[data-final-site] body[data-page=contact] main .contact-details-section .contact-grid {
+    grid-template-columns: minmax(0,1fr);
+    row-gap: 13px;
+  }
+}

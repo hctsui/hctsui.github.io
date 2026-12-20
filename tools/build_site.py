@@ -665,16 +665,15 @@ def managed_contact_items(data: dict[str, Any]) -> list[dict[str, Any]]:
     return unique
 
 
-def contact_form_home_card(data: dict[str, Any], lang: str) -> str:
+def contact_form_home_card(data: dict[str, Any], lang: str, *, href: str = "contact.html") -> str:
     config = current_site_settings(data).get("contact_form", {})
     if not config.get("enabled"):
         return ""
     title = "聯絡表單" if lang == "zh" else "Contact Form"
     label = "填寫" if lang == "zh" else "Fill out"
-    href = "contact.html"
     return (
         '<div class="contact-form-entry" data-system-entry="contact-form">'
-        f'<span>{title}</span><a href="{href}">{label}<sup aria-hidden="true">↗</sup></a></div>'
+        f'<span>{title}</span><a href="{esc(href)}">{label}<sup aria-hidden="true">↗</sup></a></div>'
     )
 
 
@@ -849,6 +848,7 @@ def render_contact_page_main(data: dict[str, Any], lang: str) -> str:
     form = render_contact_form(data, lang)
     details = managed_contact_items(data)
     details_title = "聯絡方式" if lang == "zh" else "Get in touch"
+    form_link = contact_form_home_card(data, lang, href="#contact-form") if form else ""
     if not form:
         unavailable = "聯絡表單目前尚未開放。" if lang == "zh" else "The contact form is currently unavailable."
         form = f'<div class="contact-form-unavailable">{esc(unavailable)}</div>'
@@ -856,8 +856,8 @@ def render_contact_page_main(data: dict[str, Any], lang: str) -> str:
         f'<section class="contact-page-hero page-hero-quiet" data-title="{esc(design["title"][lang])}"><div class="container">'
         f'<h1>{title}</h1>'
         '</div></section>'
-        f'<section class="contact-details-section"><div class="container"><h2>{details_title}</h2>{render_contact(details, lang)}</div></section>'
-        '<section class="contact-page-section"><div class="container contact-page-container">'
+        f'<section class="contact-details-section"><div class="container"><h2>{details_title}</h2>{render_contact(details, lang, extra_card=form_link)}</div></section>'
+        '<section class="contact-page-section" id="contact-form"><div class="container contact-page-container">'
         f'{form}</div></section>'
     )
 
@@ -1566,7 +1566,7 @@ def build(today: date, update_date: bool = True) -> list[Path]:
         # Contact is rebuilt from another page's shell; keep its own style revision.
         new = re.sub(
             r'(assets/site-interior\.css)(?:\?[^"]*)?',
-            r'\g<1>?v=20261220-detail',
+            r'\g<1>?v=20261220-contact',
             new,
             count=1,
         )
