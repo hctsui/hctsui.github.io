@@ -334,10 +334,10 @@ def default_error_page() -> dict[str, Any]:
         "auto_redirect": {"enabled": False, "seconds": 8},
         "colors": {
             "background": "#ffffff",
-            "surface": "#fafbf7",
+            "surface": "#fafafa",
             "accent": "#151515",
             "text": "#111111",
-            "muted": "#454b43",
+            "muted": "#454545",
             "button": "#f3f3f1",
             "button_text": "#111111",
         },

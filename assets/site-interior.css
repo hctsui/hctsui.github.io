@@ -168,7 +168,7 @@ html[data-final-site] body[data-page]:not([data-page=home]) main :is(.pub-links,
   flex-wrap: wrap;
   gap: .4rem;
 }
-html[data-final-site] body[data-page]:not([data-page=home]) main :is(.publication-action,.item-links a,.button,.activity-link,.not-found-button) {
+html[data-final-site] body[data-page]:not([data-page=home]) main :is(.publication-action,.item-links a,.button,.activity-link) {
   display: inline-flex;
   box-sizing: border-box;
   min-height: 34px;
@@ -182,7 +182,7 @@ html[data-final-site] body[data-page]:not([data-page=home]) main :is(.publicatio
   box-shadow: none!important;
   font: 700 .92rem/1.16 var(--inner-body);
 }
-html[data-final-site] body[data-page]:not([data-page=home]) main :is(.publication-action,.item-links a,.button,.activity-link,.not-found-button):is(:hover,:focus-visible) {
+html[data-final-site] body[data-page]:not([data-page=home]) main :is(.publication-action,.item-links a,.button,.activity-link):is(:hover,:focus-visible) {
   color: var(--inner-ink)!important;
   background: var(--inner-control-hover)!important;
   text-decoration: underline!important;
@@ -286,6 +286,7 @@ html[data-final-site] body[data-page=dossier] main :is(.dossier-entry,.dossier-p
 }
 /* The bilingual 404 uses the same paper, typography, and frame as the inner pages. */
 html[data-final-site] body[data-page="404"] {
+  --nf-grid: linear-gradient(#ededed 1px,transparent 1px),linear-gradient(90deg,#ededed 1px,transparent 1px);
   margin: 0;
   background: var(--nf-background, #fff);
   color: var(--nf-text, #111);
@@ -310,8 +311,8 @@ html[data-final-site] body[data-page="404"] .not-found-card {
   border-top: 7px solid var(--nf-accent, #151515) !important;
   border-radius: 0;
   box-shadow: none;
-  background-color: var(--nf-surface, #fafbf7) !important;
-  background-image: var(--inner-grid) !important;
+  background-color: var(--nf-surface, #fafafa) !important;
+  background-image: var(--nf-grid) !important;
   background-position: 0 0 !important;
   background-size: 24px 24px !important;
 }
@@ -321,7 +322,7 @@ html[data-final-site] body[data-page="404"] .not-found-kicker {
   flex-wrap: wrap;
   gap: .45em .75em;
   margin: 0 0 .7rem;
-  color: var(--nf-muted, #454b43);
+  color: var(--nf-muted, #454545);
   font: 600 .85rem/1.4 var(--inner-body);
 }
 html[data-final-site] body[data-page="404"] .not-found-code {
@@ -335,24 +336,36 @@ html[data-final-site] body[data-page="404"] .not-found-card h1 {
 html[data-final-site] body[data-page="404"] .not-found-description {
   max-width: 59ch;
   margin: .8rem 0 0;
-  color: var(--nf-muted, #454b43);
+  color: var(--nf-muted, #454545);
 }
 html[data-final-site] body[data-page="404"] .not-found-redirect {
   margin: .6rem 0 0;
-  color: var(--nf-muted, #454b43);
+  color: var(--nf-muted, #454545);
 }
 html[data-final-site] body[data-page="404"] .not-found-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem .8rem;
+  gap: 6px 12px;
   margin-top: 1.15rem;
+  font-family: var(--bodyface,system-ui),system-ui,sans-serif;
 }
-html[data-final-site] body[data-page="404"] main .not-found-button.primary:not(:hover,:focus-visible) {
+html[data-final-site] body[data-page="404"] .not-found-actions a:not(:hover,:focus-visible) {
   color: var(--nf-button-text, #111) !important;
-  background: var(--nf-button, #f3f3f1) !important;
+  background-color: var(--nf-button, #f3f3f1) !important;
 }
-html[data-final-site] body[data-page="404"] main .not-found-button.secondary:not(:hover,:focus-visible) {
-  background: transparent !important;
+html[data-final-site] body[data-page="404"] :is(.site-header,.site-footer) {
+  background-color: #fff;
+  border-color: #d6d6d6;
+  color: #454545;
+}
+html[data-final-site] body[data-page="404"] .site-header .menu-button {
+  border-color: #a4a4a4 !important;
+}
+html[data-final-site] body[data-page="404"] ::selection {
+  color: #111;
+  background: #ddd;
+}
+html[data-final-site] body[data-page="404"] .site-search input,
+html[data-final-site] body[data-page="404"] .site-nav {
+  border-color: #a4a4a4 !important;
 }
 html[data-final-site] body[data-page="404"] .nav-language-button {
   cursor: pointer;
