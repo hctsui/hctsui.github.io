@@ -69,7 +69,10 @@
       "conference": [
         "conference-2703151",
         "conference-2703081",
+        "conference-2701181",
+        "conference-2701111",
         "conference-2612281",
+        "conference-2612241",
         "conference-2611081",
         "conference-2611071",
         "conference-2608241",
@@ -113,7 +116,9 @@
       "visit": [
         "visit-2607001"
       ],
-      "organization": []
+      "organization": [
+        "organization-2700001"
+      ]
     },
     "manually_ordered_kinds": [],
     "headings": {
@@ -1516,7 +1521,7 @@
       },
       "slides_url": "",
       "category_id": "activity-conferences",
-      "order": 8,
+      "order": 9,
       "display_placements": [],
       "venue": {
         "en": "Tohoku University",
@@ -1564,7 +1569,7 @@
         "zh": ""
       },
       "category_id": "activity-conferences",
-      "order": 9,
+      "order": 10,
       "display_placements": []
     },
     {
@@ -1596,7 +1601,7 @@
         "zh": "講者"
       },
       "category_id": "activity-conferences",
-      "order": 10,
+      "order": 11,
       "display_placements": []
     },
     {
@@ -1628,7 +1633,7 @@
         "zh": "講者"
       },
       "category_id": "activity-conferences",
-      "order": 11,
+      "order": 12,
       "display_placements": []
     },
     {
@@ -1660,7 +1665,7 @@
         "zh": ""
       },
       "category_id": "activity-conferences",
-      "order": 12,
+      "order": 13,
       "display_placements": []
     },
     {
@@ -1692,7 +1697,7 @@
         "zh": ""
       },
       "category_id": "activity-conferences",
-      "order": 13,
+      "order": 14,
       "display_placements": []
     },
     {
@@ -1724,7 +1729,7 @@
         "zh": "講者"
       },
       "category_id": "activity-conferences",
-      "order": 14,
+      "order": 15,
       "display_placements": []
     },
     {
@@ -1756,7 +1761,7 @@
         "zh": "講者"
       },
       "category_id": "activity-conferences",
-      "order": 15,
+      "order": 16,
       "display_placements": []
     },
     {
@@ -1788,7 +1793,7 @@
         "zh": ""
       },
       "category_id": "activity-conferences",
-      "order": 16,
+      "order": 17,
       "display_placements": []
     },
     {
@@ -1820,7 +1825,7 @@
         "zh": ""
       },
       "category_id": "activity-conferences",
-      "order": 17,
+      "order": 18,
       "display_placements": []
     },
     {
@@ -1852,7 +1857,7 @@
         "zh": ""
       },
       "category_id": "activity-conferences",
-      "order": 18,
+      "order": 19,
       "display_placements": []
     },
     {
@@ -1884,7 +1889,7 @@
         "zh": ""
       },
       "category_id": "activity-conferences",
-      "order": 20,
+      "order": 21,
       "display_placements": []
     },
     {
@@ -1916,7 +1921,7 @@
         "zh": ""
       },
       "category_id": "activity-conferences",
-      "order": 21,
+      "order": 22,
       "display_placements": []
     },
     {
@@ -1948,7 +1953,7 @@
         "zh": ""
       },
       "category_id": "activity-conferences",
-      "order": 22,
+      "order": 23,
       "display_placements": []
     },
     {
@@ -1976,7 +1981,7 @@
       },
       "slides_url": "",
       "category_id": "activity-conferences",
-      "order": 23,
+      "order": 24,
       "display_placements": [],
       "venue": {
         "en": "Academia Sinica",
@@ -2024,7 +2029,7 @@
         "zh": ""
       },
       "category_id": "activity-conferences",
-      "order": 26,
+      "order": 27,
       "display_placements": []
     },
     {
@@ -2056,7 +2061,7 @@
         "zh": ""
       },
       "category_id": "activity-conferences",
-      "order": 27,
+      "order": 28,
       "display_placements": []
     },
     {
@@ -2088,7 +2093,7 @@
         "zh": ""
       },
       "category_id": "activity-conferences",
-      "order": 7,
+      "order": 8,
       "display_placements": []
     },
     {
@@ -2120,7 +2125,7 @@
         "zh": ""
       },
       "category_id": "activity-conferences",
-      "order": 6,
+      "order": 7,
       "display_placements": []
     },
     {
@@ -2152,7 +2157,7 @@
         "zh": "講者"
       },
       "category_id": "activity-conferences",
-      "order": 5,
+      "order": 6,
       "display_placements": [],
       "venue": {
         "en": "Nagoya University",
@@ -2215,7 +2220,7 @@
         "en": "National Tsing Hua University",
         "zh": "國立清華大學"
       },
-      "order": 19
+      "order": 20
     },
     {
       "type": "conference",
@@ -2307,7 +2312,7 @@
         "en": "National Tsing Hua University",
         "zh": "國立清華大學"
       },
-      "order": 24
+      "order": 25
     },
     {
       "type": "conference",
@@ -2349,7 +2354,7 @@
         "en": "National Tsing Hua University",
         "zh": "國立清華大學"
       },
-      "order": 25
+      "order": 26
     },
     {
       "type": "talk",
@@ -2719,7 +2724,7 @@
         "en": "National Tsing Hua University",
         "zh": "國立清華大學"
       },
-      "order": 28
+      "order": 5
     }
   ],
   "honors": [
@@ -3504,7 +3509,7 @@
     {
       "id": "teaching-2503006",
       "type": "teaching",
-      "order": 5,
+      "order": 7,
       "term": {
         "en": "Fall 2025",
         "zh": "2025 秋"
@@ -3528,7 +3533,7 @@
     {
       "id": "teaching-2601009",
       "type": "teaching",
-      "order": 4,
+      "order": 6,
       "term": {
         "en": "Spring 2026",
         "zh": "2026 春"
@@ -3552,7 +3557,7 @@
     {
       "id": "teaching-2601008",
       "type": "teaching",
-      "order": 3,
+      "order": 5,
       "term": {
         "en": "Spring 2026",
         "zh": "2026 春"
@@ -3576,7 +3581,7 @@
     {
       "id": "teaching-2503007",
       "type": "teaching",
-      "order": 6,
+      "order": 8,
       "term": {
         "en": "Fall 2025",
         "zh": "2025 秋"
@@ -3600,7 +3605,7 @@
     {
       "id": "teaching-2403003",
       "type": "teaching",
-      "order": 9,
+      "order": 11,
       "term": {
         "en": "Fall 2024",
         "zh": "2024 秋"
@@ -3624,7 +3629,7 @@
     {
       "id": "teaching-2501005",
       "type": "teaching",
-      "order": 8,
+      "order": 10,
       "term": {
         "en": "Spring 2025",
         "zh": "2025 春"
@@ -3648,7 +3653,7 @@
     {
       "id": "teaching-2501004",
       "type": "teaching",
-      "order": 7,
+      "order": 9,
       "term": {
         "en": "Spring 2025",
         "zh": "2025 春"
@@ -3672,7 +3677,7 @@
     {
       "id": "teaching-2303001",
       "type": "teaching",
-      "order": 11,
+      "order": 13,
       "term": {
         "en": "Fall 2023",
         "zh": "2023 秋"
@@ -3696,7 +3701,7 @@
     {
       "id": "teaching-2401002",
       "type": "teaching",
-      "order": 10,
+      "order": 12,
       "term": {
         "en": "Spring 2024",
         "zh": "2024 春"
@@ -3743,7 +3748,7 @@
         "zh": "MATH1000 微積分預備課程"
       },
       "group_id": "national-tsing-hua-university",
-      "order": 2,
+      "order": 4,
       "id": "teaching-2603012",
       "display_placements": [],
       "role_html": {
@@ -3777,7 +3782,7 @@
         "zh": "MATH5410 近世代數（一）"
       },
       "group_id": "national-tsing-hua-university",
-      "order": 0,
+      "order": 2,
       "id": "teaching-2603010",
       "display_placements": [],
       "role_html": {
@@ -3811,7 +3816,7 @@
         "zh": "MATH5640 代數幾何"
       },
       "group_id": "national-tsing-hua-university",
-      "order": 1,
+      "order": 3,
       "id": "teaching-2603011",
       "display_placements": [],
       "role_html": {
@@ -3845,7 +3850,7 @@
         "zh": "MATH5420 近世代數二"
       },
       "group_id": "national-tsing-hua-university",
-      "order": 0,
+      "order": 1,
       "id": "teaching-2701013",
       "display_placements": [],
       "role_html": {
@@ -3879,7 +3884,7 @@
         "zh": "MATH1600 基礎數論"
       },
       "group_id": "national-tsing-hua-university",
-      "order": 1,
+      "order": 0,
       "id": "teaching-2701014",
       "display_placements": [],
       "role_html": {
