@@ -40,6 +40,11 @@ const pages=[
     "src": "euler-carlitz.svg",
     "alt": "Euler–Carlitz: ζ_A(n) = BC_n / Γ_(n+1) π̃ⁿ, (q−1) divides n",
     "width": 399
+  },
+  {
+    "src": "taelman.svg",
+    "alt": "Taelman L-value formula: L(E/R) = [R : exp_E⁻¹(E(R))] · |H(E/R)|",
+    "width": 479
   }
 ].map(p=>({...p,src:new URL(p.src,assetBase).href}));
 const paper=document.getElementById("math-notebook"),img=document.getElementById("note-formula"),formula=document.getElementById("note-equation"),title=document.getElementById("note-title"),board=document.getElementById("proof-board"),canvas=document.getElementById("proof-canvas"),ctx=canvas?.getContext("2d");
