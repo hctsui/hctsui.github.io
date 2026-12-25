@@ -59,8 +59,19 @@ class MathNotebookTests(unittest.TestCase):
         self.assertIn('#math-notebook:not(.proof-active) .note-equation-target', css)
         self.assertIn('function moveBody(', script)
         self.assertIn('!opened&&!reduced.matches&&driftVisible&&!document.hidden&&formulaHeld===null&&!charge', script)
-        self.assertIn('const from=img.getBoundingClientRect();const startingRotation=rotation;\n stopDrift(true);', script)
+        self.assertIn('const from=img.getBoundingClientRect(),startingRotation=rotation,startingScale=rotationScale();', script)
         self.assertIn('document.addEventListener("visibilitychange",motionChange)', script)
+
+    def test_proof_entry_animates_rotated_and_scaled_equation(self):
+        script = (ROOT / "assets/math-notebook.js").read_text(encoding="utf-8")
+        self.assertIn('function proofEntryFrames(', script)
+        self.assertIn('startingWidth=img.offsetWidth*startingScale', script)
+        self.assertIn('startingHeight=img.offsetHeight*startingScale', script)
+        self.assertIn('rotate("+angle+"rad) scale("+sx+","+sy+")', script)
+        self.assertIn('rotate(0rad) scale(1,1)', script)
+        self.assertNotIn('Math.abs(startingRotation)<.03', script)
+        self.assertIn('proofAnim=board.animate', script)
+        self.assertIn('if(proofAnim){proofAnim.cancel();proofAnim=null;}', script)
 
     def test_blank_arena_swipe_does_not_trigger_proof(self):
         script = (ROOT / "assets/math-notebook.js").read_text(encoding="utf-8")

@@ -81,7 +81,7 @@ const paper=document.getElementById("math-notebook"),img=document.getElementById
 const undo=document.getElementById("proof-undo"),prev=document.getElementById("proof-prev"),next=document.getElementById("proof-next"),pageNumber=document.getElementById("proof-page");
 if(!paper||!img||!formula||!arena||!title||!board||!canvas||!ctx)return;
 const pen=document.getElementById("proof-pen"),eraser=document.getElementById("proof-eraser"),download=document.getElementById("proof-download");
-let current=Math.floor(Math.random()*pages.length),sheets=[[]],sheet=0,strokes=sheets[0],active=null,anim=null,opened=false,tool="pen",exporting=false;
+let current=Math.floor(Math.random()*pages.length),sheets=[[]],sheet=0,strokes=sheets[0],active=null,anim=null,proofAnim=null,opened=false,tool="pen",exporting=false;
 function chooseTool(mode){
  tool=mode;pen.setAttribute("aria-pressed",String(mode==="pen"));eraser.setAttribute("aria-pressed",String(mode==="erase"));
  canvas.classList.toggle("eraser-active",mode==="erase");
@@ -438,20 +438,39 @@ function resize(){
 }
 function resetProof(){
  if(anim){anim.cancel();anim=null;}
+ if(proofAnim){proofAnim.cancel();proofAnim=null;}
  opened=false;sheets=[[]];sheet=0;strokes=sheets[0];active=null;chooseTool("pen");updateTools();
  board.hidden=true;paper.classList.remove("proof-active");
  formula.setAttribute("aria-expanded","false");formula.setAttribute("aria-label",zh?"試著證明此公式":"Try to prove this formula");
 }
+// A rotated rectangle's bounding box is not its unrotated visual size.
+// Capture center, actual scale and angle before changing layout; FLIP back
+// from that exact pose to the upright equation at the top of the proof.
+function proofEntryFrames(from,to,startingRotation,startingWidth,startingHeight){
+ const dx=from.left+from.width/2-to.left-to.width/2;
+ const dy=from.top+from.height/2-to.top-to.height/2;
+ const sx=startingWidth/to.width,sy=startingHeight/to.height;
+ const angle=Math.atan2(Math.sin(startingRotation),Math.cos(startingRotation));
+ return [
+  {transform:"translate("+dx+"px,"+dy+"px) rotate("+angle+"rad) scale("+sx+","+sy+")"},
+  {transform:"translate(0px,0px) rotate(0rad) scale(1,1)"}
+ ];
+}
 formula.addEventListener("click",e=>{
  if(opened||turnGesture||touchRotated||(e.detail!==0&&performance.now()<suppressTouchClickUntil))return;
- opened=true;finishTurn(false);endCharge(null,false);const from=img.getBoundingClientRect();const startingRotation=rotation;
+ opened=true;finishTurn(false);endCharge(null,false);
+ const from=img.getBoundingClientRect(),startingRotation=rotation,startingScale=rotationScale();
+ const startingWidth=img.offsetWidth*startingScale,startingHeight=img.offsetHeight*startingScale;
  stopDrift(true);
  paper.classList.add("proof-active");board.hidden=false;
  formula.setAttribute("aria-expanded","true");formula.setAttribute("aria-label",zh?"待證明的公式":"Formula to prove");
  const to=img.getBoundingClientRect();
- if(!reduced.matches&&Math.abs(startingRotation)<.03&&to.width>0&&to.height>0){
-  const dx=from.left-to.left+(from.width-to.width)/2,dy=from.top-to.top+(from.height-to.height)/2;
-  anim=img.animate([{transform:"translate("+dx+"px,"+dy+"px) scale("+from.width/to.width+","+from.height/to.height+")"},{transform:"translate(0,0) scale(1)"}],{duration:320,easing:"cubic-bezier(.22,.75,.25,1)"});
+ if(!reduced.matches&&startingWidth>0&&startingHeight>0&&to.width>0&&to.height>0){
+  anim=img.animate(proofEntryFrames(from,to,startingRotation,startingWidth,startingHeight),
+   {duration:430,easing:"cubic-bezier(.22,.75,.25,1)"});
+  // Layout is already reserved, but the proof area appears toward the end
+  // of the equation's movement, rather than popping in abruptly.
+  proofAnim=board.animate([{opacity:0},{opacity:1}],{delay:240,duration:190,fill:"backwards",easing:"ease-out"});
  }
  resize();updateTools();
 });
