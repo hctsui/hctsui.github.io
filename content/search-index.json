@@ -493,6 +493,13 @@
     },
     {
       "language": "en",
+      "title": "A Comparison of ∞-adic and Finite Multiple Zeta Values over Function Fields",
+      "description": "National Taiwan University · The 12th POSTECH PMI NCTS Joint Workshop on Number Theory · The 12th POSTECH PMI NCTS Joint Workshop on Number Theory, National Taiwan University, Taipei, Taiwan · Taipei · Taiwan",
+      "url": "/activities.html#talk-2612301",
+      "kind": "talk"
+    },
+    {
+      "language": "en",
       "title": "A Direct Sum Theorem for Multiple Eisenstein Series in Positive Characteristic",
       "description": "Nagoya University · The 2nd Multiple Eisenstein Series Research Meeting · The 2nd Multiple Eisenstein Series Research Meeting, Nagoya University, Nagoya, Japan · Nagoya · Japan",
       "url": "/activities.html#talk-2611081",
@@ -524,6 +531,13 @@
       "title": "On q-shuffle Relations for Multiple Eisenstein Series in Positive Characteristic",
       "description": "Kyukamura Shikanoshima · Japan-Taiwan Number Theory Conference · Japan-Taiwan Number Theory Conference, Kyukamura Shikanoshima, Fukuoka, Japan · Fukuoka · Japan",
       "url": "/activities.html#talk-2509031",
+      "kind": "talk"
+    },
+    {
+      "language": "en",
+      "title": "On the Comodule Structure of Multiple Zeta Values in Positive Characteristic",
+      "description": "Tohoku University · East Asia Core Doctoral Forum on Mathematics 2027 · East Asia Core Doctoral Forum on Mathematics 2027, Tohoku University, Sendai, Japan · Sendai · Japan",
+      "url": "/activities.html#talk-2701121",
       "kind": "talk"
     },
     {
@@ -1158,6 +1172,13 @@
     },
     {
       "language": "zh",
+      "title": "函數體上 ∞-進與有限多重 zeta 值的比較",
+      "description": "國立臺灣大學 · 第 12 屆 POSTECH PMI NCTS 數論聯合研討會 · 第 12 屆 POSTECH PMI NCTS 數論聯合研討會, 國立臺灣大學, 臺北, 臺灣 · 臺北 · 臺灣",
+      "url": "/zh/activities.html#talk-2612301",
+      "kind": "talk"
+    },
+    {
+      "language": "zh",
       "title": "函數體上的有限多重調和 u-級數",
       "description": "名古屋大學 · 名古屋—關西青年研究者 zeta 研討會 · 名古屋—關西青年研究者 zeta 研討會, 名古屋大學, 名古屋, 日本 · 名古屋 · 日本",
       "url": "/zh/activities.html#talk-2602081",
@@ -1196,6 +1217,13 @@
       "title": "正特徵多重 zeta 值的導子",
       "description": "國立成功大學 · 函數體算術工作坊 · 函數體算術工作坊, 國立成功大學, 臺南, 臺灣 · 臺南 · 臺灣",
       "url": "/zh/activities.html#talk-2606121",
+      "kind": "talk"
+    },
+    {
+      "language": "zh",
+      "title": "正特徵多重 zeta 值的餘模結構",
+      "description": "東北大學 · 2027 東亞數學博士生論壇 · 2027 東亞數學博士生論壇, 東北大學, 仙台, 日本 · 仙台 · 日本",
+      "url": "/zh/activities.html#talk-2701121",
       "kind": "talk"
     },
     {

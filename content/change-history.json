@@ -636,6 +636,136 @@
       "index_before": null,
       "index_after": null,
       "undo_of": null
+    },
+    {
+      "history_id": "issue-190-op-1",
+      "batch_issue": 190,
+      "applied_at": "2026-12-25T03:00:46.605356Z",
+      "expires_at": "2027-01-01T03:00:46.605356Z",
+      "reverted_by": null,
+      "request_digest": "d2788a5e7b8aa1c0e5cda253bd2c4a11bef44c6459850430acb92526097ac81c",
+      "request_action": "add",
+      "action": "add",
+      "type": "talk",
+      "entry_id": "talk-2612301",
+      "label": {
+        "en": "A Comparison of $\\infty$-adic and Finite Multiple Zeta Values over Function Fields",
+        "zh": "函數體上 $\\infty$-進與有限多重 zeta 值的比較"
+      },
+      "before": null,
+      "after": {
+        "id": "talk-2612301",
+        "type": "talk",
+        "category_id": "activity-talks",
+        "start_date": "2026-12-30",
+        "end_date": "2026-12-30",
+        "title": {
+          "en": "A Comparison of $\\infty$-adic and Finite Multiple Zeta Values over Function Fields",
+          "zh": "函數體上 $\\infty$-進與有限多重 zeta 值的比較"
+        },
+        "event": {
+          "en": "The 12th POSTECH PMI NCTS Joint Workshop on Number Theory",
+          "zh": "第 12 屆 POSTECH PMI NCTS 數論聯合研討會"
+        },
+        "venue": {
+          "en": "National Taiwan University",
+          "zh": "國立臺灣大學"
+        },
+        "city": {
+          "en": "Taipei",
+          "zh": "臺北"
+        },
+        "country": {
+          "en": "Taiwan",
+          "zh": "臺灣"
+        },
+        "url": "https://ncts.ntu.edu.tw/news/Events/conferences/5926",
+        "slides_url": "",
+        "description": {
+          "en": "The 12th POSTECH PMI NCTS Joint Workshop on Number Theory, National Taiwan University, Taipei, Taiwan",
+          "zh": "第 12 屆 POSTECH PMI NCTS 數論聯合研討會, 國立臺灣大學, 臺北, 臺灣"
+        },
+        "title_html": {
+          "en": "A Comparison of <span class=\"math-inline\" data-tex-inline=\"\\infty\">∞</span>-adic and Finite Multiple Zeta Values over Function Fields",
+          "zh": "函數體上 <span class=\"math-inline\" data-tex-inline=\"\\infty\">∞</span>-進與有限多重 zeta 值的比較"
+        },
+        "description_html": {
+          "en": "The 12th POSTECH PMI NCTS Joint Workshop on Number Theory, National Taiwan University, Taipei, Taiwan",
+          "zh": "第 12 屆 POSTECH PMI NCTS 數論聯合研討會, 國立臺灣大學, 臺北, 臺灣"
+        },
+        "venue_html": {
+          "en": "National Taiwan University",
+          "zh": "國立臺灣大學"
+        }
+      },
+      "index_before": null,
+      "index_after": 39,
+      "undo_of": null
+    },
+    {
+      "history_id": "issue-190-op-2",
+      "batch_issue": 190,
+      "applied_at": "2026-12-25T03:00:46.605356Z",
+      "expires_at": "2027-01-01T03:00:46.605356Z",
+      "reverted_by": null,
+      "request_digest": "2a674a7a0473003e7478d0405e9df741c3f3cda97a4ad2b07416813f61c94a12",
+      "request_action": "add",
+      "action": "add",
+      "type": "talk",
+      "entry_id": "talk-2701121",
+      "label": {
+        "en": "On the Comodule Structure of Multiple Zeta Values in Positive Characteristic",
+        "zh": "正特徵多重 zeta 值的餘模結構"
+      },
+      "before": null,
+      "after": {
+        "id": "talk-2701121",
+        "type": "talk",
+        "category_id": "activity-talks",
+        "start_date": "2027-01-12",
+        "end_date": "2027-01-12",
+        "title": {
+          "en": "On the Comodule Structure of Multiple Zeta Values in Positive Characteristic",
+          "zh": "正特徵多重 zeta 值的餘模結構"
+        },
+        "event": {
+          "en": "East Asia Core Doctoral Forum on Mathematics 2027",
+          "zh": "2027 東亞數學博士生論壇"
+        },
+        "venue": {
+          "en": "Tohoku University",
+          "zh": "東北大學"
+        },
+        "city": {
+          "en": "Sendai",
+          "zh": "仙台"
+        },
+        "country": {
+          "en": "Japan",
+          "zh": "日本"
+        },
+        "url": "https://www.math.tohoku.ac.jp/~fujie/EACDFM2027.html",
+        "slides_url": "",
+        "description": {
+          "en": "East Asia Core Doctoral Forum on Mathematics 2027, Tohoku University, Sendai, Japan",
+          "zh": "2027 東亞數學博士生論壇, 東北大學, 仙台, 日本"
+        },
+        "title_html": {
+          "en": "On the Comodule Structure of Multiple Zeta Values in Positive Characteristic",
+          "zh": "正特徵多重 zeta 值的餘模結構"
+        },
+        "description_html": {
+          "en": "East Asia Core Doctoral Forum on Mathematics 2027, Tohoku University, Sendai, Japan",
+          "zh": "2027 東亞數學博士生論壇, 東北大學, 仙台, 日本"
+        },
+        "venue_html": {
+          "en": "Tohoku University",
+          "zh": "東北大學"
+        }
+      },
+      "index_before": null,
+      "index_after": 40,
+      "undo_of": null
     }
   ]
 }

@@ -63,6 +63,8 @@
 
 | Type | English title | 中文名稱 | Entry ID |
 |---|---|---|---|
+| talk | On the Comodule Structure of Multiple Zeta Values in Positive Characteristic | 正特徵多重 zeta 值的餘模結構 | `talk-2701121` |
+| talk | A Comparison of $\infty$-adic and Finite Multiple Zeta Values over Function Fields | 函數體上 $\infty$-進與有限多重 zeta 值的比較 | `talk-2612301` |
 | talk | A Direct Sum Theorem for Multiple Eisenstein Series in Positive Characteristic | 正特徵多重 Eisenstein 級數的直和定理 | `talk-2611081` |
 | talk | Graded Structures of $v$-adic Carlitz Multiple Polylogarithms and Multiple Zeta Values | $v$-進 Carlitz 多重對數函數與多重 zeta 值的分次結構 | `talk-2610151` |
 | talk | Recent Developments on Multiple Eisenstein Series in Positive Characteristic | 正特徵多重 Eisenstein 級數的近期發展 | `talk-2607061` |
