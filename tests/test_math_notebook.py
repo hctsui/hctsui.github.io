@@ -72,6 +72,8 @@ class MathNotebookTests(unittest.TestCase):
     def test_pull_launcher_is_reverse_and_release_only(self):
         script = (ROOT / "assets/math-notebook.js").read_text(encoding="utf-8")
         self.assertIn('vx=-c.dx/length*power;vy=-c.dy/length*power;', script)
+        self.assertIn('window.matchMedia("(min-width: 901px)").matches', script)
+        self.assertIn('Math.min(780,60+length*5.1)*(desktop?1.45:1)', script)
         self.assertIn('arena.addEventListener("pointerup",e=>endCharge(e,true))', script)
         self.assertIn('arena.addEventListener("pointercancel",e=>endCharge(e,false))', script)
         self.assertIn('guide.toggleAttribute("hidden",length<6)', script)

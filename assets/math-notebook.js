@@ -285,7 +285,8 @@ function endCharge(e,launch){
  arena.classList.remove("is-charging");if(guide)guide.setAttribute("hidden","");
  if(arena.hasPointerCapture(c.id))arena.releasePointerCapture(c.id);
  if(launch&&length>=6){
-  const power=Math.min(780,60+length*5.1);
+  const desktop=window.matchMedia("(min-width: 901px)").matches;
+  const power=Math.min(780,60+length*5.1)*(desktop?1.45:1);
   vx=-c.dx/length*power;vy=-c.dy/length*power;
  }else{
   driftX=c.originX;driftY=c.originY;
