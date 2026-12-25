@@ -218,6 +218,11 @@ function rotationScale(){
  const w=formula.offsetWidth,h=formula.offsetHeight,c=Math.abs(Math.cos(rotation)),s=Math.abs(Math.sin(rotation));
  return Math.max(0,Math.min(zoom,(arena.clientWidth-10)/Math.max(1,w*c+h*s),(arena.clientHeight-10)/Math.max(1,w*s+h*c)));
 }
+// Small formulas are light and nimble; larger ones are slower. The bounded
+// multiplier applies to the actual visible size, not the unscaled SVG.
+function speedForSize(scale=rotationScale()){
+ return Math.max(.65,Math.min(1.8,Math.pow(Math.max(.42,scale),-.65)));
+}
 function motionLimits(){
  const w=formula.offsetWidth,h=formula.offsetHeight,c=Math.abs(Math.cos(rotation)),s=Math.abs(Math.sin(rotation)),scale=rotationScale();
  return [Math.max(0,(arena.clientWidth-scale*(w*c+h*s))/2-5),Math.max(0,(arena.clientHeight-scale*(w*s+h*c))/2-5)];
@@ -240,7 +245,7 @@ function drift(timestamp){
  driftTime=timestamp;
  if(img.complete&&img.naturalWidth){
   // Straight motion between physical contacts; launch speed gradually decays.
-  const speed=Math.hypot(vx,vy),target=48;
+  const speed=Math.hypot(vx,vy),target=48*speedForSize();
   const eased=target+(speed-target)*Math.exp(-dt*1.1);
   if(speed>.01){vx*=eased/speed;vy*=eased/speed;}
   else{vx=target/Math.sqrt(2);vy=target/Math.sqrt(2);}
@@ -317,7 +322,7 @@ function endCharge(e,launch){
  if(arena.hasPointerCapture(c.id))arena.releasePointerCapture(c.id);
  if(launch&&length>=6){
   const desktop=window.matchMedia("(min-width: 901px)").matches;
-  const power=Math.min(780,60+length*5.1)*(desktop?1.45:1);
+  const power=Math.min(780,60+length*5.1)*(desktop?1.45:1)*speedForSize();
   vx=-c.dx/length*power;vy=-c.dy/length*power;
  }else{
   driftX=c.originX;driftY=c.originY;
@@ -358,7 +363,10 @@ function touchGeometry(ids){
  return {angle:Math.atan2(dy,dx),distance:Math.max(8,Math.hypot(dx,dy))};
 }
 function adjustZoom(value){
- zoom=clamp(value,.42,2.4);placeFormula();
+ const before=speedForSize();
+ zoom=clamp(value,.42,2.4);
+ const ratio=speedForSize()/before;vx*=ratio;vy*=ratio;
+ placeFormula();
 }
 function pointerAngle(e,x,y){return Math.atan2(e.clientY-y,e.clientX-x);}
 arena.addEventListener("wheel",e=>{

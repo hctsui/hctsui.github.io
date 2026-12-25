@@ -103,6 +103,14 @@ class MathNotebookTests(unittest.TestCase):
         self.assertIn('rotation=0;spin=0;zoom=1;', script)
         self.assertIn('point.rotation+"rad) scale("+point.scale', script)
 
+    def test_zoom_changes_drift_and_launch_velocity(self):
+        script = (ROOT / "assets/math-notebook.js").read_text(encoding="utf-8")
+        self.assertIn('function speedForSize(scale=rotationScale())', script)
+        self.assertIn('Math.pow(Math.max(.42,scale),-.65)', script)
+        self.assertIn('target=48*speedForSize()', script)
+        self.assertIn('(desktop?1.45:1)*speedForSize()', script)
+        self.assertIn('const ratio=speedForSize()/before;vx*=ratio;vy*=ratio;', script)
+
     def test_wall_impact_exchanges_linear_and_angular_momentum(self):
         script = (ROOT / "assets/math-notebook.js").read_text(encoding="utf-8")
         self.assertIn('const normalSpeed=vx*nx+vy*ny+spin*lever;', script)
