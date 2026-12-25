@@ -72,9 +72,9 @@ const pages=[
     "width": 673
   },
   {
-    "src": "thakur-fundamental.svg",
-    "alt": "Thakur fundamental relation: ζ_A(1,q−1) = ζ_A(q)/(θ−θ^q)",
-    "width": 255
+    "src": "thakur-fundamental-v2.svg",
+    "alt": "Thakur fundamental relation: ζ_A(q) − (θ−θ^q)ζ_A(1,q−1) = 0",
+    "width": 376
   }
 ].map(p=>({...p,src:new URL(p.src,assetBase).href}));
 const paper=document.getElementById("math-notebook"),img=document.getElementById("note-formula"),formula=document.getElementById("note-equation"),title=document.getElementById("note-title"),board=document.getElementById("proof-board"),canvas=document.getElementById("proof-canvas"),ctx=canvas?.getContext("2d");
