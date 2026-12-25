@@ -20,6 +20,26 @@ const pages=[
     "src": "shuffle.svg",
     "alt": "ζ(2)² = 2ζ(2,2) + 4ζ(3,1) (shuffle product)",
     "width": 307
+  },
+  {
+    "src": "carlitz-period.svg",
+    "alt": "Carlitz period: π̃ = θ(−θ)^(1/(q−1)) ∏ᵢ₌₁^∞ (1−θ^(1−qⁱ))⁻¹",
+    "width": 378
+  },
+  {
+    "src": "riemann-roch.svg",
+    "alt": "Riemann–Roch: ℓ(D) − ℓ(K−D) = deg D + 1 − g",
+    "width": 401
+  },
+  {
+    "src": "class-number.svg",
+    "alt": "Analytic class number formula: Res at s=1 of ζ_K(s) = 2^(r₁)(2π)^(r₂) h_K R_K / (w_K √|d_K|)",
+    "width": 345
+  },
+  {
+    "src": "euler-carlitz.svg",
+    "alt": "Euler–Carlitz: ζ_A(n) = BC_n / Γ_(n+1) π̃ⁿ, (q−1) divides n",
+    "width": 399
   }
 ].map(p=>({...p,src:new URL(p.src,assetBase).href}));
 const paper=document.getElementById("math-notebook"),img=document.getElementById("note-formula"),formula=document.getElementById("note-equation"),title=document.getElementById("note-title"),board=document.getElementById("proof-board"),canvas=document.getElementById("proof-canvas"),ctx=canvas?.getContext("2d");
