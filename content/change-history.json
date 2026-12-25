@@ -766,6 +766,93 @@
       "index_before": null,
       "index_after": 40,
       "undo_of": null
+    },
+    {
+      "history_id": "issue-191-op-1",
+      "batch_issue": 191,
+      "applied_at": "2026-12-25T03:20:03.459843Z",
+      "expires_at": "2027-01-01T03:20:03.459843Z",
+      "reverted_by": null,
+      "request_digest": "56a672a570d497911a3fe6d90f3e2838e685242495282bc4c1c769b776f14109",
+      "request_action": "update",
+      "action": "update",
+      "type": "teaching",
+      "entry_id": "teaching-2701013",
+      "label": {
+        "en": "MATH5420 Modern Algebra II",
+        "zh": "MATH5420 近世代數（二）"
+      },
+      "before": {
+        "type": "teaching",
+        "category_id": "teaching-national-tsing-hua-university",
+        "course_page_id": "",
+        "institution": {
+          "en": "National Tsing Hua University",
+          "zh": "國立清華大學"
+        },
+        "role": {
+          "en": "Teaching Assistant",
+          "zh": "助教"
+        },
+        "term": {
+          "en": "Spring 2027",
+          "zh": "2027 春"
+        },
+        "lecture_notes_title": {
+          "en": "",
+          "zh": ""
+        },
+        "lecture_notes_url": "",
+        "course": {
+          "en": "MATH5420 Modern Algebra II",
+          "zh": "MATH5420 近世代數二"
+        },
+        "group_id": "national-tsing-hua-university",
+        "order": 1,
+        "id": "teaching-2701013",
+        "display_placements": [],
+        "role_html": {
+          "en": "Teaching Assistant",
+          "zh": "助教"
+        }
+      },
+      "after": {
+        "type": "teaching",
+        "category_id": "teaching-national-tsing-hua-university",
+        "course_page_id": "",
+        "institution": {
+          "en": "National Tsing Hua University",
+          "zh": "國立清華大學"
+        },
+        "role": {
+          "en": "Teaching Assistant",
+          "zh": "助教"
+        },
+        "term": {
+          "en": "Spring 2027",
+          "zh": "2027 春"
+        },
+        "lecture_notes_title": {
+          "en": "",
+          "zh": ""
+        },
+        "lecture_notes_url": "",
+        "course": {
+          "en": "MATH5420 Modern Algebra II",
+          "zh": "MATH5420 近世代數（二）"
+        },
+        "group_id": "national-tsing-hua-university",
+        "order": 1,
+        "id": "teaching-2701013",
+        "display_placements": [],
+        "role_html": {
+          "en": "Teaching Assistant",
+          "zh": "助教"
+        }
+      },
+      "index_before": 12,
+      "index_after": 12,
+      "undo_of": null
     }
   ]
 }

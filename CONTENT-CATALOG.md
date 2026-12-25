@@ -121,7 +121,7 @@
 | Type | English title | 中文名稱 | Entry ID |
 |---|---|---|---|
 | teaching | MATH1600 Basic Number Theory | MATH1600 基礎數論 | `teaching-2701014` |
-| teaching | MATH5420 Modern Algebra II | MATH5420 近世代數二 | `teaching-2701013` |
+| teaching | MATH5420 Modern Algebra II | MATH5420 近世代數（二） | `teaching-2701013` |
 | teaching | MATH5410 Modern Algebra I | MATH5410 近世代數（一） | `teaching-2603010` |
 | teaching | MATH5640 Algebraic Geometry | MATH5640 代數幾何 | `teaching-2603011` |
 | teaching | MATH1000 Precalculus | MATH1000 微積分預備課程 | `teaching-2603012` |
