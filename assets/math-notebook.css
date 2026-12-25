@@ -105,3 +105,9 @@ html[data-final-site] body[data-page=contact] main #contact-form .contact-form-s
 #math-notebook .proof-canvas.eraser-active{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='14.5' fill='none' stroke='%23333333' stroke-width='1'/%3E%3C/svg%3E") 17 17,crosshair;}
 @media(pointer:coarse){#math-notebook .proof-download{width:44px;height:44px;}}
 @media(max-width:445px){#math-notebook .proof-tools{gap:9px;}#math-notebook .proof-tools button{padding-inline:8px!important;}}
+
+/* Suppress the native blue touch flash without changing keyboard focus. */
+#math-notebook, #math-notebook *{-webkit-tap-highlight-color:transparent;}
+#math-notebook button, #math-notebook .note-equation img{
+ user-select:none;-webkit-user-select:none;
+}

@@ -22,6 +22,9 @@ class MathNotebookTests(unittest.TestCase):
                     self.assertLess(source.index('</form>'), source.index('id="math-notebook"'))
                 self.assertRegex(source, r'id="proof-download"[^>]*\bhidden\b')
                 self.assertIn('id="proof-board" hidden', source)
+                title = "一些數學" if prefix else "Some Math"
+                self.assertIn(f'id="math-notebook" class="contact-form-shell" aria-label="{title}"', source)
+                self.assertRegex(source, rf'id="note-title"[^>]*>{title}</button>')
                 for item in ("proof-undo", "proof-pen", "proof-eraser", "proof-prev", "proof-next"):
                     self.assertEqual(source.count(f'id="{item}"'), 1)
 
@@ -42,3 +45,7 @@ class MathNotebookTests(unittest.TestCase):
         self.assertIn("Math.random()", script)
         self.assertIn("destination-out", script)
         self.assertIn("application/pdf", script)
+
+    def test_touch_highlight_is_suppressed_on_notebook(self):
+        css = (ROOT / "assets/math-notebook.css").read_text(encoding="utf-8")
+        self.assertIn("#math-notebook, #math-notebook *{-webkit-tap-highlight-color:transparent;}", css)

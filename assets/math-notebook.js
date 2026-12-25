@@ -162,7 +162,7 @@ async function downloadProof(){
    for(let x=0;x<W;x+=48){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke();}
    for(let y=0;y<H;y+=48){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}
    c.fillStyle="#171717";c.fillRect(margin,margin,W-2*margin,8);
-   c.font='bold 46px "Source Serif 4", Georgia, serif';c.textBaseline="top";c.fillText("Some Math",margin,margin+27);
+   c.font='bold 46px "Source Serif 4", Georgia, serif';c.textBaseline="top";c.fillText(zh?"一些數學":"Some Math",margin,margin+27);
    c.strokeStyle="#c3c8bd";c.lineWidth=2;c.beginPath();c.moveTo(margin,174);c.lineTo(W-margin,174);c.stroke();
    const ratio=equation.naturalWidth/equation.naturalHeight;
    const eqW=Math.min(W-2*margin,entry.width*2.25,240*ratio),eqH=eqW/ratio;
