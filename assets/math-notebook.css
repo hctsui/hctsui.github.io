@@ -111,3 +111,12 @@ html[data-final-site] body[data-page=contact] main #contact-form .contact-form-s
 #math-notebook button, #math-notebook .note-equation img{
  user-select:none;-webkit-user-select:none;
 }
+
+/* Leave a little travel space even on narrow touchscreens; proof mode is unchanged. */
+@media(prefers-reduced-motion:no-preference){
+ #math-notebook:not(.proof-active) .note-equation{overflow:hidden;}
+ #math-notebook:not(.proof-active) .note-equation img{
+  width:min(86%,calc(var(--formula-width) * 1.9));max-width:86%;
+  will-change:transform;
+ }
+}

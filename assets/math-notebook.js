@@ -110,7 +110,51 @@ undo.addEventListener("click",undoStroke);
 prev.addEventListener("click",()=>selectSheet(sheet-1));
 next.addEventListener("click",()=>selectSheet(sheet+1));
 const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
-function show(i){current=i;const p=pages[i];img.src=p.src;img.alt=p.alt;img.style.setProperty("--formula-width",p.width+"px");}
+// Move relative to the centered layout; the whole equation button remains clickable.
+let driftFrame=0,driftTime=0,driftX=0,driftY=0,vx=24,vy=19,driftVisible=!window.IntersectionObserver;
+function bounceAxis(position,velocity,limit,dt){
+ if(limit<1)return [0,velocity];
+ let value=Math.max(-limit,Math.min(limit,position))+velocity*dt;
+ while(value>limit||value<-limit){
+  if(value>limit){value=2*limit-value;velocity=-Math.abs(velocity);}
+  else{value=-2*limit-value;velocity=Math.abs(velocity);}
+ }
+ return [value,velocity];
+}
+function canDrift(){return !opened&&!reduced.matches&&driftVisible&&!document.hidden;}
+function stopDrift(reset=false){
+ if(driftFrame)cancelAnimationFrame(driftFrame);
+ driftFrame=0;driftTime=0;
+ if(reset){driftX=0;driftY=0;img.style.removeProperty("transform");}
+}
+function drift(timestamp){
+ driftFrame=0;
+ if(!canDrift()){stopDrift(reduced.matches);return;}
+ const dt=driftTime?Math.min(.05,Math.max(0,(timestamp-driftTime)/1000)):0;
+ driftTime=timestamp;
+ if(img.complete&&img.naturalWidth){
+  const maxX=Math.max(0,(formula.clientWidth-img.offsetWidth)/2-5);
+  const maxY=Math.max(0,(formula.clientHeight-img.offsetHeight)/2-5);
+  [driftX,vx]=bounceAxis(driftX,vx,maxX,dt);
+  [driftY,vy]=bounceAxis(driftY,vy,maxY,dt);
+  img.style.transform="translate3d("+driftX+"px,"+driftY+"px,0)";
+ }
+ driftFrame=requestAnimationFrame(drift);
+}
+function startDrift(){if(canDrift()&&!driftFrame){driftTime=0;driftFrame=requestAnimationFrame(drift);}}
+function motionChange(){if(canDrift())startDrift();else stopDrift(reduced.matches);}
+if(window.IntersectionObserver){
+ new IntersectionObserver(([entry])=>{driftVisible=entry.isIntersecting;motionChange();}).observe(formula);
+}
+document.addEventListener("visibilitychange",motionChange);
+if(reduced.addEventListener)reduced.addEventListener("change",motionChange);
+else reduced.addListener?.(motionChange);
+function show(i){
+ stopDrift(true);current=i;const p=pages[i];img.src=p.src;img.alt=p.alt;
+ img.style.setProperty("--formula-width",p.width+"px");
+ vx=(Math.random()<.5?-1:1)*24;vy=(Math.random()<.5?-1:1)*19;
+ startDrift();
+}
 show(current);
 for(const p of pages){const image=new Image();image.src=p.src;}
 function drawStroke(stroke,target=ctx,w=canvas.clientWidth,h=canvas.clientHeight,scale=1){
@@ -141,6 +185,7 @@ function resetProof(){
 formula.addEventListener("click",()=>{
  if(opened)return;
  opened=true;const from=img.getBoundingClientRect();
+ stopDrift(true);
  paper.classList.add("proof-active");board.hidden=false;
  formula.setAttribute("aria-expanded","true");formula.setAttribute("aria-label",zh?"待證明的公式":"Formula to prove");
  const to=img.getBoundingClientRect();

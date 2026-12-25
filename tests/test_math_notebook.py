@@ -49,3 +49,13 @@ class MathNotebookTests(unittest.TestCase):
     def test_touch_highlight_is_suppressed_on_notebook(self):
         css = (ROOT / "assets/math-notebook.css").read_text(encoding="utf-8")
         self.assertIn("#math-notebook, #math-notebook *{-webkit-tap-highlight-color:transparent;}", css)
+
+    def test_idle_motion_is_scoped_and_respects_accessibility(self):
+        css = (ROOT / "assets/math-notebook.css").read_text(encoding="utf-8")
+        script = (ROOT / "assets/math-notebook.js").read_text(encoding="utf-8")
+        self.assertIn('prefers-reduced-motion:no-preference', css)
+        self.assertIn('#math-notebook:not(.proof-active) .note-equation img', css)
+        self.assertIn('function bounceAxis(', script)
+        self.assertIn('!opened&&!reduced.matches&&driftVisible&&!document.hidden', script)
+        self.assertIn('const from=img.getBoundingClientRect();\n stopDrift(true);', script)
+        self.assertIn('document.addEventListener("visibilitychange",motionChange)', script)
