@@ -57,7 +57,7 @@ class MathNotebookTests(unittest.TestCase):
         script = (ROOT / "assets/math-notebook.js").read_text(encoding="utf-8")
         self.assertIn('prefers-reduced-motion:no-preference', css)
         self.assertIn('#math-notebook:not(.proof-active) .note-equation-target', css)
-        self.assertIn('function bounceAxis(', script)
+        self.assertIn('function moveBody(', script)
         self.assertIn('!opened&&!reduced.matches&&driftVisible&&!document.hidden&&formulaHeld===null&&!charge', script)
         self.assertIn('const from=img.getBoundingClientRect();const startingRotation=rotation;\n stopDrift(true);', script)
         self.assertIn('document.addEventListener("visibilitychange",motionChange)', script)
@@ -103,10 +103,19 @@ class MathNotebookTests(unittest.TestCase):
         self.assertIn('rotation=0;spin=0;zoom=1;', script)
         self.assertIn('point.rotation+"rad) scale("+point.scale', script)
 
+    def test_wall_impact_exchanges_linear_and_angular_momentum(self):
+        script = (ROOT / "assets/math-notebook.js").read_text(encoding="utf-8")
+        self.assertIn('const normalSpeed=vx*nx+vy*ny+spin*lever;', script)
+        self.assertIn('spin+impulse*lever/inertia', script)
+        self.assertIn('rotation+=spin*step;', script)
+        self.assertIn('spin*=Math.exp(-step*1.05)', script)
+        self.assertNotIn('rotation=offset*Math.exp', script)
+        self.assertNotIn('Math.abs(rotation)<.003', script)
+
     def test_ripples_are_transient_and_only_on_boundary_contact(self):
         script = (ROOT / "assets/math-notebook.js").read_text(encoding="utf-8")
         css = (ROOT / "assets/math-notebook.css").read_text(encoding="utf-8")
-        self.assertIn('showImpact(timestamp,hitX,hitY);', script)
+        self.assertIn('showImpact(timestamp,x,y);', script)
         self.assertIn('timestamp-lastImpact<110', script)
         self.assertIn('ring.addEventListener("animationend",()=>ring.remove(),{once:true});', script)
         self.assertIn('impactLayer.setAttribute("aria-hidden","true")', script)

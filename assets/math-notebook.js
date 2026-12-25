@@ -159,12 +159,11 @@ const impactLayer=document.createElement("div");impactLayer.id="note-impact-laye
 impactLayer.className="note-impact-layer";impactLayer.setAttribute("aria-hidden","true");
 arena.prepend(impactLayer);let lastImpact=-Infinity;
 function clearImpacts(){impactLayer.replaceChildren();lastImpact=-Infinity;}
-function showImpact(timestamp,hitX,hitY){
+function showImpact(timestamp,contactX,contactY){
  if(reduced.matches||opened||charge||turnGesture||timestamp-lastImpact<110)return;
  lastImpact=timestamp;
  const w=arena.clientWidth,h=arena.clientHeight;
- const x=hitX?(vx>0?2:w-2):Math.max(2,Math.min(w-2,w/2+driftX));
- const y=hitY?(vy>0?2:h-2):Math.max(2,Math.min(h-2,h/2+driftY));
+ const x=Math.max(2,Math.min(w-2,contactX)),y=Math.max(2,Math.min(h-2,contactY));
  const speed=Math.hypot(vx,vy),strength=Math.min(1,speed/500);
  const ring=document.createElement("span");ring.className="note-impact-ripple";
  ring.style.left=x+"px";ring.style.top=y+"px";
@@ -174,14 +173,44 @@ function showImpact(timestamp,hitX,hitY){
  while(impactLayer.children.length>=4)impactLayer.firstElementChild.remove();
  impactLayer.appendChild(ring);
 }
-function bounceAxis(position,velocity,limit,dt){
- if(limit<1)return [0,velocity];
- let value=Math.max(-limit,Math.min(limit,position))+velocity*dt;
- while(value>limit||value<-limit){
-  if(value>limit){value=2*limit-value;velocity=-Math.abs(velocity);}
-  else{value=-2*limit-value;velocity=Math.abs(velocity);}
+// Treat the formula as a rigid rectangular body of unit mass. An impulse
+// at the actual supporting corner changes both linear and angular momentum.
+function wallCollision(nx,ny,timestamp){
+ const scale=rotationScale(),w=formula.offsetWidth*scale,h=formula.offsetHeight*scale;
+ if(w<1||h<1)return;
+ const c=Math.cos(rotation),s=Math.sin(rotation);
+ const supportSign=x=>Math.abs(x)<1e-5?0:Math.sign(x);
+ const u=supportSign(-nx*c-ny*s)*w/2;
+ const v=supportSign(nx*s-ny*c)*h/2;
+ const rx=c*u-s*v,ry=s*u+c*v;
+ const lever=rx*ny-ry*nx,inertia=(w*w+h*h)/12;
+ const normalSpeed=vx*nx+vy*ny+spin*lever;
+ if(normalSpeed>=-.5)return;
+ const impulse=-1.86*normalSpeed/(1+lever*lever/inertia);
+ vx+=impulse*nx;vy+=impulse*ny;
+ spin=Math.max(-12,Math.min(12,spin+impulse*lever/inertia));
+ const x=nx?(nx>0?2:arena.clientWidth-2):arena.clientWidth/2+driftX+rx;
+ const y=ny?(ny>0?2:arena.clientHeight-2):arena.clientHeight/2+driftY+ry;
+ showImpact(timestamp,x,y);
+}
+function moveBody(dt,timestamp){
+ // Small substeps keep rapidly launched or rotating long formulas inside.
+ const steps=Math.max(1,Math.ceil(dt*120)),step=dt/steps;
+ for(let i=0;i<steps;i++){
+  rotation+=spin*step;
+  spin*=Math.exp(-step*1.05);
+  if(Math.abs(spin)<.008)spin=0;
+  // Keep the angle bounded numerically without changing its orientation.
+  rotation=Math.atan2(Math.sin(rotation),Math.cos(rotation));
+  driftX+=vx*step;driftY+=vy*step;
+  const [maxX,maxY]=motionLimits();
+  if(maxX<.5)driftX=0;
+  else if(driftX>maxX){driftX=maxX;wallCollision(-1,0,timestamp);}
+  else if(driftX< -maxX){driftX=-maxX;wallCollision(1,0,timestamp);}
+  if(maxY<.5)driftY=0;
+  else if(driftY>maxY){driftY=maxY;wallCollision(0,-1,timestamp);}
+  else if(driftY< -maxY){driftY=-maxY;wallCollision(0,1,timestamp);}
  }
- return [value,velocity];
 }
 // Rotation changes the bounds of a formula. Scale only as much as needed to
 // keep a long formula inside narrow paper, and clamp its center to those bounds.
@@ -210,22 +239,12 @@ function drift(timestamp){
  const dt=driftTime?Math.min(.05,Math.max(0,(timestamp-driftTime)/1000)):0;
  driftTime=timestamp;
  if(img.complete&&img.naturalWidth){
-  // Straight paths with specular reflections. Only the launch speed decays.
+  // Straight motion between physical contacts; launch speed gradually decays.
   const speed=Math.hypot(vx,vy),target=48;
   const eased=target+(speed-target)*Math.exp(-dt*1.1);
   if(speed>.01){vx*=eased/speed;vy*=eased/speed;}
   else{vx=target/Math.sqrt(2);vy=target/Math.sqrt(2);}
-  if(Math.abs(spin)>.15){rotation+=spin*dt;spin*=Math.exp(-dt*2.5);}
-  else{
-   spin=0;const offset=Math.atan2(Math.sin(rotation),Math.cos(rotation));
-   rotation=offset*Math.exp(-dt*5);
-   if(Math.abs(rotation)<.003)rotation=0;
-  }
-  const [maxX,maxY]=motionLimits(),beforeX=vx,beforeY=vy;
-  [driftX,vx]=bounceAxis(driftX,vx,maxX,dt);
-  [driftY,vy]=bounceAxis(driftY,vy,maxY,dt);
-  const hitX=beforeX*vx<0,hitY=beforeY*vy<0;
-  if(hitX||hitY){showImpact(timestamp,hitX,hitY);}
+  moveBody(dt,timestamp);
   placeFormula();
   renderTrail(timestamp,Math.hypot(vx,vy));
  }
