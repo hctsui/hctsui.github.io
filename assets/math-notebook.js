@@ -37,9 +37,9 @@ const pages=[
     "width": 345
   },
   {
-    "src": "euler-carlitz.svg",
-    "alt": "Euler–Carlitz: ζ_A(n) = BC_n / Γ_(n+1) π̃ⁿ, (q−1) divides n",
-    "width": 399
+    "src": "euler-carlitz-v2.svg",
+    "alt": "Euler–Carlitz: ζ_A(n) = BC_n / Γ_(n+1) · π̃ⁿ, q−1 divides n",
+    "width": 377
   },
   {
     "src": "taelman.svg",
