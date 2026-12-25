@@ -54,6 +54,15 @@ class PeopleDirectoryTests(unittest.TestCase):
         self.assertEqual(linked.count('class="person-link"'), 2)
         self.assertIn('Advisor: <a class="person-link"', linked)
 
+    def test_homepage_name_stays_plain_but_other_people_links_remain(self) -> None:
+        for lang, primary, secondary in (("en", "Ting-Wei Chang", "張庭瑋"), ("zh", "張庭瑋", "Ting-Wei Chang")):
+            with self.subTest(lang=lang):
+                heading = f'<h1 class="home-name">{primary}<span class="home-name-zh">{secondary}</span></h1>'
+                linked = link_people_html(heading + f'<p>{primary}</p>', self.people, lang)
+                self.assertTrue(linked.startswith(heading))
+                self.assertEqual(linked.count('class="person-link"'), 1)
+                self.assertIn('href="https://example.edu/chang"', linked)
+
     def test_general_linking_does_not_touch_existing_links_or_similar_names(self) -> None:
         source = '<p><a href="/existing">Ting-Wei Chang</a> and Ting-Wei Chang-Smith</p>'
         linked = link_people_html(source, self.people, "en")

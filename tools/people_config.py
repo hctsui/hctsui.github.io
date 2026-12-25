@@ -282,12 +282,15 @@ class _DocumentPersonLinker(HTMLParser):
         self.names = names
         self.parts: list[str] = []
         self.blocked_depth = 0
+        self.in_home_name = False
 
     def handle_decl(self, decl: str) -> None:
         self.parts.append(f"<!{decl}>")
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         self.parts.append(self.get_starttag_text() or "")
+        if tag.lower() == "h1" and "home-name" in (dict(attrs).get("class") or "").split():
+            self.in_home_name = True
         if tag.lower() in self.BLOCKED_TAGS:
             self.blocked_depth += 1
 
@@ -296,11 +299,13 @@ class _DocumentPersonLinker(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         self.parts.append(f"</{tag}>")
+        if tag.lower() == "h1":
+            self.in_home_name = False
         if tag.lower() in self.BLOCKED_TAGS and self.blocked_depth:
             self.blocked_depth -= 1
 
     def handle_data(self, data: str) -> None:
-        self.parts.append(data if self.blocked_depth else _link_visible_text(data, self.names, "person-link"))
+        self.parts.append(data if self.blocked_depth or self.in_home_name else _link_visible_text(data, self.names, "person-link"))
 
     def handle_entityref(self, name: str) -> None:
         self.parts.append(f"&{name};")
