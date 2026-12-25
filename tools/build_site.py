@@ -1678,7 +1678,7 @@ def build(today: date, update_date: bool = True) -> list[Path]:
         shell = custom_page_shell(contact_page, lang)
         new = replace_main(shell, render_contact_page_main(data, lang))
         # Contact-only assets are regenerated from this shell, including the Chinese page.
-        new = new.replace("</head>", '<link rel="stylesheet" href="assets/math-notebook.css?v=20261225-2">\n<script defer src="assets/math-notebook.js?v=20261225-6"></script>\n</head>', 1)
+        new = new.replace("</head>", '<link rel="stylesheet" href="assets/math-notebook.css?v=20261225-2">\n<script defer src="assets/math-notebook.js?v=20261225-7"></script>\n</head>', 1)
         new = replace_navigation(new, data, "contact", lang)
         new = apply_static_asset_paths(new, lang)
         if not contact_design.get("show_navigation", True):

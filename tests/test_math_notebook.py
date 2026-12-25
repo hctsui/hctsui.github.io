@@ -37,7 +37,7 @@ class MathNotebookTests(unittest.TestCase):
     def test_available_formula_svgs_exist_and_only_selected_formulas_are_loaded(self):
         script = (ROOT / "assets/math-notebook.js").read_text(encoding="utf-8")
         sources = re.findall(r'"src":\s*"([^"]+\.svg)"', script)
-        self.assertEqual(sources, ["euler.svg", "stuffle.svg", "shuffle.svg", "carlitz-period.svg", "riemann-roch.svg", "class-number.svg", "euler-carlitz-v2.svg", "taelman.svg", "pellarin.svg", "carlitz-logarithm.svg", "anderson-thakur-residue.svg"])
+        self.assertEqual(sources, ["euler.svg", "stuffle.svg", "shuffle.svg", "carlitz-period.svg", "riemann-roch.svg", "class-number.svg", "euler-carlitz-v2.svg", "taelman.svg", "pellarin.svg", "carlitz-logarithm.svg", "anderson-thakur-residue.svg", "papanikolas.svg", "chen-q-shuffle.svg", "thakur-fundamental.svg"])
         for src in sources:
             content = (ROOT / "assets/math-notebook" / src).read_text(encoding="utf-8")
             self.assertIn("<svg", content)

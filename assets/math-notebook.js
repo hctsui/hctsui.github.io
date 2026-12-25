@@ -60,6 +60,21 @@ const pages=[
     "src": "anderson-thakur-residue.svg",
     "alt": "Anderson–Thakur: residue at t=θ of ω(t) = −π̃",
     "width": 176
+  },
+  {
+    "src": "papanikolas.svg",
+    "alt": "Papanikolas theorem: trdeg over K̄ of K̄(Ψ(θ)) = dim Γ_M",
+    "width": 318
+  },
+  {
+    "src": "chen-q-shuffle.svg",
+    "alt": "Chen depth-one q-shuffle: ζ_A(a)ζ_A(b) = ζ_A(a,b)+ζ_A(b,a)+ζ_A(a+b)+ Σ_{i+j=a+b, q−1|j, i,j≥1} ((−1)^(a−1) binom(j−1,a−1)+(−1)^(b−1) binom(j−1,b−1)) ζ_A(i,j)",
+    "width": 673
+  },
+  {
+    "src": "thakur-fundamental.svg",
+    "alt": "Thakur fundamental relation: ζ_A(1,q−1) = ζ_A(q)/(θ−θ^q)",
+    "width": 255
   }
 ].map(p=>({...p,src:new URL(p.src,assetBase).href}));
 const paper=document.getElementById("math-notebook"),img=document.getElementById("note-formula"),formula=document.getElementById("note-equation"),title=document.getElementById("note-title"),board=document.getElementById("proof-board"),canvas=document.getElementById("proof-canvas"),ctx=canvas?.getContext("2d");
