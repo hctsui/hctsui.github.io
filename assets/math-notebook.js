@@ -45,6 +45,21 @@ const pages=[
     "src": "taelman.svg",
     "alt": "Taelman L-value formula: L(E/R) = [R : exp_E⁻¹(E(R))] · |H(E/R)|",
     "width": 479
+  },
+  {
+    "src": "pellarin.svg",
+    "alt": "Pellarin: L(χ_t,1) = π̃ / ((θ−t)ω(t))",
+    "width": 264
+  },
+  {
+    "src": "carlitz-logarithm.svg",
+    "alt": "Carlitz logarithm: ζ_A(1) = log_C(1)",
+    "width": 194
+  },
+  {
+    "src": "anderson-thakur-residue.svg",
+    "alt": "Anderson–Thakur: residue at t=θ of ω(t) = −π̃",
+    "width": 176
   }
 ].map(p=>({...p,src:new URL(p.src,assetBase).href}));
 const paper=document.getElementById("math-notebook"),img=document.getElementById("note-formula"),formula=document.getElementById("note-equation"),title=document.getElementById("note-title"),board=document.getElementById("proof-board"),canvas=document.getElementById("proof-canvas"),ctx=canvas?.getContext("2d");
