@@ -853,6 +853,119 @@
       "index_before": 12,
       "index_after": 12,
       "undo_of": null
+    },
+    {
+      "history_id": "issue-192-op-1",
+      "batch_issue": 192,
+      "applied_at": "2026-12-25T03:27:26.045420Z",
+      "expires_at": "2027-01-01T03:27:26.045420Z",
+      "reverted_by": null,
+      "request_digest": "23efd640d79a2ffddcc7707bf4ea7747d0455d91613cf04bac8f966f7447b715",
+      "request_action": "update",
+      "action": "update",
+      "type": "talk",
+      "entry_id": "talk-2701121",
+      "label": {
+        "en": "On the Comodule Structure of Multiple Zeta Values in Positive Characteristic",
+        "zh": "正特徵多重 zeta 值的餘模結構"
+      },
+      "before": {
+        "id": "talk-2701121",
+        "type": "talk",
+        "category_id": "activity-talks",
+        "start_date": "2027-01-12",
+        "end_date": "2027-01-12",
+        "title": {
+          "en": "On the Comodule Structure of Multiple Zeta Values in Positive Characteristic",
+          "zh": "正特徵多重 zeta 值的餘模結構"
+        },
+        "event": {
+          "en": "East Asia Core Doctoral Forum on Mathematics 2027",
+          "zh": "2027 東亞數學博士生論壇"
+        },
+        "venue": {
+          "en": "Tohoku University",
+          "zh": "東北大學"
+        },
+        "city": {
+          "en": "Sendai",
+          "zh": "仙台"
+        },
+        "country": {
+          "en": "Japan",
+          "zh": "日本"
+        },
+        "url": "https://www.math.tohoku.ac.jp/~fujie/EACDFM2027.html",
+        "slides_url": "",
+        "description": {
+          "en": "East Asia Core Doctoral Forum on Mathematics 2027, Tohoku University, Sendai, Japan",
+          "zh": "2027 東亞數學博士生論壇, 東北大學, 仙台, 日本"
+        },
+        "title_html": {
+          "en": "On the Comodule Structure of Multiple Zeta Values in Positive Characteristic",
+          "zh": "正特徵多重 zeta 值的餘模結構"
+        },
+        "description_html": {
+          "en": "East Asia Core Doctoral Forum on Mathematics 2027, Tohoku University, Sendai, Japan",
+          "zh": "2027 東亞數學博士生論壇, 東北大學, 仙台, 日本"
+        },
+        "venue_html": {
+          "en": "Tohoku University",
+          "zh": "東北大學"
+        },
+        "order": 40,
+        "display_placements": []
+      },
+      "after": {
+        "id": "talk-2701121",
+        "type": "talk",
+        "category_id": "activity-talks",
+        "start_date": "2027-01-12",
+        "end_date": "2027-01-12",
+        "title": {
+          "en": "On the Comodule Structure of Multiple Zeta Values in Positive Characteristic",
+          "zh": "正特徵多重 zeta 值的餘模結構"
+        },
+        "event": {
+          "en": "East Asia Core Doctoral Forum on Mathematics 2027",
+          "zh": "2027 東亞數學博士生論壇"
+        },
+        "venue": {
+          "en": "Tohoku University",
+          "zh": "東北大學"
+        },
+        "city": {
+          "en": "Sendai",
+          "zh": "仙台"
+        },
+        "country": {
+          "en": "Japan",
+          "zh": "日本"
+        },
+        "url": "https://www.math.tohoku.ac.jp/~fujie/EACDFM2027program.html#talk-19",
+        "slides_url": "",
+        "description": {
+          "en": "East Asia Core Doctoral Forum on Mathematics 2027, Tohoku University, Sendai, Japan",
+          "zh": "2027 東亞數學博士生論壇, 東北大學, 仙台, 日本"
+        },
+        "title_html": {
+          "en": "On the Comodule Structure of Multiple Zeta Values in Positive Characteristic",
+          "zh": "正特徵多重 zeta 值的餘模結構"
+        },
+        "description_html": {
+          "en": "East Asia Core Doctoral Forum on Mathematics 2027, Tohoku University, Sendai, Japan",
+          "zh": "2027 東亞數學博士生論壇, 東北大學, 仙台, 日本"
+        },
+        "venue_html": {
+          "en": "Tohoku University",
+          "zh": "東北大學"
+        },
+        "order": 40,
+        "display_placements": []
+      },
+      "index_before": 40,
+      "index_after": 40,
+      "undo_of": null
     }
   ]
 }
