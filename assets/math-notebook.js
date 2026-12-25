@@ -1,0 +1,185 @@
+/* Contact-only notebook. Formula SVGs are genuine LaTeX vector typesetting.
+ * Every stroke, page, and exported PDF stays in the visitor's browser.
+ * To add another formula, add its SVG to assets/math-notebook/ and one entry here.
+ */
+(()=>{
+const zh=document.documentElement.lang.toLowerCase().startsWith("zh");
+const assetBase=new URL("./math-notebook/",document.currentScript.src);
+const pages=[
+  {
+    "src": "euler.svg",
+    "alt": "ζ(2,1) = ζ(3)",
+    "width": 165
+  },
+  {
+    "src": "stuffle.svg",
+    "alt": "ζ(2)² = 2ζ(2,2) + ζ(4) (stuffle product)",
+    "width": 269
+  },
+  {
+    "src": "shuffle.svg",
+    "alt": "ζ(2)² = 2ζ(2,2) + 4ζ(3,1) (shuffle product)",
+    "width": 307
+  }
+].map(p=>({...p,src:new URL(p.src,assetBase).href}));
+const paper=document.getElementById("math-notebook"),img=document.getElementById("note-formula"),formula=document.getElementById("note-equation"),title=document.getElementById("note-title"),board=document.getElementById("proof-board"),canvas=document.getElementById("proof-canvas"),ctx=canvas?.getContext("2d");
+const undo=document.getElementById("proof-undo"),prev=document.getElementById("proof-prev"),next=document.getElementById("proof-next"),pageNumber=document.getElementById("proof-page");
+if(!paper||!img||!formula||!title||!board||!canvas||!ctx)return;
+const pen=document.getElementById("proof-pen"),eraser=document.getElementById("proof-eraser"),download=document.getElementById("proof-download");
+let current=Math.floor(Math.random()*pages.length),sheets=[[]],sheet=0,strokes=sheets[0],active=null,anim=null,opened=false,tool="pen",exporting=false;
+function chooseTool(mode){
+ tool=mode;pen.setAttribute("aria-pressed",String(mode==="pen"));eraser.setAttribute("aria-pressed",String(mode==="erase"));
+ canvas.classList.toggle("eraser-active",mode==="erase");
+}
+pen.addEventListener("click",()=>chooseTool("pen"));
+eraser.addEventListener("click",()=>chooseTool("erase"));
+function updateTools(){
+ undo.disabled=strokes.length===0;
+ download.hidden=!opened;download.disabled=!opened||exporting;
+ prev.disabled=sheet===0;
+ pageNumber.textContent=(sheet+1)+" / "+sheets.length;
+ next.setAttribute("aria-label",sheet===sheets.length-1?(zh?"新增空白證明頁":"Add a new proof page"):(zh?"下一頁":"Next proof page"));
+}
+function selectSheet(i){
+ if(i<0)return;
+ if(i===sheets.length)sheets.push([]);
+ if(i>=sheets.length)return;
+ active=null;sheet=i;strokes=sheets[sheet];
+ resize();updateTools();
+}
+function undoStroke(){
+ if(!strokes.length)return;
+ active=null;strokes.pop();resize();updateTools();
+}
+undo.addEventListener("click",undoStroke);
+prev.addEventListener("click",()=>selectSheet(sheet-1));
+next.addEventListener("click",()=>selectSheet(sheet+1));
+const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+function show(i){current=i;const p=pages[i];img.src=p.src;img.alt=p.alt;img.style.setProperty("--formula-width",p.width+"px");}
+show(current);
+for(const p of pages){const image=new Image();image.src=p.src;}
+function drawStroke(stroke,target=ctx,w=canvas.clientWidth,h=canvas.clientHeight,scale=1){
+ const ps=stroke.points;if(!ps.length)return;
+ const width=(stroke.mode==="erase"?30:1.8)*scale;
+ target.save();target.globalCompositeOperation=stroke.mode==="erase"?"destination-out":"source-over";
+ target.strokeStyle="#292929";target.fillStyle="#292929";target.lineCap="round";target.lineJoin="round";target.lineWidth=width;
+ target.beginPath();
+ if(ps.length===1){target.arc(ps[0].x*w,ps[0].y*h,width/2,0,Math.PI*2);target.fill();}
+ else {target.moveTo(ps[0].x*w,ps[0].y*h);for(let i=1;i<ps.length;i++)target.lineTo(ps[i].x*w,ps[i].y*h);target.stroke();}
+ target.restore();
+}
+function resize(){
+ if(board.hidden)return;
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(window.devicePixelRatio||1,3);
+ if(!w||!h)return;
+ const dw=Math.round(w*dpr),dh=Math.round(h*dpr);
+ if(canvas.width!==dw||canvas.height!==dh){canvas.width=dw;canvas.height=dh;}
+ ctx.setTransform(dw/w,0,0,dh/h,0,0);
+ ctx.clearRect(0,0,w,h);for(const stroke of strokes)drawStroke(stroke);
+}
+function resetProof(){
+ if(anim){anim.cancel();anim=null;}
+ opened=false;sheets=[[]];sheet=0;strokes=sheets[0];active=null;chooseTool("pen");updateTools();
+ board.hidden=true;paper.classList.remove("proof-active");
+ formula.setAttribute("aria-expanded","false");formula.setAttribute("aria-label",zh?"試著證明此公式":"Try to prove this formula");
+}
+formula.addEventListener("click",()=>{
+ if(opened)return;
+ opened=true;const from=img.getBoundingClientRect();
+ paper.classList.add("proof-active");board.hidden=false;
+ formula.setAttribute("aria-expanded","true");formula.setAttribute("aria-label",zh?"待證明的公式":"Formula to prove");
+ const to=img.getBoundingClientRect();
+ if(!reduced.matches&&to.width>0&&to.height>0){
+  const dx=from.left-to.left+(from.width-to.width)/2,dy=from.top-to.top+(from.height-to.height)/2;
+  anim=img.animate([{transform:"translate("+dx+"px,"+dy+"px) scale("+from.width/to.width+","+from.height/to.height+")"},{transform:"translate(0,0) scale(1)"}],{duration:320,easing:"cubic-bezier(.22,.75,.25,1)"});
+ }
+ resize();updateTools();
+});
+title.addEventListener("click",()=>{
+ resetProof();
+ show((current+1+Math.floor(Math.random()*(pages.length-1)))%pages.length);
+});
+const point=(e)=>{const b=canvas.getBoundingClientRect();return{x:Math.max(0,Math.min(1,(e.clientX-b.left)/b.width)),y:Math.max(0,Math.min(1,(e.clientY-b.top)/b.height))};};
+canvas.addEventListener("pointerdown",e=>{
+ if(board.hidden||active!==null||e.button!==0)return;
+ e.preventDefault();canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);active=e.pointerId;
+ const stroke={mode:tool,points:[point(e)]};strokes.push(stroke);drawStroke(stroke);updateTools();
+});
+canvas.addEventListener("pointermove",e=>{
+ if(active!==e.pointerId)return;
+ e.preventDefault();const stroke=strokes[strokes.length-1];if(!stroke)return;
+ const events=e.getCoalescedEvents?.()||[e];const ps=(events.length?events:[e]).map(point);
+ drawStroke({mode:stroke.mode,points:[stroke.points[stroke.points.length-1],...ps]});stroke.points.push(...ps);
+});
+function end(e){
+ if(e.pointerId!==active)return;
+ active=null;if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId);
+}
+canvas.addEventListener("pointerup",end);canvas.addEventListener("pointercancel",end);canvas.addEventListener("lostpointercapture",end);
+canvas.addEventListener("keydown",e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){
+  e.preventDefault();undoStroke();
+ }
+});
+new ResizeObserver(resize).observe(canvas);
+
+function pdfFromJpegs(images){
+ const enc=new TextEncoder(),chunks=[],offsets=[0];let size=0;
+ function put(value){const b=typeof value==="string"?enc.encode(value):value;chunks.push(b);size+=b.byteLength;}
+ function obj(id,body){offsets[id]=size;put(id+" 0 obj\n");body();put("\nendobj\n");}
+ put("%PDF-1.4\n");put(new Uint8Array([37,226,227,207,211,10]));
+ obj(1,()=>put("<< /Type /Catalog /Pages 2 0 R >>"));
+ obj(2,()=>put("<< /Type /Pages /Count "+images.length+" /Kids ["+images.map((_,i)=>(3+3*i)+" 0 R").join(" ")+"] >>"));
+ images.forEach((image,i)=>{
+  const page=3+3*i,content=page+1,picture=page+2,W=595.28,H=841.89;
+  obj(page,()=>put("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W+" "+H+"] /Resources << /XObject << /Im0 "+picture+" 0 R >> >> /Contents "+content+" 0 R >>"));
+  const commands="q\n"+W+" 0 0 "+H+" 0 0 cm\n/Im0 Do\nQ\n";
+  obj(content,()=>{put("<< /Length "+enc.encode(commands).length+" >>\nstream\n");put(commands);put("endstream");});
+  obj(picture,()=>{put("<< /Type /XObject /Subtype /Image /Width "+image.width+" /Height "+image.height+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+image.bytes.length+" >>\nstream\n");put(image.bytes);put("\nendstream");});
+ });
+ const xref=size,total=3+3*images.length;
+ put("xref\n0 "+total+"\n0000000000 65535 f \n");for(let i=1;i<total;i++)put(String(offsets[i]).padStart(10,"0")+" 00000 n \n");
+ put("trailer\n<< /Size "+total+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF\n");
+ return new Blob(chunks,{type:"application/pdf"});
+}
+function jpegBytes(surface){
+ const b64=surface.toDataURL("image/jpeg",.94).split(",")[1],raw=atob(b64),bytes=new Uint8Array(raw.length);
+ for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+ return {bytes,width:surface.width,height:surface.height};
+}
+async function downloadProof(){
+ if(!opened||exporting)return;
+ exporting=true;updateTools();
+ try{
+  const snap=JSON.parse(JSON.stringify(sheets)),entry=pages[current],sw=canvas.clientWidth,sh=canvas.clientHeight;
+  if(!sw||!sh)throw new Error("Proof area has no dimensions");
+  const equation=new Image();equation.src=entry.src;await equation.decode();
+  const W=1240,H=1754,margin=80;
+  const result=snap.map((ops,i)=>{
+   const page=document.createElement("canvas");page.width=W;page.height=H;const c=page.getContext("2d");
+   c.fillStyle="#fafbf7";c.fillRect(0,0,W,H);
+   c.strokeStyle="#edf0e8";c.lineWidth=1.25;
+   for(let x=0;x<W;x+=48){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke();}
+   for(let y=0;y<H;y+=48){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}
+   c.fillStyle="#171717";c.fillRect(margin,margin,W-2*margin,8);
+   c.font='bold 46px "Source Serif 4", Georgia, serif';c.textBaseline="top";c.fillText("Some Math",margin,margin+27);
+   c.strokeStyle="#c3c8bd";c.lineWidth=2;c.beginPath();c.moveTo(margin,174);c.lineTo(W-margin,174);c.stroke();
+   const ratio=equation.naturalWidth/equation.naturalHeight;
+   const eqW=Math.min(W-2*margin,entry.width*2.25,240*ratio),eqH=eqW/ratio;
+   c.drawImage(equation,(W-eqW)/2,205,eqW,eqH);
+   const proofY=205+eqH+44;c.font='bold 34px "Source Serif 4", Georgia, serif';c.fillText("Proof.",margin,proofY);
+   const top=proofY+58,availableH=H-top-125,scale=Math.min((W-2*margin)/sw,availableH/sh),w=Math.floor(sw*scale),h=Math.floor(sh*scale);
+   const ink=document.createElement("canvas");ink.width=w;ink.height=h;const target=ink.getContext("2d");
+   for(const op of ops)drawStroke(op,target,w,h,scale);
+   c.drawImage(ink,margin,top);
+   c.font='25px "Source Serif 4", Georgia, serif';c.textAlign="right";c.fillStyle="#555";c.fillText((i+1)+" / "+snap.length,W-margin,H-76);
+   return jpegBytes(page);
+  });
+  const blob=pdfFromJpegs(result),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="Some-Math-Proof.pdf";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ }catch(error){console.error("Proof PDF export failed",error);window.alert(zh?"無法產生 PDF，請再試一次。":"Could not create the PDF. Please try again.");}
+ finally{exporting=false;updateTools();}
+}
+download.addEventListener("click",downloadProof);
+
+})();

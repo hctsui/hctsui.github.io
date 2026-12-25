@@ -937,6 +937,33 @@ def apply_contact_page_design(text: str, design: dict[str, Any]) -> str:
     return re.sub(r'(<body\b[^>]*?)(?:\sstyle="[^"]*")?(>)', rf'\1 style="{style}"\2', text, count=1)
 
 
+
+def render_math_notebook(lang: str) -> str:
+    """A browser-only easter egg beside the contact form; not part of the form."""
+    zh = lang == "zh"
+    change = "Some Math：更換公式" if zh else "Some Math: choose another formula"
+    download = "下載證明 PDF" if zh else "Download proof as PDF"
+    prove = "試著證明此公式" if zh else "Try to prove this formula"
+    canvas_label = "在此書寫證明。點選 Some Math 可更換公式。" if zh else "Draw or write your proof here. Select Some Math to start a different formula."
+    undo, pen, eraser, prev, next_page = ("復原", "筆", "橡皮擦", "上頁", "下頁") if zh else ("Undo", "Pen", "Eraser", "Prev", "Next")
+    previous_label = "上一頁" if zh else "Previous proof page"
+    new_label = "新增空白證明頁" if zh else "Add a new proof page"
+    return (
+        '<section id="math-notebook" class="contact-form-shell" aria-label="Some Math">'
+        f'<h2><button class="note-title" id="note-title" type="button" aria-label="{esc(change)}">Some Math</button>'
+        f'<button class="proof-download" id="proof-download" type="button" aria-label="{esc(download)}" title="{esc(download)}" disabled hidden>'
+        '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg></button></h2>'
+        f'<button type="button" class="note-equation" id="note-equation" aria-label="{esc(prove)}" aria-expanded="false" aria-controls="proof-board">'
+        '<img id="note-formula" src="assets/math-notebook/euler.svg" alt="ζ(2,1) = ζ(3)" style="--formula-width:165px"></button>'
+        f'<div class="proof-board" id="proof-board" hidden><p class="proof-label">Proof.</p><canvas id="proof-canvas" class="proof-canvas" aria-label="{esc(canvas_label)}" tabindex="0"></canvas>'
+        f'<div class="proof-tools"><div class="proof-editing"><button type="button" id="proof-undo" disabled>{undo}</button>'
+        f'<button type="button" id="proof-pen" aria-pressed="true">{pen}</button><button type="button" id="proof-eraser" aria-pressed="false">{eraser}</button></div>'
+        f'<div class="proof-paging"><button type="button" id="proof-prev" aria-label="{esc(previous_label)}" disabled>{prev}</button>'
+        f'<span id="proof-page" class="proof-page" aria-live="polite">1 / 1</span><button type="button" id="proof-next" aria-label="{esc(new_label)}">{next_page}</button></div></div></div>'
+        '</section>'
+    )
+
+
 def render_contact_page_main(data: dict[str, Any], lang: str) -> str:
     config = current_site_settings(data)["contact_form"]
     design = config["page_design"]
@@ -953,7 +980,7 @@ def render_contact_page_main(data: dict[str, Any], lang: str) -> str:
         '</div></section>'
         f'<section class="contact-details-section"><div class="container"><h2>{details_title}</h2>{render_contact(details, lang)}</div></section>'
         '<section class="contact-page-section" id="contact-form"><div class="container contact-page-container">'
-        f'{form}</div></section>'
+        f'{form}{render_math_notebook(lang)}</div></section>'
     )
 
 
@@ -1649,6 +1676,8 @@ def build(today: date, update_date: bool = True) -> list[Path]:
         path.parent.mkdir(parents=True, exist_ok=True)
         shell = custom_page_shell(contact_page, lang)
         new = replace_main(shell, render_contact_page_main(data, lang))
+        # Contact-only assets are regenerated from this shell, including the Chinese page.
+        new = new.replace("</head>", '<link rel="stylesheet" href="assets/math-notebook.css?v=20261225">\n<script defer src="assets/math-notebook.js?v=20261225"></script>\n</head>', 1)
         new = replace_navigation(new, data, "contact", lang)
         new = apply_static_asset_paths(new, lang)
         if not contact_design.get("show_navigation", True):

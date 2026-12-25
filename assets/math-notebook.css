@@ -1,0 +1,107 @@
+/* Contact only: Some Math notebook, using the existing graph-paper treatment. */
+html[data-final-site] body[data-page=contact] main #contact-form > .contact-page-container:has(> #math-notebook){
+ display:grid; grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);
+ gap:clamp(18px,2.4vw,32px); align-items:stretch;
+}
+html[data-final-site] body[data-page=contact] main #contact-form .contact-form-shell{width:100%; margin:0; min-width:0}
+#math-notebook{background-color:var(--inner-paper)!important;
+ background-image:var(--inner-grid)!important;background-size:24px 24px!important;
+ cursor:pointer;display:flex;flex-direction:column;align-items:stretch;min-width:0;min-height:340px;
+}
+#math-notebook .note-equation{
+ appearance:none;display:grid;place-items:center;flex:1;min-width:0;width:100%;
+ padding:22px 0;background:transparent!important;border:0!important;box-shadow:none!important;
+ color:var(--inner-ink)!important;cursor:pointer;
+}
+#math-notebook .note-equation:hover,#math-notebook .note-equation:focus-visible{
+ background:transparent!important;color:var(--inner-ink)!important;
+}
+#math-notebook .note-equation img{
+ display:block;width:min(100%,calc(var(--formula-width) * 1.9));max-width:100%;height:auto;
+ transition:opacity .16s ease;
+}
+@media(max-width:900px){html[data-final-site] body[data-page=contact] main #contact-form > .contact-page-container:has(> #math-notebook){grid-template-columns:1fr;}#math-notebook{min-height:330px}}
+@media(prefers-reduced-motion:reduce){#math-notebook .note-equation img{transition:none}}
+
+#math-notebook h2{flex:none;}
+#math-notebook .note-title{
+ appearance:none;width:100%;text-align:left;display:block;padding:0!important;margin:0!important;
+ border:0!important;background:transparent!important;box-shadow:none!important;color:inherit!important;
+ font:inherit!important;letter-spacing:inherit;cursor:pointer;min-height:0!important;
+}
+#math-notebook .note-title:hover,#math-notebook .note-title:focus-visible{
+ background:transparent!important;color:inherit!important;
+}
+#math-notebook .note-equation{
+ cursor:pointer;flex:1;min-height:210px;position:relative;
+}
+#math-notebook .note-equation img{max-width:100%;}
+#math-notebook.proof-active .note-equation{
+ flex:0 0 auto;min-height:0;padding:9px 0 6px;
+ cursor:default;
+}
+#math-notebook.proof-active .note-equation img{
+ width:min(100%,var(--formula-width));max-height:148px;max-width:min(100%,420px);object-fit:contain;
+}
+#math-notebook .proof-board[hidden]{display:none!important;}
+#math-notebook .proof-board{
+ display:flex;flex:1;flex-direction:column;min-height:0;padding-top:9px;
+}
+#math-notebook .proof-label{
+ display:block;font:620 1.26rem/1.4 var(--inner-heading);letter-spacing:-.02em;margin:0 0 3px;
+ color:#222;user-select:none;
+}
+#math-notebook .proof-canvas{
+ display:block;width:100%;height:0;min-height:230px;flex:1 1 0;
+ background:transparent;touch-action:none;cursor:crosshair;outline-offset:2px;
+ user-select:none;-webkit-user-select:none;
+}
+@media(max-width:900px){
+ #math-notebook.proof-active{min-height:500px;}
+ #math-notebook .proof-canvas{min-height:280px;}
+}
+@media(prefers-reduced-motion:reduce){#math-notebook .note-equation img{transition:none!important;}}
+
+#math-notebook .proof-tools{
+ display:flex;justify-content:space-between;align-items:center;gap:8px;flex:none;
+ padding-top:10px;margin-top:5px;border-top:1px solid var(--inner-rule);
+}
+#math-notebook .proof-paging{display:flex;align-items:center;gap:9px;}
+#math-notebook .proof-tools button{
+ appearance:none;border:1px solid #a5a7a0!important;border-radius:0!important;
+ box-shadow:none!important;background:transparent!important;color:var(--inner-ink)!important;
+ font:560 .82rem/1 var(--inner-heading)!important;
+ min-height:33px;padding:7px 11px!important;cursor:pointer;
+ white-space:nowrap;
+}
+#math-notebook .proof-tools button:not(:disabled):hover{
+ background:#e9ebe5!important;color:var(--inner-ink)!important;
+}
+#math-notebook .proof-tools button:disabled{
+ opacity:.38;cursor:default;
+}
+#math-notebook .proof-page{
+ font:500 .78rem/1.2 var(--inner-heading);color:#50534c;font-variant-numeric:tabular-nums;
+ white-space:nowrap;min-width:24px;text-align:center;
+}
+@media(pointer:coarse){#math-notebook .proof-tools button{min-height:44px;}}
+@media(max-width:390px){#math-notebook .proof-tools button{padding:7px 9px!important;}#math-notebook .proof-paging{gap:5px;}}
+
+#math-notebook h2{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+#math-notebook .note-title{flex:1;width:auto;}
+#math-notebook .proof-download{
+ display:inline-flex;align-items:center;justify-content:center;flex:none;
+ width:36px;height:36px;padding:0!important;appearance:none;background:transparent!important;
+ border:1px solid #a5a7a0!important;box-shadow:none!important;border-radius:0!important;
+ cursor:pointer;color:var(--inner-ink)!important;
+}
+#math-notebook .proof-download:not(:disabled):hover{background:#e9ebe5!important;}
+#math-notebook .proof-download:disabled{opacity:.35;cursor:default;}
+#math-notebook .proof-download[hidden]{display:none!important;}
+#math-notebook .proof-editing{display:flex;gap:5px;align-items:center;flex-wrap:wrap;}
+#math-notebook .proof-tools{flex-wrap:wrap;}
+#math-notebook .proof-paging{margin-left:auto;}
+#math-notebook .proof-tools button[aria-pressed="true"]{background:#dfe2da!important;border-color:#585c55!important;}
+#math-notebook .proof-canvas.eraser-active{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='14.5' fill='none' stroke='%23333333' stroke-width='1'/%3E%3C/svg%3E") 17 17,crosshair;}
+@media(pointer:coarse){#math-notebook .proof-download{width:44px;height:44px;}}
+@media(max-width:445px){#math-notebook .proof-tools{gap:9px;}#math-notebook .proof-tools button{padding-inline:8px!important;}}

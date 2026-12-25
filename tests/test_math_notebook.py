@@ -1,0 +1,44 @@
+"""Check the contact-only Some Math component survives website rebuilds."""
+from pathlib import Path
+import re
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class MathNotebookTests(unittest.TestCase):
+    def test_both_contact_pages_include_notebook_without_touching_form(self):
+        for prefix in ("", "zh/"):
+            with self.subTest(language=prefix or "en"):
+                path = ROOT / (prefix + "contact.html")
+                source = path.read_text(encoding="utf-8")
+                relative = "../" if prefix else ""
+                self.assertEqual(source.count('id="math-notebook"'), 1)
+                self.assertEqual(source.count(f'{relative}assets/math-notebook.css?v='), 1)
+                self.assertEqual(source.count(f'{relative}assets/math-notebook.js?v='), 1)
+                self.assertIn(f'{relative}assets/math-notebook/euler.svg', source)
+                if '<form class="contact-form"' in source:
+                    self.assertIn('data-contact-form', source)
+                    self.assertLess(source.index('</form>'), source.index('id="math-notebook"'))
+                self.assertRegex(source, r'id="proof-download"[^>]*\bhidden\b')
+                self.assertIn('id="proof-board" hidden', source)
+                for item in ("proof-undo", "proof-pen", "proof-eraser", "proof-prev", "proof-next"):
+                    self.assertEqual(source.count(f'id="{item}"'), 1)
+
+    def test_notebook_assets_are_contact_only(self):
+        for directory in (ROOT, ROOT / "zh"):
+            for name in ("index.html", "cv.html", "publications.html", "activities.html", "teaching.html"):
+                self.assertNotIn("math-notebook.js", (directory / name).read_text(encoding="utf-8"))
+        self.assertNotIn("math-notebook.js", (ROOT / "admin/index.html").read_text(encoding="utf-8"))
+
+    def test_available_formula_svgs_exist_and_only_selected_formulas_are_loaded(self):
+        script = (ROOT / "assets/math-notebook.js").read_text(encoding="utf-8")
+        sources = re.findall(r'"src":\s*"([^"]+\.svg)"', script)
+        self.assertEqual(sources, ["euler.svg", "stuffle.svg", "shuffle.svg"])
+        for src in sources:
+            content = (ROOT / "assets/math-notebook" / src).read_text(encoding="utf-8")
+            self.assertIn("<svg", content)
+        self.assertNotIn("handwritten", script)
+        self.assertIn("Math.random()", script)
+        self.assertIn("destination-out", script)
+        self.assertIn("application/pdf", script)
