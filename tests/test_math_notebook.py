@@ -75,3 +75,13 @@ class MathNotebookTests(unittest.TestCase):
         self.assertIn('arena.addEventListener("pointerup",e=>endCharge(e,true))', script)
         self.assertIn('arena.addEventListener("pointercancel",e=>endCharge(e,false))', script)
         self.assertIn('guide.toggleAttribute("hidden",length<6)', script)
+
+    def test_motion_trail_only_appears_at_speed(self):
+        script = (ROOT / "assets/math-notebook.js").read_text(encoding="utf-8")
+        css = (ROOT / "assets/math-notebook.css").read_text(encoding="utf-8")
+        self.assertIn('speed<100||opened||charge||reduced.matches', script)
+        self.assertIn('trailLayer.setAttribute("aria-hidden","true")', script)
+        self.assertIn('driftFrame=0;driftTime=0;clearTrail();', script)
+        self.assertIn('renderTrail(timestamp,Math.hypot(vx,vy))', script)
+        self.assertIn('.note-motion-trail[hidden]', css)
+        self.assertIn('position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;', css)

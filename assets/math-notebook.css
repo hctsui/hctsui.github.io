@@ -147,3 +147,16 @@ html[data-final-site] body[data-page=contact] main #contact-form .contact-form-s
 #math-notebook .note-launch-tether{stroke-width:1.5;stroke-dasharray:4 5;opacity:.48;}
 #math-notebook .note-launch-arrow{stroke-width:2.5;opacity:.84;}
 #math-notebook #note-launch-anchor{fill:currentColor;opacity:.65;}
+
+/* A few low-opacity impressions lag behind only during a fast launch. */
+#math-notebook .note-motion-trail{
+ position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;
+}
+#math-notebook .note-motion-trail[hidden],#math-notebook.proof-active .note-motion-trail{display:none!important;}
+#math-notebook .note-motion-trail img{
+ position:absolute;left:50%;top:50%;max-width:none;max-height:none;
+ pointer-events:none;user-select:none;-webkit-user-select:none;opacity:0;will-change:transform,opacity;
+}
+#math-notebook .note-equation-target{position:relative;z-index:1;}
+#math-notebook .note-launch-guide{z-index:2;}
+@media(prefers-reduced-motion:reduce){#math-notebook .note-motion-trail{display:none!important;}}
