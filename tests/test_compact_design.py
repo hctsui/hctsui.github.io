@@ -82,9 +82,12 @@ class CompactDesignTests(unittest.TestCase):
         entries = {item["id"]: item for item in data["publications"]}
         journal = render_publication_article(entries["publication-2604004"], "zh", homepage=True)
         collaborative = render_publication_article(entries["publication-2603003"], "zh", homepage=True)
-        self.assertIn('<p class="authors"><strong>崔鴻竣</strong></p>', journal)
+        owner_link = '<a class="author-link" href="https://hctsui.org/" rel="noopener" target="_blank"><strong>崔鴻竣</strong></a>'
+        self.assertIn(f'<p class="authors">{owner_link}</p>', journal)
         authors = collaborative.split('<p class="authors">', 1)[1].split('</p>', 1)[0]
-        self.assertIn('<strong>崔鴻竣</strong>', authors)
+        self.assertIn(owner_link, authors)
+        english = render_publication_article(entries["publication-2604004"], "en")
+        self.assertIn('<a class="author-link" href="https://hctsui.org/" rel="noopener" target="_blank"><strong>Hung-Chun Tsui</strong></a>', english)
         self.assertIn('張庭瑋, 陳松筠, 黃斐浚, 崔鴻竣', re.sub(r'<[^>]+>', '', authors))
         self.assertNotIn('Hung-Chun Tsui', authors)
 

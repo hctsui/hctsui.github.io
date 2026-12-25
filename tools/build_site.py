@@ -455,8 +455,9 @@ def render_publication_article(entry: dict[str, Any], lang: str, homepage: bool 
     authors = (entry.get("homepage_authors_html", {}) or {}).get(lang) if homepage else ""
     title = stored_rich_html(title) if title else inline_value(entry, "title", lang)
     authors = stored_rich_html(authors) if authors else inline_value(entry, "authors", lang)
-    authors = emphasize_publication_owner(authors)
+    # Resolve directory links before adding the owner's visual emphasis.
     authors = link_author_html(authors, PEOPLE, lang)
+    authors = emphasize_publication_owner(authors)
     venue = inline_value(entry, "venue", lang)
     return (
         f'<article class="publication" id="{esc(entry.get("id"))}" data-entry-id="{esc(entry.get("id"))}"><div class="pub-year">{esc(entry.get("year"))}</div><div>'
