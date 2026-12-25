@@ -160,8 +160,52 @@ def activity_finished(entry: dict[str, Any], today: date) -> bool:
         return True
 
 
+def record_date(value: Any) -> date | None:
+    try:
+        return date.fromisoformat(str(value or ''))
+    except ValueError:
+        return None
+
+
+def visit_is_current(entry: dict[str, Any], today: date) -> bool:
+    if entry.get('type') != 'visit':
+        return False
+    start = record_date(entry.get('start_date'))
+    end = record_date(entry.get('end_date'))
+    return start is not None and start <= today and (end is None or today <= end)
+
+
+def cv_item_visible(entry: dict[str, Any], today: date) -> bool:
+    kind = entry.get('type')
+    if kind == 'teaching':
+        # Use the same semester/break boundaries as the public Teaching page.
+        from build_site import teaching_finished
+        return teaching_finished(entry, today)
+    if kind == 'visit':
+        start = record_date(entry.get('start_date'))
+        # Only visits that have actually begun belong on the CV.
+        return start is None or start <= today
+    if kind in {'talk', 'conference', 'organization'}:
+        return activity_finished(entry, today)
+
+    start = record_date(entry.get('start_date'))
+    end = record_date(entry.get('end_date'))
+    day = record_date(entry.get('date'))
+    if (start and start > today) or (day and day > today):
+        return False
+    # Keep an ongoing degree (e.g. PhD -- Present), and already recorded works.
+    if kind not in {'education', 'publication'} and (end or start) is not None:
+        return (end or start) < today
+    if kind == 'honor':
+        try:
+            return int(entry.get('year') or today.year) <= today.year
+        except (TypeError, ValueError):
+            pass
+    return True
+
+
 def cv_items_for_category(data: dict[str, Any], category: dict[str, Any], today: date) -> list[dict[str, Any]]:
-    return [item for item in items_for_category(data, category['id']) if activity_finished(item, today)]
+    return [item for item in items_for_category(data, category['id']) if cv_item_visible(item, today)]
 
 
 # Modern renderers -- match the two user-selected templates exactly.
@@ -176,7 +220,7 @@ def render_education_modern(entry: dict[str, Any], lang: str) -> str:
             + '}{' + field_rich(entry, 'organization', lang) + '}{' + field_rich(entry, 'description', lang) + '}')
 
 
-def render_activity_modern(entry: dict[str, Any], lang: str) -> str:
+def render_activity_modern(entry: dict[str, Any], lang: str, today: date | None = None) -> str:
     title = field_rich(entry, 'title', lang)
     url = str(entry.get('url') or '').strip()
     if url:
@@ -188,7 +232,10 @@ def render_activity_modern(entry: dict[str, Any], lang: str) -> str:
     if entry.get('type') == 'conference' and role and role.casefold() != 'participant' and role != '一般參與者':
         title += r' {\normalfont\color{cvAccentDark}(' + role + ')}'
     detail = field_rich(entry, 'description', lang)
-    return r'\cvdated{' + display_range(entry, lang) + '}{' + title + '}{' + detail + '}'
+    dates = display_range(entry, lang)
+    if today is not None and visit_is_current(entry, today):
+        dates = display_date(str(entry['start_date'])) + ('--至今' if lang == 'zh' else '--Present')
+    return r'\cvdated{' + dates + '}{' + title + '}{' + detail + '}'
 
 
 def render_honor_modern(entry: dict[str, Any], lang: str) -> str:
@@ -231,12 +278,18 @@ def render_publication_modern(entry: dict[str, Any], lang: str) -> str:
     year = str(entry.get('year') or '')
     published = entry.get('publication_state') == 'published' or str(entry.get('group_id') or '') == 'journal-articles'
     if published:
-        title_part = "``" + title + ",''" if lang == "en" else "「" + title + "」"
         # Keep the journal citation maintained in CMS (including volume, issue, article number).
         venue = field_rich(entry, 'venue', lang)
         # Convert CMS bold journal title to italic, as in the user-selected sample.
         venue = re.sub(r'\\textbf\{([^{}]+)\}', lambda m: r'\emph{' + m.group(1) + '}', venue)
-        citation = (', ' + venue.rstrip(' .。') + '.' if venue else (', ' + year + '.' if year else '.'))
+        details = venue.rstrip(' .。') if venue else year
+        if lang == 'en':
+            # The comma belongs inside the closing English quotation mark, not twice.
+            title_part = "``" + title + (",''" if details else ".''")
+            citation = ' ' + details + '.' if details else ''
+        else:
+            title_part = "「" + title + "」"
+            citation = ', ' + details + '.' if details else '.'
     else:
         title_part = r'\emph{' + title + '}'
         citation = ', ' + year + '.' if year else '.'
@@ -314,7 +367,7 @@ def render_category_rows(data: dict[str, Any], category: dict[str, Any], lang: s
     if kind == 'education':
         return [render_education_modern(x, lang) for x in items], publication_start
     if kind in {'visit', 'talk', 'conference'}:
-        return [render_activity_modern(x, lang) for x in items], publication_start
+        return [render_activity_modern(x, lang, today) for x in items], publication_start
     if kind == 'organization':
         return [render_organization_modern(x, lang) for x in items], publication_start
     if kind == 'honor':

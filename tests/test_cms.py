@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from build_cv import build_sections, render_education, render_publication, rich_to_latex  # noqa: E402
+from build_cv import build_sections, cv_item_visible, render_activity_modern, render_education, render_publication, render_publication_modern, rich_to_latex  # noqa: E402
 from build_site import page_href, render_activity, render_category, render_course_page, render_home_sections, render_teaching  # noqa: E402
 from category_config import (  # noqa: E402
     all_items,
@@ -488,7 +488,7 @@ class CvRenderingTests(unittest.TestCase):
             }
         )
         migrate_category_data(data)
-        sections = build_sections(data, "en", date(2026, 1, 1))
+        sections = build_sections(data, "en", date(2026, 2, 1))
         self.assertIn(r"\section{Publications and Preprints}", sections)
         self.assertIn(r"\cvgroup{Preprints}", sections)
         self.assertNotIn(r"\section{Preprints}", sections)
@@ -508,6 +508,35 @@ class CvRenderingTests(unittest.TestCase):
         self.assertIn("Past Meeting", sections)
         self.assertNotIn("Today Meeting", sections)
         self.assertNotIn("Future Meeting", sections)
+
+    def test_cv_teaching_uses_website_break_dates(self) -> None:
+        group = {"type": "teaching", "group_id": "national-tsing-hua-university"}
+        fall = dict(group, term={"en": "Fall 2026"})
+        spring = dict(group, term={"en": "Spring 2027"})
+        self.assertFalse(cv_item_visible(fall, date(2026, 12, 27)))
+        self.assertTrue(cv_item_visible(fall, date(2026, 12, 28)))
+        self.assertFalse(cv_item_visible(spring, date(2027, 6, 6)))
+        self.assertTrue(cv_item_visible(spring, date(2027, 6, 7)))
+
+    def test_current_visit_in_cv_uses_present_until_finished(self) -> None:
+        visit = {"type": "visit", "start_date": "2027-01-11", "end_date": "2027-01-14",
+                 "title": {"en": "Visiting University", "zh": "訪問大學"}}
+        self.assertFalse(cv_item_visible(visit, date(2027, 1, 10)))
+        self.assertTrue(cv_item_visible(visit, date(2027, 1, 11)))
+        self.assertIn("2027/1/11--Present", render_activity_modern(visit, "en", date(2027, 1, 14)))
+        self.assertIn("2027/1/11--至今", render_activity_modern(visit, "zh", date(2027, 1, 14)))
+        self.assertIn("2027/1/11--1/14", render_activity_modern(visit, "en", date(2027, 1, 15)))
+        self.assertTrue(cv_item_visible(visit, date(2027, 1, 15)))
+
+    def test_published_cv_citation_has_single_comma(self) -> None:
+        pub = {"type": "publication", "publication_state": "published", "year": 2026,
+               "title": {"en": "Example Article", "zh": "範例論文"},
+               "authors": {"en": "Author", "zh": "作者"},
+               "venue": {"en": "Journal 2026.", "zh": "Journal 2026."}}
+        english = render_publication_modern(pub, "en")
+        self.assertIn("Example Article,'' Journal 2026.", english)
+        self.assertNotIn(",'',", english)
+        self.assertIn("「範例論文」, Journal 2026.", render_publication_modern(pub, "zh"))
 
     def test_cv_links_and_dates_use_dedicated_lines_and_nonbreaking_dates(self) -> None:
         publication = {
