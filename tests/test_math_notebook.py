@@ -22,6 +22,8 @@ class MathNotebookTests(unittest.TestCase):
                     self.assertLess(source.index('</form>'), source.index('id="math-notebook"'))
                 self.assertRegex(source, r'id="proof-download"[^>]*\bhidden\b')
                 self.assertIn('id="proof-board" hidden', source)
+                self.assertRegex(source, r'<div class="note-equation" id="note-arena"><button[^>]+id="note-equation"')
+                self.assertRegex(source, r'id="note-formula"[^>]*></button></div>')
                 title = "一些數學" if prefix else "Some Math"
                 self.assertIn(f'id="math-notebook" class="contact-form-shell" aria-label="{title}"', source)
                 self.assertRegex(source, rf'id="note-title"[^>]*>{title}</button>')
@@ -54,8 +56,15 @@ class MathNotebookTests(unittest.TestCase):
         css = (ROOT / "assets/math-notebook.css").read_text(encoding="utf-8")
         script = (ROOT / "assets/math-notebook.js").read_text(encoding="utf-8")
         self.assertIn('prefers-reduced-motion:no-preference', css)
-        self.assertIn('#math-notebook:not(.proof-active) .note-equation img', css)
+        self.assertIn('#math-notebook:not(.proof-active) .note-equation-target', css)
         self.assertIn('function bounceAxis(', script)
-        self.assertIn('!opened&&!reduced.matches&&driftVisible&&!document.hidden', script)
+        self.assertIn('!opened&&!reduced.matches&&driftVisible&&!document.hidden&&formulaHeld===null', script)
         self.assertIn('const from=img.getBoundingClientRect();\n stopDrift(true);', script)
         self.assertIn('document.addEventListener("visibilitychange",motionChange)', script)
+
+    def test_blank_arena_swipe_does_not_trigger_proof(self):
+        script = (ROOT / "assets/math-notebook.js").read_text(encoding="utf-8")
+        self.assertIn('arena.addEventListener("pointermove"', script)
+        self.assertIn('formula.contains(e.target)', script)
+        self.assertIn('formula.addEventListener("click"', script)
+        self.assertNotIn('arena.addEventListener("click"', script)

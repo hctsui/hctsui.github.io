@@ -11,13 +11,22 @@ html[data-final-site] body[data-page=contact] main #contact-form .contact-form-s
 #math-notebook .note-equation{
  appearance:none;display:grid;place-items:center;flex:1;min-width:0;width:100%;
  padding:22px 0;background:transparent!important;border:0!important;box-shadow:none!important;
- color:var(--inner-ink)!important;cursor:pointer;
+ color:var(--inner-ink)!important;cursor:default;
 }
 #math-notebook .note-equation:hover,#math-notebook .note-equation:focus-visible{
  background:transparent!important;color:var(--inner-ink)!important;
 }
+#math-notebook .note-equation-target{
+ display:grid;place-items:center;width:min(100%,calc(var(--formula-width) * 1.9));
+ min-width:0;min-height:0!important;padding:0!important;margin:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ color:var(--inner-ink)!important;box-shadow:none!important;cursor:pointer;
+}
+#math-notebook .note-equation-target:hover,#math-notebook .note-equation-target:focus-visible{
+ background:transparent!important;color:var(--inner-ink)!important;
+}
 #math-notebook .note-equation img{
- display:block;width:min(100%,calc(var(--formula-width) * 1.9));max-width:100%;height:auto;
+ display:block;width:100%;max-width:100%;height:auto;pointer-events:none;
  transition:opacity .16s ease;
 }
 @media(max-width:900px){html[data-final-site] body[data-page=contact] main #contact-form > .contact-page-container:has(> #math-notebook){grid-template-columns:1fr;}#math-notebook{min-height:330px}}
@@ -33,15 +42,18 @@ html[data-final-site] body[data-page=contact] main #contact-form .contact-form-s
  background:transparent!important;color:inherit!important;
 }
 #math-notebook .note-equation{
- cursor:pointer;flex:1;min-height:210px;position:relative;
+ cursor:default;flex:1;min-height:210px;position:relative;
 }
 #math-notebook .note-equation img{max-width:100%;}
 #math-notebook.proof-active .note-equation{
  flex:0 0 auto;min-height:0;padding:9px 0 6px;
  cursor:default;
 }
+#math-notebook.proof-active .note-equation-target{
+ width:min(100%,var(--formula-width),420px);cursor:default;
+}
 #math-notebook.proof-active .note-equation img{
- width:min(100%,var(--formula-width));max-height:148px;max-width:min(100%,420px);object-fit:contain;
+ max-height:148px;object-fit:contain;
 }
 #math-notebook .proof-board[hidden]{display:none!important;}
 #math-notebook .proof-board{
@@ -112,11 +124,15 @@ html[data-final-site] body[data-page=contact] main #contact-form .contact-form-s
  user-select:none;-webkit-user-select:none;
 }
 
-/* Leave a little travel space even on narrow touchscreens; proof mode is unchanged. */
+/* The arena catches swipes; only the moving formula itself is a button. */
 @media(prefers-reduced-motion:no-preference){
- #math-notebook:not(.proof-active) .note-equation{overflow:hidden;}
- #math-notebook:not(.proof-active) .note-equation img{
+ #math-notebook:not(.proof-active) .note-equation{
+  overflow:hidden;touch-action:none;cursor:grab;
+ }
+ #math-notebook:not(.proof-active) .note-equation.is-pushing{cursor:grabbing;}
+ #math-notebook:not(.proof-active) .note-equation-target{
   width:min(86%,calc(var(--formula-width) * 1.9));max-width:86%;
-  will-change:transform;
+  will-change:transform;touch-action:none;
  }
 }
+

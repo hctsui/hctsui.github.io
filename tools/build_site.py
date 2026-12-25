@@ -954,8 +954,9 @@ def render_math_notebook(lang: str) -> str:
         f'<h2><button class="note-title" id="note-title" type="button" aria-label="{esc(change)}">{esc(title)}</button>'
         f'<button class="proof-download" id="proof-download" type="button" aria-label="{esc(download)}" title="{esc(download)}" disabled hidden>'
         '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg></button></h2>'
-        f'<button type="button" class="note-equation" id="note-equation" aria-label="{esc(prove)}" aria-expanded="false" aria-controls="proof-board">'
-        '<img id="note-formula" src="assets/math-notebook/euler.svg" alt="ζ(2,1) = ζ(3)" style="--formula-width:165px"></button>'
+        '<div class="note-equation" id="note-arena">'
+        f'<button type="button" class="note-equation-target" id="note-equation" aria-label="{esc(prove)}" aria-expanded="false" aria-controls="proof-board" style="--formula-width:165px">'
+        '<img id="note-formula" src="assets/math-notebook/euler.svg" alt="ζ(2,1) = ζ(3)" draggable="false"></button></div>'
         f'<div class="proof-board" id="proof-board" hidden><p class="proof-label">Proof.</p><canvas id="proof-canvas" class="proof-canvas" aria-label="{esc(canvas_label)}" tabindex="0"></canvas>'
         f'<div class="proof-tools"><div class="proof-editing"><button type="button" id="proof-undo" disabled>{undo}</button>'
         f'<button type="button" id="proof-pen" aria-pressed="true">{pen}</button><button type="button" id="proof-eraser" aria-pressed="false">{eraser}</button></div>'
@@ -1678,7 +1679,7 @@ def build(today: date, update_date: bool = True) -> list[Path]:
         shell = custom_page_shell(contact_page, lang)
         new = replace_main(shell, render_contact_page_main(data, lang))
         # Contact-only assets are regenerated from this shell, including the Chinese page.
-        new = new.replace("</head>", '<link rel="stylesheet" href="assets/math-notebook.css?v=20261225-9">\n<script defer src="assets/math-notebook.js?v=20261225-9"></script>\n</head>', 1)
+        new = new.replace("</head>", '<link rel="stylesheet" href="assets/math-notebook.css?v=20261225-10">\n<script defer src="assets/math-notebook.js?v=20261225-10"></script>\n</head>', 1)
         new = replace_navigation(new, data, "contact", lang)
         new = apply_static_asset_paths(new, lang)
         if not contact_design.get("show_navigation", True):
