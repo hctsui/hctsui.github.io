@@ -42,7 +42,7 @@
 
 | Type | English title | 中文名稱 | Entry ID |
 |---|---|---|---|
-| publication | On Periods of Tensor Powers of Rank-One Drinfeld Modules | 秩一 Drinfeld 模張量冪的週期 | `publication-2612009` |
+| publication | On Periods of Tensor Powers of Rank One Drinfeld Modules | 秩一 Drinfeld 模張量冪的週期 | `publication-2612009` |
 | publication | Graded Structures of $v$-adic Carlitz Multiple Polylogarithms and $v$-adic Multiple Zeta Values | $v$-進 Carlitz 多重對數函數與 $v$-進多重 zeta 值的分次結構 | `publication-2610008` |
 | publication | Multiple Zeta Values in Positive Characteristic: A Kaneko-Zagier-Type Conjecture | 正特徵多重 zeta 值：Kaneko-Zagier 型猜想 | `publication-2609007` |
 | publication | Mishiba's Conjecture on the Coaction of $\infty$-adic Multiple Zeta Values | $\infty$-進多重 zeta 值餘作用的 Mishiba 猜想 | `publication-2609006` |
