@@ -129,10 +129,21 @@ html[data-final-site] body[data-page=contact] main #contact-form .contact-form-s
  #math-notebook:not(.proof-active) .note-equation{
   overflow:hidden;touch-action:none;cursor:grab;
  }
- #math-notebook:not(.proof-active) .note-equation.is-pushing{cursor:grabbing;}
+ #math-notebook:not(.proof-active) .note-equation.is-charging{cursor:grabbing;}
  #math-notebook:not(.proof-active) .note-equation-target{
   width:min(86%,calc(var(--formula-width) * 1.9));max-width:86%;
   will-change:transform;touch-action:none;
  }
 }
 
+
+/* An ephemeral, monochrome tension guide appears only during a pull. */
+#math-notebook .note-launch-guide{
+ position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+ overflow:hidden;color:var(--inner-ink);z-index:1;
+}
+#math-notebook .note-launch-guide[hidden]{display:none!important;}
+#math-notebook .note-launch-guide path{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;}
+#math-notebook .note-launch-tether{stroke-width:1.5;stroke-dasharray:4 5;opacity:.48;}
+#math-notebook .note-launch-arrow{stroke-width:2.5;opacity:.84;}
+#math-notebook #note-launch-anchor{fill:currentColor;opacity:.65;}

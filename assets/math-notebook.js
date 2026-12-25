@@ -110,9 +110,10 @@ undo.addEventListener("click",undoStroke);
 prev.addEventListener("click",()=>selectSheet(sheet-1));
 next.addEventListener("click",()=>selectSheet(sheet+1));
 const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
-// The moving button is the exact hit area. Blank paper can impart momentum.
+// The moving button is the exact hit area. Blank paper acts as a pull-back launcher.
 let driftFrame=0,driftTime=0,driftX=0,driftY=0,vx=36,vy=26,clock=0,phase=0;
-let driftVisible=!window.IntersectionObserver,formulaHeld=null,push=null;
+let driftVisible=!window.IntersectionObserver,formulaHeld=null,charge=null;
+const guide=document.getElementById("note-launch-guide"),tether=document.getElementById("note-launch-tether"),arrow=document.getElementById("note-launch-arrow"),anchor=document.getElementById("note-launch-anchor");
 function bounceAxis(position,velocity,limit,dt){
  if(limit<1)return [0,velocity];
  let value=Math.max(-limit,Math.min(limit,position))+velocity*dt;
@@ -122,11 +123,7 @@ function bounceAxis(position,velocity,limit,dt){
  }
  return [value,velocity];
 }
-function limitVelocity(max=320){
- const speed=Math.hypot(vx,vy);
- if(speed>max){vx*=max/speed;vy*=max/speed;}
-}
-function canDrift(){return !opened&&!reduced.matches&&driftVisible&&!document.hidden&&formulaHeld===null;}
+function canDrift(){return !opened&&!reduced.matches&&driftVisible&&!document.hidden&&formulaHeld===null&&!charge;}
 function stopDrift(reset=false){
  if(driftFrame)cancelAnimationFrame(driftFrame);
  driftFrame=0;driftTime=0;
@@ -138,7 +135,7 @@ function drift(timestamp){
  const dt=driftTime?Math.min(.05,Math.max(0,(timestamp-driftTime)/1000)):0;
  driftTime=timestamp;clock+=dt;
  if(img.complete&&img.naturalWidth){
-  // Slow, curved wandering; excess speed from a swipe gradually dissipates.
+  // Slow, curved wandering; excess launch speed gradually dissipates.
   const turn=(.55*Math.sin(clock*.86+phase)+.31*Math.sin(clock*.37-phase))*dt;
   const cos=Math.cos(turn),sin=Math.sin(turn),x=vx*cos-vy*sin,y=vx*sin+vy*cos;
   const speed=Math.hypot(x,y),target=45+10*Math.sin(clock*.68+phase);
@@ -161,7 +158,7 @@ function drift(timestamp){
  driftFrame=requestAnimationFrame(drift);
 }
 function startDrift(){if(canDrift()&&!driftFrame){driftTime=0;driftFrame=requestAnimationFrame(drift);}}
-function motionChange(){if(canDrift())startDrift();else stopDrift(reduced.matches);}
+function motionChange(){if(charge&&(!driftVisible||document.hidden||reduced.matches))endCharge(null,false);if(canDrift())startDrift();else stopDrift(reduced.matches);}
 if(window.IntersectionObserver){
  new IntersectionObserver(([entry])=>{driftVisible=entry.isIntersecting;motionChange();}).observe(arena);
 }
@@ -177,28 +174,69 @@ function releaseFormula(e){
 }
 window.addEventListener("pointerup",releaseFormula,true);
 window.addEventListener("pointercancel",releaseFormula,true);
-// Swiping blank paper adds directional impulse without opening the proof.
+// Pull to wind up a launch. Release sends the formula opposite the pull direction.
+const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
+function pullVector(e){
+ const rect=arena.getBoundingClientRect();
+ const x=clamp(e.clientX-rect.left,0,rect.width),y=clamp(e.clientY-rect.top,0,rect.height);
+ return {x,y,dx:x-charge.x,dy:y-charge.y,width:rect.width,height:rect.height};
+}
+function drawCharge(e){
+ const p=pullVector(e),length=Math.hypot(p.dx,p.dy);
+ charge.dx=p.dx;charge.dy=p.dy;
+ // Slight elastic displacement of the stationary formula as tension builds.
+ const maxX=Math.max(0,(arena.clientWidth-formula.offsetWidth)/2-5);
+ const maxY=Math.max(0,(arena.clientHeight-formula.offsetHeight)/2-5);
+ driftX=clamp(charge.originX+p.dx*.14,-maxX,maxX);
+ driftY=clamp(charge.originY+p.dy*.14,-maxY,maxY);
+ formula.style.transform="translate3d("+driftX+"px,"+driftY+"px,0)";
+ if(!guide||!tether||!arrow||!anchor)return;
+ guide.toggleAttribute("hidden",length<6);
+ if(length<6)return;
+ guide.setAttribute("viewBox","0 0 "+p.width+" "+p.height);
+ anchor.setAttribute("cx",charge.x);anchor.setAttribute("cy",charge.y);
+ tether.setAttribute("d","M"+charge.x+" "+charge.y+" L"+p.x+" "+p.y);
+ const ux=-p.dx/length,uy=-p.dy/length;
+ const arm=Math.min(100,12+length*.56);
+ const tx=clamp(charge.x+ux*arm,5,p.width-5),ty=clamp(charge.y+uy*arm,5,p.height-5);
+ const ax=tx-charge.x,ay=ty-charge.y,al=Math.hypot(ax,ay);
+ if(al>6){
+  const nx=ax/al,ny=ay/al,hd=Math.min(10,al*.38),hw=hd*.55;
+  arrow.setAttribute("d","M"+charge.x+" "+charge.y+" L"+tx+" "+ty+
+   " M"+(tx-nx*hd-ny*hw)+" "+(ty-ny*hd+nx*hw)+" L"+tx+" "+ty+" L"+(tx-nx*hd+ny*hw)+" "+(ty-ny*hd-nx*hw));
+ }else arrow.setAttribute("d","");
+ arrow.style.strokeWidth=String(1.8+Math.min(1.6,length/95));
+}
 arena.addEventListener("pointerdown",e=>{
- if(opened||reduced.matches||push||formula.contains(e.target)||e.button!==0)return;
- e.preventDefault();push={id:e.pointerId,x:e.clientX,y:e.clientY};
- arena.setPointerCapture(e.pointerId);arena.classList.add("is-pushing");
+ if(opened||reduced.matches||charge||formula.contains(e.target)||e.button!==0)return;
+ e.preventDefault();const r=arena.getBoundingClientRect();
+ charge={id:e.pointerId,x:e.clientX-r.left,y:e.clientY-r.top,dx:0,dy:0,originX:driftX,originY:driftY};
+ stopDrift();arena.setPointerCapture(e.pointerId);arena.classList.add("is-charging");
 });
 arena.addEventListener("pointermove",e=>{
- if(!push||e.pointerId!==push.id)return;
- e.preventDefault();const dx=e.clientX-push.x,dy=e.clientY-push.y;
- push.x=e.clientX;push.y=e.clientY;
- if(Math.hypot(dx,dy)>.05){vx+=dx*3.4;vy+=dy*3.4;limitVelocity();startDrift();}
+ if(!charge||e.pointerId!==charge.id)return;
+ e.preventDefault();drawCharge(e);
 });
-function endPush(e){
- if(!push||e.pointerId!==push.id)return;
- push=null;arena.classList.remove("is-pushing");
- if(arena.hasPointerCapture(e.pointerId))arena.releasePointerCapture(e.pointerId);
+function endCharge(e,launch){
+ if(!charge||(e&&e.pointerId!==charge.id))return;
+ if(launch&&e)drawCharge(e);
+ const c=charge,length=Math.hypot(c.dx,c.dy);charge=null;
+ arena.classList.remove("is-charging");if(guide)guide.setAttribute("hidden","");
+ if(arena.hasPointerCapture(c.id))arena.releasePointerCapture(c.id);
+ if(launch&&length>=6){
+  const power=Math.min(780,60+length*5.1);
+  vx=-c.dx/length*power;vy=-c.dy/length*power;
+ }else{
+  driftX=c.originX;driftY=c.originY;
+  formula.style.transform="translate3d("+driftX+"px,"+driftY+"px,0)";
+ }
+ startDrift();
 }
-arena.addEventListener("pointerup",endPush);
-arena.addEventListener("pointercancel",endPush);
-arena.addEventListener("lostpointercapture",endPush);
+arena.addEventListener("pointerup",e=>endCharge(e,true));
+arena.addEventListener("pointercancel",e=>endCharge(e,false));
+arena.addEventListener("lostpointercapture",e=>endCharge(e,false));
 function show(i){
- stopDrift(true);current=i;const p=pages[i];img.src=p.src;img.alt=p.alt;
+ endCharge(null,false);stopDrift(true);current=i;const p=pages[i];img.src=p.src;img.alt=p.alt;
  formula.style.setProperty("--formula-width",p.width+"px");formulaHeld=null;
  phase=Math.random()*Math.PI*2;clock=0;
  let angle=Math.random()*Math.PI*2;
@@ -233,7 +271,7 @@ function resetProof(){
 }
 formula.addEventListener("click",()=>{
  if(opened)return;
- opened=true;const from=img.getBoundingClientRect();
+ opened=true;endCharge(null,false);const from=img.getBoundingClientRect();
  stopDrift(true);
  paper.classList.add("proof-active");board.hidden=false;
  formula.setAttribute("aria-expanded","true");formula.setAttribute("aria-label",zh?"待證明的公式":"Formula to prove");
