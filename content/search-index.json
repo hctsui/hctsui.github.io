@@ -374,6 +374,13 @@
     },
     {
       "language": "en",
+      "title": "On Periods of Tensor Powers of Rank-One Drinfeld Modules",
+      "description": "Oğuz Gezmiş, Fei-Jun Huang, and Hung-Chun Tsui · In preparation.",
+      "url": "/publications.html#publication-2612009",
+      "kind": "publication"
+    },
+    {
+      "language": "en",
       "title": "On q-Shuffle Relations for Multiple Eisenstein Series of Arbitrary Rank in Positive Characteristic",
       "description": "Ting-Wei Chang, Song-Yun Chen, Fei-Jun Huang, and Hung-Chun Tsui · arXiv: 2504.18879.",
       "url": "/publications.html#publication-2504002",
@@ -1035,6 +1042,13 @@
       "title": "正特徵的 u-多重 zeta 值",
       "description": "崔鴻竣 · International Mathematics Research Notices (IMRN) 2026 (2026)，第 20，rnag233。",
       "url": "/zh/publications.html#publication-2604004",
+      "kind": "publication"
+    },
+    {
+      "language": "zh",
+      "title": "秩一 Drinfeld 模張量冪的週期",
+      "description": "Oğuz Gezmiş, 黃斐浚, 崔鴻竣 · 撰寫中。",
+      "url": "/zh/publications.html#publication-2612009",
       "kind": "publication"
     },
     {

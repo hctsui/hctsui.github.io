@@ -1145,8 +1145,8 @@
       "timezone": "Asia/Taipei"
     },
     "id_counters": {
-      "publication": 8,
-      "teaching": 12,
+      "publication": 9,
+      "teaching": 14,
       "visit": 1,
       "honor": 4,
       "talk": 0,
@@ -3503,6 +3503,72 @@
       "display_placements": [],
       "order": 0,
       "primary_category": "math.NT"
+    },
+    {
+      "id": "publication-2612009",
+      "type": "publication",
+      "date": "2026-12-25",
+      "year": 2026,
+      "title": {
+        "en": "On Periods of Tensor Powers of Rank-One Drinfeld Modules",
+        "zh": "秩一 Drinfeld 模張量冪的週期"
+      },
+      "authors": {
+        "en": "Oğuz Gezmiş, Fei-Jun Huang, and Hung-Chun Tsui",
+        "zh": "Oğuz Gezmiş, 黃斐浚, 崔鴻竣"
+      },
+      "publication_state": "preprint",
+      "publication_note": {
+        "en": "In preparation",
+        "zh": "撰寫中"
+      },
+      "show_arxiv_in_status": false,
+      "arxiv": "",
+      "arxiv_url": "",
+      "pdf_url": "",
+      "journal": {
+        "journaltitle": "",
+        "shortjournal": "",
+        "date": "",
+        "volume": "",
+        "number": "",
+        "pages": "",
+        "eid": "",
+        "publisher": "",
+        "doi": "",
+        "url": ""
+      },
+      "doi_url": "",
+      "journal_url": "",
+      "code_url": "",
+      "bibtex": "",
+      "bibitem": "",
+      "classification_mode": "auto",
+      "group_id": "preprints",
+      "category_id": "publication-preprints",
+      "group_label": {
+        "en": "",
+        "zh": ""
+      },
+      "links": [],
+      "venue": {
+        "en": "In preparation.",
+        "zh": "撰寫中。"
+      },
+      "title_html": {
+        "en": "On Periods of Tensor Powers of Rank-One Drinfeld Modules",
+        "zh": "秩一 Drinfeld 模張量冪的週期"
+      },
+      "authors_html": {
+        "en": "Oğuz Gezmiş, Fei-Jun Huang, and Hung-Chun Tsui",
+        "zh": "Oğuz Gezmiş, 黃斐浚, 崔鴻竣"
+      },
+      "venue_html": {
+        "en": "In preparation.",
+        "zh": "撰寫中。"
+      },
+      "order": 8,
+      "display_placements": []
     }
   ],
   "teaching": [
