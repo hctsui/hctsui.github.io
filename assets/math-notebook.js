@@ -111,8 +111,9 @@ prev.addEventListener("click",()=>selectSheet(sheet-1));
 next.addEventListener("click",()=>selectSheet(sheet+1));
 const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
 // The moving button is the exact hit area. Blank paper acts as a pull-back launcher.
-let driftFrame=0,driftTime=0,driftX=0,driftY=0,vx=36,vy=26,clock=0,phase=0;
-let driftVisible=!window.IntersectionObserver,formulaHeld=null,charge=null;
+let driftFrame=0,driftTime=0,driftX=0,driftY=0,vx=36,vy=26,rotation=0,spin=0,zoom=1;
+let driftVisible=!window.IntersectionObserver,formulaHeld=null,charge=null,turnGesture=null;
+const touchPoints=new Map();let suppressTouchClickUntil=0,touchRotated=false;
 const guide=document.getElementById("note-launch-guide"),tether=document.getElementById("note-launch-tether"),arrow=document.getElementById("note-launch-arrow"),anchor=document.getElementById("note-launch-anchor");
 // Purely visual echoes. They never receive clicks, are hidden from assistive tech,
  // and are cleared whenever the formula slows down, pauses, or changes.
@@ -132,14 +133,14 @@ function clearTrail(){
  for(const ghost of trailGhosts)ghost.style.opacity="0";
 }
 function renderTrail(timestamp,speed){
- if(speed<160||opened||charge||reduced.matches){if(!trailLayer.hidden||trailHistory.length)clearTrail();return;}
+ if(speed<160||opened||charge||turnGesture||reduced.matches){if(!trailLayer.hidden||trailHistory.length)clearTrail();return;}
  const w=formula.offsetWidth,h=img.offsetHeight,size=w+"x"+h;
  if(!w||!h||!img.complete||!img.naturalWidth){clearTrail();return;}
  if(trailSource!==img.src||trailSize!==size){
   clearTrail();trailSource=img.src;trailSize=size;
   for(const ghost of trailGhosts){ghost.src=trailSource;ghost.style.width=w+"px";ghost.style.height=h+"px";}
  }
- trailHistory.push({t:timestamp,x:driftX,y:driftY});
+ trailHistory.push({t:timestamp,x:driftX,y:driftY,rotation,scale:rotationScale()});
  while(trailHistory.length&&timestamp-trailHistory[0].t>120)trailHistory.shift();
  const strength=Math.min(1,(speed-160)/300);let visible=false;
  for(let i=0;i<trailGhosts.length;i++){
@@ -147,7 +148,7 @@ function renderTrail(timestamp,speed){
   let point=null;
   for(let j=trailHistory.length-1;j>=0;j--)if(trailHistory[j].t<=time){point=trailHistory[j];break;}
   if(!point){ghost.style.opacity="0";continue;}
-  ghost.style.transform="translate(-50%,-50%) translate3d("+point.x+"px,"+point.y+"px,0)";
+  ghost.style.transform="translate(-50%,-50%) translate3d("+point.x+"px,"+point.y+"px,0) rotate("+point.rotation+"rad) scale("+point.scale+")";
   ghost.style.opacity=String(strength*trailOpacity[i]);visible=true;
  }
  // No permanent duplicate formulas when idle.
@@ -159,7 +160,7 @@ impactLayer.className="note-impact-layer";impactLayer.setAttribute("aria-hidden"
 arena.prepend(impactLayer);let lastImpact=-Infinity;
 function clearImpacts(){impactLayer.replaceChildren();lastImpact=-Infinity;}
 function showImpact(timestamp,hitX,hitY){
- if(reduced.matches||opened||charge||timestamp-lastImpact<110)return;
+ if(reduced.matches||opened||charge||turnGesture||timestamp-lastImpact<110)return;
  lastImpact=timestamp;
  const w=arena.clientWidth,h=arena.clientHeight;
  const x=hitX?(vx>0?2:w-2):Math.max(2,Math.min(w-2,w/2+driftX));
@@ -182,44 +183,56 @@ function bounceAxis(position,velocity,limit,dt){
  }
  return [value,velocity];
 }
-function canDrift(){return !opened&&!reduced.matches&&driftVisible&&!document.hidden&&formulaHeld===null&&!charge;}
+// Rotation changes the bounds of a formula. Scale only as much as needed to
+// keep a long formula inside narrow paper, and clamp its center to those bounds.
+function rotationScale(){
+ const w=formula.offsetWidth,h=formula.offsetHeight,c=Math.abs(Math.cos(rotation)),s=Math.abs(Math.sin(rotation));
+ return Math.max(0,Math.min(zoom,(arena.clientWidth-10)/Math.max(1,w*c+h*s),(arena.clientHeight-10)/Math.max(1,w*s+h*c)));
+}
+function motionLimits(){
+ const w=formula.offsetWidth,h=formula.offsetHeight,c=Math.abs(Math.cos(rotation)),s=Math.abs(Math.sin(rotation)),scale=rotationScale();
+ return [Math.max(0,(arena.clientWidth-scale*(w*c+h*s))/2-5),Math.max(0,(arena.clientHeight-scale*(w*s+h*c))/2-5)];
+}
+function placeFormula(){
+ const [maxX,maxY]=motionLimits();
+ driftX=Math.max(-maxX,Math.min(maxX,driftX));driftY=Math.max(-maxY,Math.min(maxY,driftY));
+ formula.style.transform="translate3d("+driftX+"px,"+driftY+"px,0) rotate("+rotation+"rad) scale("+rotationScale()+")";
+}
+function canDrift(){return !opened&&!reduced.matches&&driftVisible&&!document.hidden&&formulaHeld===null&&!charge&&!turnGesture;}
 function stopDrift(reset=false){
  if(driftFrame)cancelAnimationFrame(driftFrame);
  driftFrame=0;driftTime=0;clearTrail();clearImpacts();
- if(reset){driftX=0;driftY=0;formula.style.removeProperty("transform");}
+ if(reset){driftX=0;driftY=0;rotation=0;spin=0;zoom=1;formula.style.removeProperty("transform");}
 }
 function drift(timestamp){
  driftFrame=0;
  if(!canDrift()){stopDrift(reduced.matches);return;}
  const dt=driftTime?Math.min(.05,Math.max(0,(timestamp-driftTime)/1000)):0;
- driftTime=timestamp;clock+=dt;
+ driftTime=timestamp;
  if(img.complete&&img.naturalWidth){
-  // Slow, curved wandering; excess launch speed gradually dissipates.
-  const turn=(.55*Math.sin(clock*.86+phase)+.31*Math.sin(clock*.37-phase))*dt;
-  const cos=Math.cos(turn),sin=Math.sin(turn),x=vx*cos-vy*sin,y=vx*sin+vy*cos;
-  const speed=Math.hypot(x,y),target=45+10*Math.sin(clock*.68+phase);
+  // Straight paths with specular reflections. Only the launch speed decays.
+  const speed=Math.hypot(vx,vy),target=48;
   const eased=target+(speed-target)*Math.exp(-dt*1.1);
-  if(speed>.01){vx=x*eased/speed;vy=y*eased/speed;}
-  else{vx=target*Math.cos(phase);vy=target*Math.sin(phase);}
-  const maxX=Math.max(0,(arena.clientWidth-formula.offsetWidth)/2-5);
-  const maxY=Math.max(0,(arena.clientHeight-formula.offsetHeight)/2-5);
-  const beforeX=vx,beforeY=vy;
+  if(speed>.01){vx*=eased/speed;vy*=eased/speed;}
+  else{vx=target/Math.sqrt(2);vy=target/Math.sqrt(2);}
+  if(Math.abs(spin)>.15){rotation+=spin*dt;spin*=Math.exp(-dt*2.5);}
+  else{
+   spin=0;const offset=Math.atan2(Math.sin(rotation),Math.cos(rotation));
+   rotation=offset*Math.exp(-dt*5);
+   if(Math.abs(rotation)<.003)rotation=0;
+  }
+  const [maxX,maxY]=motionLimits(),beforeX=vx,beforeY=vy;
   [driftX,vx]=bounceAxis(driftX,vx,maxX,dt);
   [driftY,vy]=bounceAxis(driftY,vy,maxY,dt);
   const hitX=beforeX*vx<0,hitY=beforeY*vy<0;
-  if(hitX||hitY){
-   const angle=(Math.random()-.5)*.38,c=Math.cos(angle),s=Math.sin(angle),rx=vx*c-vy*s,ry=vx*s+vy*c;
-   vx=hitX?Math.sign(vx)*Math.abs(rx):rx;
-   vy=hitY?Math.sign(vy)*Math.abs(ry):ry;
-   showImpact(timestamp,hitX,hitY);
-  }
-  formula.style.transform="translate3d("+driftX+"px,"+driftY+"px,0)";
+  if(hitX||hitY){showImpact(timestamp,hitX,hitY);}
+  placeFormula();
   renderTrail(timestamp,Math.hypot(vx,vy));
  }
  driftFrame=requestAnimationFrame(drift);
 }
 function startDrift(){if(canDrift()&&!driftFrame){driftTime=0;driftFrame=requestAnimationFrame(drift);}}
-function motionChange(){if(charge&&(!driftVisible||document.hidden||reduced.matches))endCharge(null,false);if(canDrift())startDrift();else stopDrift(reduced.matches);}
+function motionChange(){if(!driftVisible||document.hidden||reduced.matches){if(charge)endCharge(null,false);if(turnGesture)finishTurn(false);touchPoints.clear();touchRotated=false;}if(canDrift())startDrift();else stopDrift(reduced.matches);}
 if(window.IntersectionObserver){
  new IntersectionObserver(([entry])=>{driftVisible=entry.isIntersecting;motionChange();}).observe(arena);
 }
@@ -228,7 +241,7 @@ if(reduced.addEventListener)reduced.addEventListener("change",motionChange);
 else reduced.addListener?.(motionChange);
 // A pointer resting directly on the moving equation pauses it until release.
 formula.addEventListener("pointerdown",e=>{
- if(opened||e.button!==0)return;formulaHeld=e.pointerId;stopDrift();
+ if(opened||turnGesture||e.button!==0)return;formulaHeld=e.pointerId;stopDrift();
 });
 function releaseFormula(e){
  if(e.pointerId!==formulaHeld)return;formulaHeld=null;startDrift();
@@ -246,11 +259,10 @@ function drawCharge(e){
  const p=pullVector(e),length=Math.hypot(p.dx,p.dy);
  charge.dx=p.dx;charge.dy=p.dy;
  // Slight elastic displacement of the stationary formula as tension builds.
- const maxX=Math.max(0,(arena.clientWidth-formula.offsetWidth)/2-5);
- const maxY=Math.max(0,(arena.clientHeight-formula.offsetHeight)/2-5);
+ const [maxX,maxY]=motionLimits();
  driftX=clamp(charge.originX+p.dx*.14,-maxX,maxX);
  driftY=clamp(charge.originY+p.dy*.14,-maxY,maxY);
- formula.style.transform="translate3d("+driftX+"px,"+driftY+"px,0)";
+ placeFormula();
  if(!guide||!tether||!arrow||!anchor)return;
  guide.toggleAttribute("hidden",length<6);
  if(length<6)return;
@@ -269,7 +281,7 @@ function drawCharge(e){
  arrow.style.strokeWidth=String(1.8+Math.min(1.6,length/95));
 }
 arena.addEventListener("pointerdown",e=>{
- if(opened||reduced.matches||charge||formula.contains(e.target)||e.button!==0)return;
+ if(opened||reduced.matches||turnGesture||charge||formula.contains(e.target)||e.button!==0)return;
  e.preventDefault();const r=arena.getBoundingClientRect();
  charge={id:e.pointerId,x:e.clientX-r.left,y:e.clientY-r.top,dx:0,dy:0,originX:driftX,originY:driftY};
  stopDrift();arena.setPointerCapture(e.pointerId);arena.classList.add("is-charging");
@@ -290,17 +302,89 @@ function endCharge(e,launch){
   vx=-c.dx/length*power;vy=-c.dy/length*power;
  }else{
   driftX=c.originX;driftY=c.originY;
-  formula.style.transform="translate3d("+driftX+"px,"+driftY+"px,0)";
+  placeFormula();
  }
  startDrift();
 }
 arena.addEventListener("pointerup",e=>endCharge(e,true));
 arena.addEventListener("pointercancel",e=>endCharge(e,false));
 arena.addEventListener("lostpointercapture",e=>endCharge(e,false));
+// Right drag across the paper rotates; two touch pointers twist it together.
+function beginTurn(kind,ids,initial,extra={}){
+ if(charge)endCharge(null,false);
+ formulaHeld=null;stopDrift();spin=0;
+ turnGesture={kind,ids,last:initial,time:performance.now(),velocity:0,...extra};
+ if(kind==="touch")touchRotated=true;
+ arena.classList.add("is-rotating");
+ for(const id of ids){try{arena.setPointerCapture(id);}catch(_){}}
+}
+function updateTurn(value){
+ const t=turnGesture;if(!t)return;
+ const delta=t.kind==="touch"||t.mouseAngle?Math.atan2(Math.sin(value-t.last),Math.cos(value-t.last)):value-t.last;
+ const now=performance.now(),dt=Math.max(.012,(now-t.time)/1000);
+ rotation+=delta;
+ t.velocity=Math.max(-10,Math.min(10,delta/dt));t.last=value;t.time=now;
+ placeFormula();
+}
+function finishTurn(inertial=true){
+ const t=turnGesture;if(!t)return;
+ turnGesture=null;arena.classList.remove("is-rotating");
+ spin=inertial&&performance.now()-t.time<160?t.velocity:0;
+ if(t.kind==="touch")suppressTouchClickUntil=performance.now()+450;
+ for(const id of t.ids){try{if(arena.hasPointerCapture(id))arena.releasePointerCapture(id);}catch(_){}}
+ startDrift();
+}
+function touchGeometry(ids){
+ const a=touchPoints.get(ids[0]),b=touchPoints.get(ids[1]),dx=b.x-a.x,dy=b.y-a.y;
+ return {angle:Math.atan2(dy,dx),distance:Math.max(8,Math.hypot(dx,dy))};
+}
+function adjustZoom(value){
+ zoom=clamp(value,.42,2.4);placeFormula();
+}
+function pointerAngle(e,x,y){return Math.atan2(e.clientY-y,e.clientX-x);}
+arena.addEventListener("wheel",e=>{
+ if(opened||reduced.matches||turnGesture||charge||e.ctrlKey)return;
+ e.preventDefault();
+ const amount=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?arena.clientHeight:1);
+ adjustZoom(rotationScale()*Math.exp(clamp(-amount*.0025,-.45,.45)));
+ zoom=rotationScale();
+},{passive:false});
+arena.addEventListener("contextmenu",e=>{if(!opened&&!reduced.matches)e.preventDefault();});
+arena.addEventListener("pointerdown",e=>{
+ if(opened||reduced.matches)return;
+ if(e.pointerType==="touch"){
+  touchPoints.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(touchPoints.size===2&&!turnGesture){
+   const ids=[...touchPoints.keys()],g=touchGeometry(ids);beginTurn("touch",ids,g.angle,{startZoom:rotationScale(),startDistance:g.distance});e.preventDefault();e.stopPropagation();
+  }else if(turnGesture||touchRotated){e.preventDefault();e.stopPropagation();}
+ }else if(e.button===2&&!turnGesture){
+  const b=arena.getBoundingClientRect(),x=b.left+b.width/2+driftX,y=b.top+b.height/2+driftY;
+  const mouseAngle=Math.hypot(e.clientX-x,e.clientY-y)>24;
+  beginTurn("mouse",[e.pointerId],mouseAngle?pointerAngle(e,x,y):e.clientX*.016,{mouseAngle,x,y});e.preventDefault();e.stopPropagation();
+ }
+},true);
+arena.addEventListener("pointermove",e=>{
+ if(touchPoints.has(e.pointerId))touchPoints.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ const t=turnGesture;if(!t||!t.ids.includes(e.pointerId))return;
+ if(t.kind==="touch"){
+  const g=touchGeometry(t.ids);adjustZoom(t.startZoom*g.distance/t.startDistance);updateTurn(g.angle);
+ }else updateTurn(t.mouseAngle?pointerAngle(e,t.x,t.y):e.clientX*.016);
+ e.preventDefault();e.stopPropagation();
+},true);
+function releaseTurn(e){
+ const wasTouch=touchPoints.has(e.pointerId);
+ if(turnGesture&&turnGesture.ids.includes(e.pointerId)){
+  e.preventDefault();e.stopPropagation();finishTurn(e.type==="pointerup");
+ }
+ if(wasTouch)touchPoints.delete(e.pointerId);
+ if(wasTouch&&touchPoints.size===0&&touchRotated){touchRotated=false;suppressTouchClickUntil=performance.now()+450;}
+}
+window.addEventListener("pointerup",releaseTurn,true);
+window.addEventListener("pointercancel",releaseTurn,true);
+arena.addEventListener("lostpointercapture",e=>{if(e.target===arena&&turnGesture&&turnGesture.ids.includes(e.pointerId)&&!arena.hasPointerCapture(e.pointerId))finishTurn(false);});
 function show(i){
- endCharge(null,false);stopDrift(true);current=i;const p=pages[i];img.src=p.src;img.alt=p.alt;
+ finishTurn(false);touchPoints.clear();touchRotated=false;suppressTouchClickUntil=0;endCharge(null,false);stopDrift(true);current=i;const p=pages[i];img.src=p.src;img.alt=p.alt;
  formula.style.setProperty("--formula-width",p.width+"px");formulaHeld=null;
- phase=Math.random()*Math.PI*2;clock=0;
  let angle=Math.random()*Math.PI*2;
  vx=48*Math.cos(angle);vy=48*Math.sin(angle);startDrift();
 }
@@ -331,14 +415,14 @@ function resetProof(){
  board.hidden=true;paper.classList.remove("proof-active");
  formula.setAttribute("aria-expanded","false");formula.setAttribute("aria-label",zh?"試著證明此公式":"Try to prove this formula");
 }
-formula.addEventListener("click",()=>{
- if(opened)return;
- opened=true;endCharge(null,false);const from=img.getBoundingClientRect();
+formula.addEventListener("click",e=>{
+ if(opened||turnGesture||touchRotated||(e.detail!==0&&performance.now()<suppressTouchClickUntil))return;
+ opened=true;finishTurn(false);endCharge(null,false);const from=img.getBoundingClientRect();const startingRotation=rotation;
  stopDrift(true);
  paper.classList.add("proof-active");board.hidden=false;
  formula.setAttribute("aria-expanded","true");formula.setAttribute("aria-label",zh?"待證明的公式":"Formula to prove");
  const to=img.getBoundingClientRect();
- if(!reduced.matches&&to.width>0&&to.height>0){
+ if(!reduced.matches&&Math.abs(startingRotation)<.03&&to.width>0&&to.height>0){
   const dx=from.left-to.left+(from.width-to.width)/2,dy=from.top-to.top+(from.height-to.height)/2;
   anim=img.animate([{transform:"translate("+dx+"px,"+dy+"px) scale("+from.width/to.width+","+from.height/to.height+")"},{transform:"translate(0,0) scale(1)"}],{duration:320,easing:"cubic-bezier(.22,.75,.25,1)"});
  }

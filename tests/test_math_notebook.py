@@ -59,7 +59,7 @@ class MathNotebookTests(unittest.TestCase):
         self.assertIn('#math-notebook:not(.proof-active) .note-equation-target', css)
         self.assertIn('function bounceAxis(', script)
         self.assertIn('!opened&&!reduced.matches&&driftVisible&&!document.hidden&&formulaHeld===null&&!charge', script)
-        self.assertIn('const from=img.getBoundingClientRect();\n stopDrift(true);', script)
+        self.assertIn('const from=img.getBoundingClientRect();const startingRotation=rotation;\n stopDrift(true);', script)
         self.assertIn('document.addEventListener("visibilitychange",motionChange)', script)
 
     def test_blank_arena_swipe_does_not_trigger_proof(self):
@@ -81,7 +81,7 @@ class MathNotebookTests(unittest.TestCase):
     def test_motion_trail_only_appears_at_speed(self):
         script = (ROOT / "assets/math-notebook.js").read_text(encoding="utf-8")
         css = (ROOT / "assets/math-notebook.css").read_text(encoding="utf-8")
-        self.assertIn('speed<160||opened||charge||reduced.matches', script)
+        self.assertIn('speed<160||opened||charge||turnGesture||reduced.matches', script)
         self.assertIn('trailAges=[24,48,72],trailOpacity=[.085,.045,.018]', script)
         self.assertIn('trailGhosts=Array.from({length:3}', script)
         self.assertIn('trailLayer.setAttribute("aria-hidden","true")', script)
@@ -89,6 +89,19 @@ class MathNotebookTests(unittest.TestCase):
         self.assertIn('renderTrail(timestamp,Math.hypot(vx,vy))', script)
         self.assertIn('.note-motion-trail[hidden]', css)
         self.assertIn('position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;', css)
+
+    def test_straight_motion_and_rotation_zoom_controls(self):
+        script = (ROOT / "assets/math-notebook.js").read_text(encoding="utf-8")
+        self.assertIn('vx*=eased/speed;vy*=eased/speed;', script)
+        self.assertNotIn('Math.sin(clock', script)
+        self.assertNotIn('(Math.random()-.5)*.38', script)
+        self.assertIn('else if(e.button===2&&!turnGesture)', script)
+        self.assertIn('touchPoints.size===2&&!turnGesture', script)
+        self.assertIn('adjustZoom(t.startZoom*g.distance/t.startDistance)', script)
+        self.assertIn('arena.addEventListener("wheel"', script)
+        self.assertIn('if(opened||turnGesture||touchRotated', script)
+        self.assertIn('rotation=0;spin=0;zoom=1;', script)
+        self.assertIn('point.rotation+"rad) scale("+point.scale', script)
 
     def test_ripples_are_transient_and_only_on_boundary_contact(self):
         script = (ROOT / "assets/math-notebook.js").read_text(encoding="utf-8")
@@ -99,3 +112,4 @@ class MathNotebookTests(unittest.TestCase):
         self.assertIn('impactLayer.setAttribute("aria-hidden","true")', script)
         self.assertIn('@keyframes note-ink-ripple', css)
         self.assertIn('prefers-reduced-motion:reduce){#math-notebook .note-impact-layer{display:none!important;}}', css)
+

@@ -129,7 +129,7 @@ html[data-final-site] body[data-page=contact] main #contact-form .contact-form-s
  #math-notebook:not(.proof-active) .note-equation{
   overflow:hidden;touch-action:none;cursor:grab;
  }
- #math-notebook:not(.proof-active) .note-equation.is-charging{cursor:grabbing;}
+ #math-notebook:not(.proof-active) .note-equation.is-charging,#math-notebook:not(.proof-active) .note-equation.is-rotating,#math-notebook:not(.proof-active) .note-equation.is-rotating .note-equation-target{cursor:grabbing;}
  #math-notebook:not(.proof-active) .note-equation-target{
   width:min(86%,calc(var(--formula-width) * 1.9));max-width:86%;
   will-change:transform;touch-action:none;
