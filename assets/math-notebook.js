@@ -119,12 +119,12 @@ const guide=document.getElementById("note-launch-guide"),tether=document.getElem
 const trailLayer=document.createElement("div");
 trailLayer.className="note-motion-trail";trailLayer.id="note-motion-trail";
 trailLayer.setAttribute("aria-hidden","true");trailLayer.hidden=true;
-const trailGhosts=Array.from({length:4},()=>{
+const trailGhosts=Array.from({length:3},()=>{
  const ghost=document.createElement("img");ghost.alt="";ghost.draggable=false;
  ghost.style.opacity="0";trailLayer.appendChild(ghost);return ghost;
 });
 arena.prepend(trailLayer);
-const trailAges=[35,70,105,140],trailOpacity=[.18,.115,.065,.03];
+const trailAges=[24,48,72],trailOpacity=[.085,.045,.018];
 let trailHistory=[],trailSource="",trailSize="";
 function clearTrail(){
  if(trailHistory.length)trailHistory=[];
@@ -132,7 +132,7 @@ function clearTrail(){
  for(const ghost of trailGhosts)ghost.style.opacity="0";
 }
 function renderTrail(timestamp,speed){
- if(speed<100||opened||charge||reduced.matches){if(!trailLayer.hidden||trailHistory.length)clearTrail();return;}
+ if(speed<160||opened||charge||reduced.matches){if(!trailLayer.hidden||trailHistory.length)clearTrail();return;}
  const w=formula.offsetWidth,h=img.offsetHeight,size=w+"x"+h;
  if(!w||!h||!img.complete||!img.naturalWidth){clearTrail();return;}
  if(trailSource!==img.src||trailSize!==size){
@@ -140,8 +140,8 @@ function renderTrail(timestamp,speed){
   for(const ghost of trailGhosts){ghost.src=trailSource;ghost.style.width=w+"px";ghost.style.height=h+"px";}
  }
  trailHistory.push({t:timestamp,x:driftX,y:driftY});
- while(trailHistory.length&&timestamp-trailHistory[0].t>185)trailHistory.shift();
- const strength=Math.min(1,(speed-100)/240);let visible=false;
+ while(trailHistory.length&&timestamp-trailHistory[0].t>120)trailHistory.shift();
+ const strength=Math.min(1,(speed-160)/300);let visible=false;
  for(let i=0;i<trailGhosts.length;i++){
   const ghost=trailGhosts[i],time=timestamp-trailAges[i];
   let point=null;

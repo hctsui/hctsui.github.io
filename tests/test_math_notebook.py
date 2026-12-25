@@ -79,7 +79,9 @@ class MathNotebookTests(unittest.TestCase):
     def test_motion_trail_only_appears_at_speed(self):
         script = (ROOT / "assets/math-notebook.js").read_text(encoding="utf-8")
         css = (ROOT / "assets/math-notebook.css").read_text(encoding="utf-8")
-        self.assertIn('speed<100||opened||charge||reduced.matches', script)
+        self.assertIn('speed<160||opened||charge||reduced.matches', script)
+        self.assertIn('trailAges=[24,48,72],trailOpacity=[.085,.045,.018]', script)
+        self.assertIn('trailGhosts=Array.from({length:3}', script)
         self.assertIn('trailLayer.setAttribute("aria-hidden","true")', script)
         self.assertIn('driftFrame=0;driftTime=0;clearTrail();clearImpacts();', script)
         self.assertIn('renderTrail(timestamp,Math.hypot(vx,vy))', script)
