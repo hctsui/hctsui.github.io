@@ -160,3 +160,19 @@ html[data-final-site] body[data-page=contact] main #contact-form .contact-form-s
 #math-notebook .note-equation-target{position:relative;z-index:1;}
 #math-notebook .note-launch-guide{z-index:2;}
 @media(prefers-reduced-motion:reduce){#math-notebook .note-motion-trail{display:none!important;}}
+
+/* A thin ink ring expands from each wall contact and dissolves into the paper. */
+#math-notebook .note-impact-layer{
+ position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;color:var(--inner-ink);
+}
+#math-notebook.proof-active .note-impact-layer{display:none!important;}
+#math-notebook .note-impact-ripple{
+ position:absolute;width:38px;height:38px;border:1px solid currentColor;border-radius:50%;
+ transform:translate(-50%,-50%) scale(.22);opacity:0;pointer-events:none;
+ animation:note-ink-ripple .52s cubic-bezier(.12,.65,.38,1) forwards;
+}
+@keyframes note-ink-ripple{
+ 0%{transform:translate(-50%,-50%) scale(.22);opacity:var(--impact-opacity,.15);}
+ 100%{transform:translate(-50%,-50%) scale(var(--impact-scale,1.7));opacity:0;}
+}
+@media(prefers-reduced-motion:reduce){#math-notebook .note-impact-layer{display:none!important;}}

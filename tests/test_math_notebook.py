@@ -81,7 +81,17 @@ class MathNotebookTests(unittest.TestCase):
         css = (ROOT / "assets/math-notebook.css").read_text(encoding="utf-8")
         self.assertIn('speed<100||opened||charge||reduced.matches', script)
         self.assertIn('trailLayer.setAttribute("aria-hidden","true")', script)
-        self.assertIn('driftFrame=0;driftTime=0;clearTrail();', script)
+        self.assertIn('driftFrame=0;driftTime=0;clearTrail();clearImpacts();', script)
         self.assertIn('renderTrail(timestamp,Math.hypot(vx,vy))', script)
         self.assertIn('.note-motion-trail[hidden]', css)
         self.assertIn('position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;', css)
+
+    def test_ripples_are_transient_and_only_on_boundary_contact(self):
+        script = (ROOT / "assets/math-notebook.js").read_text(encoding="utf-8")
+        css = (ROOT / "assets/math-notebook.css").read_text(encoding="utf-8")
+        self.assertIn('showImpact(timestamp,hitX,hitY);', script)
+        self.assertIn('timestamp-lastImpact<110', script)
+        self.assertIn('ring.addEventListener("animationend",()=>ring.remove(),{once:true});', script)
+        self.assertIn('impactLayer.setAttribute("aria-hidden","true")', script)
+        self.assertIn('@keyframes note-ink-ripple', css)
+        self.assertIn('prefers-reduced-motion:reduce){#math-notebook .note-impact-layer{display:none!important;}}', css)

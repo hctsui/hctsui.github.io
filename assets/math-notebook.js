@@ -153,6 +153,26 @@ function renderTrail(timestamp,speed){
  // No permanent duplicate formulas when idle.
  trailLayer.hidden=!visible;
 }
+// A brief graphite ripple marks the actual boundary contact; no persistent decoration.
+const impactLayer=document.createElement("div");impactLayer.id="note-impact-layer";
+impactLayer.className="note-impact-layer";impactLayer.setAttribute("aria-hidden","true");
+arena.prepend(impactLayer);let lastImpact=-Infinity;
+function clearImpacts(){impactLayer.replaceChildren();lastImpact=-Infinity;}
+function showImpact(timestamp,hitX,hitY){
+ if(reduced.matches||opened||charge||timestamp-lastImpact<110)return;
+ lastImpact=timestamp;
+ const w=arena.clientWidth,h=arena.clientHeight;
+ const x=hitX?(vx>0?2:w-2):Math.max(2,Math.min(w-2,w/2+driftX));
+ const y=hitY?(vy>0?2:h-2):Math.max(2,Math.min(h-2,h/2+driftY));
+ const speed=Math.hypot(vx,vy),strength=Math.min(1,speed/500);
+ const ring=document.createElement("span");ring.className="note-impact-ripple";
+ ring.style.left=x+"px";ring.style.top=y+"px";
+ ring.style.setProperty("--impact-opacity",String(.085+.12*strength));
+ ring.style.setProperty("--impact-scale",String(1.3+.75*strength));
+ ring.addEventListener("animationend",()=>ring.remove(),{once:true});
+ while(impactLayer.children.length>=4)impactLayer.firstElementChild.remove();
+ impactLayer.appendChild(ring);
+}
 function bounceAxis(position,velocity,limit,dt){
  if(limit<1)return [0,velocity];
  let value=Math.max(-limit,Math.min(limit,position))+velocity*dt;
@@ -165,7 +185,7 @@ function bounceAxis(position,velocity,limit,dt){
 function canDrift(){return !opened&&!reduced.matches&&driftVisible&&!document.hidden&&formulaHeld===null&&!charge;}
 function stopDrift(reset=false){
  if(driftFrame)cancelAnimationFrame(driftFrame);
- driftFrame=0;driftTime=0;clearTrail();
+ driftFrame=0;driftTime=0;clearTrail();clearImpacts();
  if(reset){driftX=0;driftY=0;formula.style.removeProperty("transform");}
 }
 function drift(timestamp){
@@ -191,6 +211,7 @@ function drift(timestamp){
    const angle=(Math.random()-.5)*.38,c=Math.cos(angle),s=Math.sin(angle),rx=vx*c-vy*s,ry=vx*s+vy*c;
    vx=hitX?Math.sign(vx)*Math.abs(rx):rx;
    vy=hitY?Math.sign(vy)*Math.abs(ry):ry;
+   showImpact(timestamp,hitX,hitY);
   }
   formula.style.transform="translate3d("+driftX+"px,"+driftY+"px,0)";
   renderTrail(timestamp,Math.hypot(vx,vy));
