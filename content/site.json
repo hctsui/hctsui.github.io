@@ -98,6 +98,7 @@
         "conference-2301161"
       ],
       "honor": [
+        "honor-26158005",
         "honor-26392004",
         "honor-25158003",
         "honor-24158001",
@@ -120,7 +121,9 @@
         "organization-2700001"
       ]
     },
-    "manually_ordered_kinds": [],
+    "manually_ordered_kinds": [
+      "honor"
+    ],
     "headings": {
       "home_publications": {
         "label": {
@@ -1148,7 +1151,7 @@
       "publication": 9,
       "teaching": 14,
       "visit": 1,
-      "honor": 4,
+      "honor": 5,
       "talk": 0,
       "conference": 0,
       "organization": 1,
@@ -2925,6 +2928,32 @@
       "category_id": "cv-honors",
       "display_placements": [],
       "country_numeric": "158"
+    },
+    {
+      "id": "honor-26158005",
+      "type": "honor",
+      "year": 2026,
+      "order": 0,
+      "title": {
+        "en": "NSTC Ph.D. Students Study Abroad Program",
+        "zh": "國科會補助博士生赴國外研究（千里馬計畫）"
+      },
+      "organization": {
+        "en": "National Science and Technology Council",
+        "zh": "國家科學及技術委員會"
+      },
+      "url": "",
+      "category_id": "cv-honors",
+      "display_placements": [],
+      "country_numeric": "158",
+      "title_html": {
+        "en": "NSTC Ph.D. Students Study Abroad Program",
+        "zh": "國科會補助博士生赴國外研究（千里馬計畫）"
+      },
+      "organization_html": {
+        "en": "National Science and Technology Council",
+        "zh": "國家科學及技術委員會"
+      }
     }
   ],
   "publications": [

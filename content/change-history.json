@@ -966,6 +966,91 @@
       "index_before": 40,
       "index_after": 40,
       "undo_of": null
+    },
+    {
+      "history_id": "issue-193-op-1",
+      "batch_issue": 193,
+      "applied_at": "2026-12-26T09:26:55.642313Z",
+      "expires_at": "2027-01-02T09:26:55.642313Z",
+      "reverted_by": null,
+      "request_digest": "b28f3a53029e2b8ebde50771f5980b7173c3281093ffafebebdd59baa7183fcf",
+      "request_action": "add",
+      "action": "add",
+      "type": "honor",
+      "entry_id": "honor-26158005",
+      "label": {
+        "en": "NSTC Ph.D. Students Study Abroad Program",
+        "zh": "國科會補助博士生赴國外研究（千里馬計畫）"
+      },
+      "before": null,
+      "after": {
+        "id": "honor-26158005",
+        "type": "honor",
+        "year": 2026,
+        "order": 0,
+        "title": {
+          "en": "NSTC Ph.D. Students Study Abroad Program",
+          "zh": "國科會補助博士生赴國外研究（千里馬計畫）"
+        },
+        "organization": {
+          "en": "National Science and Technology Council",
+          "zh": "國家科學及技術委員會"
+        },
+        "url": "",
+        "category_id": "cv-honors",
+        "display_placements": [],
+        "country_numeric": "158",
+        "title_html": {
+          "en": "NSTC Ph.D. Students Study Abroad Program",
+          "zh": "國科會補助博士生赴國外研究（千里馬計畫）"
+        },
+        "organization_html": {
+          "en": "National Science and Technology Council",
+          "zh": "國家科學及技術委員會"
+        }
+      },
+      "index_before": null,
+      "index_after": 4,
+      "undo_of": null
+    },
+    {
+      "history_id": "issue-193-op-2",
+      "batch_issue": 193,
+      "applied_at": "2026-12-26T09:26:55.642313Z",
+      "expires_at": "2027-01-02T09:26:55.642313Z",
+      "reverted_by": null,
+      "request_digest": "397e5e5ff7ff00eeffe3bc750ea0913cf188fb1929042e9e0d63ac04ac4c9308",
+      "request_action": "reorder",
+      "action": "reorder",
+      "type": "honor",
+      "entry_id": "order:honor",
+      "label": {
+        "en": "honor order",
+        "zh": "排序"
+      },
+      "before": {
+        "kind": "honor",
+        "entries": [
+          "honor-26392004",
+          "honor-25158003",
+          "honor-24158001",
+          "honor-24158002",
+          "honor-26158005"
+        ]
+      },
+      "after": {
+        "kind": "honor",
+        "entries": [
+          "honor-26158005",
+          "honor-26392004",
+          "honor-25158003",
+          "honor-24158001",
+          "honor-24158002"
+        ]
+      },
+      "index_before": null,
+      "index_after": null,
+      "undo_of": null
     }
   ]
 }

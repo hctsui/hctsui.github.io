@@ -25,6 +25,7 @@
 
 | Type | English title | 中文名稱 | Entry ID |
 |---|---|---|---|
+| honor | NSTC Ph.D. Students Study Abroad Program | 國科會補助博士生赴國外研究（千里馬計畫） | `honor-26158005` |
 | honor | Taiwan–Japan Young Scientific Talent Exchange Program | 臺日青年科研人才交流計畫 | `honor-26392004` |
 | honor | NSTC Graduate Research Fellowship | 國科會博士生研究獎學金 | `honor-25158003` |
 | honor | Chow Hung-Ching Scholarship | 周鴻經獎學金 | `honor-24158001` |
