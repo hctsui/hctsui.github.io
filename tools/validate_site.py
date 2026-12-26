@@ -292,11 +292,6 @@ else:
         if excluded in sitemap_text:
             errors.append(f"sitemap.xml: private URL must be excluded {excluded!r}")
 
-for rel in ("dossier.html", "zh/dossier.html"):
-    if '<meta name="robots" content="noindex,nofollow">' not in (ROOT / rel).read_text(encoding="utf-8"):
-        errors.append(f"{rel}: missing noindex,nofollow")
-
-
 if errors:
     raise SystemExit("\n".join(errors))
 print(f"Validated {len(ids)} entries, {len(data['settings']['categories'])} categories, and {sum(len(v) for v in page_files.values())} pages.")

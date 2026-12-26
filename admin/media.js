@@ -94,71 +94,10 @@
 })();
 
 (function installCmsCompatibilityFixes(){
-  const DOSSIER_PAGE={
-    id:'dossier',
-    name:{en:'Dossier',zh:'審查資料'},
-    path:{en:'dossier.html',zh:'zh/dossier.html'},
-    header:{
-      label:{en:'Academic dossier',zh:'審查資料'},
-      title:{en:'Academic Dossier',zh:'學術審查資料'},
-      intro:{
-        en:'A concise overview of research, publications, talks, teaching, and academic background.',
-        zh:'彙整研究、論文、報告、教學與學術背景的審查資料。'
-      }
-    },
-    color:'#5b5876',
-    show_in_navigation:false,
-    order:99,
-    languages:['en','zh']
-  };
   // Person links use the canonical people.js draft flow, matching the translation database.
   for(const key of ['hctsui-people-draft-backup-v2','hctsui-people-draft-safety-backup-v1'])localStorage.removeItem(key);
   for(const key of ['hctsui-people-merge-reloaded','hctsui-people-allow-removal-once'])sessionStorage.removeItem(key);
   document.querySelectorAll('[data-people-safety]').forEach(node=>node.remove());
-
-  function ensureDossierPage(data){
-    if(!data||typeof data!=='object')return data;
-    data.settings=data.settings||{};
-    const pages=Array.isArray(data.settings.pages)?data.settings.pages:(data.settings.pages=[]);
-    if(!pages.some(page=>page?.id==='dossier')){
-      const next=structuredClone(DOSSIER_PAGE);
-      next.order=pages.length;
-      pages.push(next);
-    }
-    return data;
-  }
-
-  const nativeFetch=window.fetch.bind(window);
-  window.fetch=async function(input,init){
-    const response=await nativeFetch(input,init);
-    const url=typeof input==='string'?input:input?.url||'';
-    if(!/\/content\/site\.json(?:[?#]|$)/.test(url)||!response.ok)return response;
-    try{
-      const data=ensureDossierPage(await response.clone().json());
-      return new Response(JSON.stringify(data),{
-        status:response.status,
-        statusText:response.statusText,
-        headers:response.headers
-      });
-    }catch{return response;}
-  };
-
-  if(typeof initLayoutState==='function'){
-    const baseInitLayoutState=initLayoutState;
-    initLayoutState=function(){
-      if(typeof site!=='undefined'&&site)ensureDossierPage(site);
-      return baseInitLayoutState.apply(this,arguments);
-    };
-    window.initLayoutState=initLayoutState;
-  }
-
-  const baseRenderAll=window.renderAll;
-  if(typeof baseRenderAll==='function'){
-    window.renderAll=function(){
-      if(typeof site!=='undefined'&&site)ensureDossierPage(site);
-      return baseRenderAll.apply(this,arguments);
-    };
-  }
 
   function safeInternalPath(value){
     const text=String(value||'').trim();

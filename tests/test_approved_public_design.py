@@ -4,7 +4,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ("index", "cv", "publications", "activities", "teaching", "contact", "dossier")
+PAGES = ("index", "cv", "publications", "activities", "teaching", "contact")
 
 
 class ApprovedPublicDesignTest(unittest.TestCase):

@@ -14,6 +14,7 @@ from urllib.parse import urlsplit
 import cms_extensions
 cms_extensions.install()
 import process_request as core
+from build_site import contact_system_page
 from category_config import categories_for_page, migrate_category_data, normalized_pages
 from markup_config import static_math_html
 
@@ -27,13 +28,44 @@ class _VisibleAnchors(HTMLParser):
         super().__init__()
         self.ids: set[str] = set()
         self.entries: set[str] = set()
+        self.headings: list[tuple[str, str]] = []
+        self.main = False
+        self.elements: list[tuple[str, str]] = []
+        self.heading: tuple[str, str, list[str]] | None = None
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
+        if tag == "main":
+            self.main = True
+        if self.main and tag not in {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}:
+            self.elements.append((tag, values.get("id") or ""))
+        if self.main and tag in ("h1", "h2"):
+            anchor = "" if tag == "h1" else next((anchor for _, anchor in reversed(self.elements) if anchor and anchor != "main"), "")
+            if tag == "h1" or anchor:
+                self.heading = (tag, anchor, [])
         if values.get("id"):
             self.ids.add(values["id"])
         if values.get("data-entry-id"):
             self.entries.add(values["data-entry-id"])
+
+    def handle_data(self, data: str) -> None:
+        if self.heading:
+            self.heading[2].append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if self.heading and tag == self.heading[0]:
+            _, anchor, parts = self.heading
+            self.headings.append((anchor, " ".join(parts).strip()))
+            self.heading = None
+        if self.main:
+            for i in range(len(self.elements) - 1, -1, -1):
+                if self.elements[i][0] == tag:
+                    del self.elements[i:]
+                    break
+        if tag == "main":
+            self.main = False
+            self.elements.clear()
+
 
 
 def valid_search_location(url: str, anchors: dict[str, _VisibleAnchors]) -> str:
@@ -52,19 +84,6 @@ def valid_search_location(url: str, anchors: dict[str, _VisibleAnchors]) -> str:
         if "contact" in homepage.ids:
             return f"/{home}#contact"
     return ""
-
-DOSSIER_PAGE = {
-    "id": "dossier",
-    "name": {"en": "Dossier", "zh": "審查資料"},
-    "path": {"en": "dossier.html", "zh": "zh/dossier.html"},
-    "header": {
-        "title": {"en": "Academic Dossier", "zh": "學術審查資料"},
-        "intro": {
-            "en": "A concise overview of research, publications, talks, teaching, and academic background.",
-            "zh": "彙整研究、論文、報告、教學與學術背景的審查資料。",
-        },
-    },
-}
 
 def plain(value: Any, lang: str = "en") -> str:
     if isinstance(value, dict):
@@ -105,9 +124,9 @@ def all_records(data: dict[str, Any]) -> list[dict[str, Any]]:
 
 def build_index() -> dict[str, Any]:
     data = migrate_category_data(core.migrate_data(json.loads(SITE.read_text(encoding="utf-8"))))
-    pages = normalized_pages(data)
-    if not any(page.get("id") == "dossier" for page in pages):
-        pages.append(json.loads(json.dumps(DOSSIER_PAGE)))
+    pages = [page for page in normalized_pages(data) if page["id"] != "dossier"]
+    if not any(page["id"] == "contact" for page in pages):
+        pages.append(contact_system_page())
     page_by_id = {str(page.get("id") or ""): page for page in pages}
     category_by_id = {
         str(category.get("id") or ""): category
@@ -134,9 +153,9 @@ def build_index() -> dict[str, Any]:
             if not path:
                 continue
             header = page.get("header") if isinstance(page.get("header"), dict) else {}
-            add(lang, plain((header or {}).get("title") or page.get("name"), lang), plain((header or {}).get("intro"), lang), path, "page")
+            add(lang, plain((header or {}).get("title") or page.get("name"), lang), " · ".join(x for x in (plain(page.get("name"), lang), plain((header or {}).get("label"), lang), plain((header or {}).get("intro"), lang)) if x), path, "page")
             for category in categories_for_page(data, str(page.get("id") or "")):
-                add(lang, plain(category.get("title"), lang), plain(category.get("intro"), lang), f"{path}#{category.get('id')}", "section")
+                add(lang, plain(category.get("title"), lang), " · ".join(x for x in (plain(category.get("label"), lang), plain(category.get("intro"), lang)) if x), f"{path}#{category.get('id')}", "section")
 
     for item in all_records(data):
         # Managed contact records live in Personal Profile but are shown in the
@@ -178,6 +197,13 @@ def build_index() -> dict[str, Any]:
                 parser = _VisibleAnchors()
                 parser.feed((ROOT / path).read_text(encoding="utf-8"))
                 anchors[path] = parser
+        for lang in ("en", "zh"):
+            path = (page.get("path") or {}).get(lang)
+            if path in anchors:
+                for fragment, title in anchors[path].headings:
+                    url = f"{path}#{fragment}" if fragment else path
+                    add(lang, title, plain(page.get("name"), lang), url, "section" if fragment else "page")
+
     resolved = []
     resolved_keys: set[tuple[str, str, str]] = set()
     for row in rows:

@@ -170,7 +170,7 @@ def normalized_pages(data: dict[str, Any]) -> list[dict[str, Any]]:
         if not isinstance(source, dict):
             continue
         page_id = slugify(str(source.get("id") or source.get("name", {}).get("en") or ""))
-        if not page_id or page_id in default_ids:
+        if not page_id or page_id == "dossier" or page_id in default_ids:
             continue
         header = source.get("header") if isinstance(source.get("header"), dict) else {}
         source_languages = source.get("languages", ["en", "zh"])

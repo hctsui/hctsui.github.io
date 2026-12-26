@@ -123,7 +123,6 @@ jobs:
         run: |
           # Compatibility marker: python3 tools/build_site.py
           python3 tools/run_with_extensions.py tools/build_site.py
-          python3 tools/build_dossier.py
           python3 tools/inject_prefetch.py
           python3 tools/inject_profile_assets.py
           python3 tools/build_media_manifest.py
@@ -137,8 +136,6 @@ jobs:
           python3 tools/validate_translations.py
           # Compatibility wrapper for: python3 tools/validate_site.py
           python3 tools/run_validate_site.py
-          test -s dossier.html
-          test -s zh/dossier.html
           test -s robots.txt
           test -s sitemap.xml
           test -s cv/Hung-Chun-Tsui-CV.tex
@@ -205,7 +202,7 @@ jobs:
         run: |
           rm -rf _site
           mkdir -p _site
-          cp index.html cv.html publications.html activities.html teaching.html contact.html dossier.html 404.html robots.txt sitemap.xml _site/
+          cp index.html cv.html publications.html activities.html teaching.html contact.html 404.html robots.txt sitemap.xml _site/
           cp google*.html _site/
           cp -R assets zh admin content files _site/
           python3 tools/stage_cms_pages.py _site

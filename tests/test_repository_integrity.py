@@ -71,7 +71,7 @@ class CmsOnlyIssueFlowTests(unittest.TestCase):
         workflow = read(".github/workflows/daily-update.yml")
         for marker in (
             "python3 tools/run_with_extensions.py tools/build_site.py",
-            "python3 tools/build_dossier.py", "python3 tools/inject_prefetch.py",
+            "python3 tools/inject_prefetch.py",
             "python3 tools/inject_profile_assets.py",
             "python3 tools/run_with_extensions.py tools/build_cv.py",
             "python3 tools/run_validate_site.py", "content/media.json content/search-index.json",
@@ -138,7 +138,7 @@ class CanonicalFilenameTests(unittest.TestCase):
         sitemap = read("sitemap.xml")
         for path in ("/admin/", "/dossier.html", "/zh/dossier.html", "/content/"):
             self.assertIn(f"Disallow: {path}", robots)
-        for relative in ("admin/index.html", "admin/guide.html", "dossier.html", "zh/dossier.html", "404.html"):
+        for relative in ("admin/index.html", "admin/guide.html", "404.html"):
             self.assertIn('name="robots" content="noindex,nofollow"', read(relative), relative)
         for excluded in ("/admin/", "/dossier.html", "/zh/dossier.html", "/content/"):
             self.assertNotIn(excluded, sitemap)

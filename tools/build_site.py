@@ -983,7 +983,7 @@ def render_contact_page_main(data: dict[str, Any], lang: str) -> str:
         f'<section class="contact-page-hero page-hero-quiet" data-title="{esc(design["title"][lang])}"><div class="container">'
         f'<h1>{title}</h1>'
         '</div></section>'
-        f'<section class="contact-details-section"><div class="container"><h2>{details_title}</h2>{render_contact(details, lang)}</div></section>'
+        f'<section class="contact-details-section" id="contact-details"><div class="container"><h2>{details_title}</h2>{render_contact(details, lang)}</div></section>'
         '<section class="contact-page-section" id="contact-form"><div class="container contact-page-container">'
         f'{form}{render_math_notebook(lang)}</div></section>'
     )

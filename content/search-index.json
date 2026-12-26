@@ -304,43 +304,50 @@
     },
     {
       "language": "en",
-      "title": "Academic Dossier",
-      "description": "A concise overview of research, publications, talks, teaching, and academic background.",
-      "url": "/dossier.html",
-      "kind": "page"
-    },
-    {
-      "language": "en",
       "title": "Activities",
-      "description": "Academic visits, presentations, conferences and workshops.",
+      "description": "Activities · Academic record · Academic visits, presentations, conferences and workshops.",
       "url": "/activities.html",
       "kind": "page"
     },
     {
       "language": "en",
+      "title": "Contact",
+      "description": "Contact",
+      "url": "/contact.html",
+      "kind": "page"
+    },
+    {
+      "language": "en",
       "title": "Curriculum Vitae",
-      "description": "Education, research interests, and honors.",
+      "description": "CV · Academic profile · Education, research interests, and honors.",
       "url": "/cv.html",
       "kind": "page"
     },
     {
       "language": "en",
       "title": "Home",
-      "description": "",
+      "description": "Home",
+      "url": "/index.html",
+      "kind": "page"
+    },
+    {
+      "language": "en",
+      "title": "Hung-Chun Tsui 崔鴻竣",
+      "description": "Home",
       "url": "/index.html",
       "kind": "page"
     },
     {
       "language": "en",
       "title": "Publications and Preprints",
-      "description": "A complete list of current papers and preprints.",
+      "description": "Publications · Research record · A complete list of current papers and preprints.",
       "url": "/publications.html",
       "kind": "page"
     },
     {
       "language": "en",
       "title": "Teaching Experience",
-      "description": "Teaching and course-assistant experience.",
+      "description": "Teaching · Teaching record · Teaching and course-assistant experience.",
       "url": "/teaching.html",
       "kind": "page"
     },
@@ -410,91 +417,112 @@
     {
       "language": "en",
       "title": "Academic Visits",
-      "description": "",
+      "description": "Visit",
       "url": "/activities.html#activity-visits",
       "kind": "section"
     },
     {
       "language": "en",
       "title": "Conferences and Workshops",
-      "description": "",
+      "description": "Participation",
       "url": "/activities.html#activity-conferences",
       "kind": "section"
     },
     {
       "language": "en",
+      "title": "Contact Form",
+      "description": "Contact",
+      "url": "/contact.html#contact-form",
+      "kind": "section"
+    },
+    {
+      "language": "en",
       "title": "Education",
-      "description": "",
+      "description": "Degrees",
       "url": "/cv.html#cv-education",
       "kind": "section"
     },
     {
       "language": "en",
       "title": "Get in touch",
-      "description": "",
+      "description": "Contact",
       "url": "/index.html#contact",
       "kind": "section"
     },
     {
       "language": "en",
+      "title": "Get in touch",
+      "description": "Contact",
+      "url": "/contact.html#contact-details",
+      "kind": "section"
+    },
+    {
+      "language": "en",
       "title": "Honors and Awards",
-      "description": "",
+      "description": "Recognition",
       "url": "/cv.html#cv-honors",
       "kind": "section"
     },
     {
       "language": "en",
       "title": "Journal Articles",
-      "description": "",
+      "description": "Manuscript type",
       "url": "/publications.html#publication-journal-articles",
       "kind": "section"
     },
     {
       "language": "en",
       "title": "National Tsing Hua University",
-      "description": "",
+      "description": "Institution",
       "url": "/teaching.html#teaching-national-tsing-hua-university",
       "kind": "section"
     },
     {
       "language": "en",
       "title": "Organization",
-      "description": "",
+      "description": "Organizing Experience",
       "url": "/activities.html#activity-organization",
       "kind": "section"
     },
     {
       "language": "en",
       "title": "Preprints",
-      "description": "",
+      "description": "Manuscript type",
       "url": "/publications.html#publication-preprints",
       "kind": "section"
     },
     {
       "language": "en",
       "title": "Presentations",
-      "description": "",
+      "description": "Talks",
       "url": "/activities.html#activity-talks",
       "kind": "section"
     },
     {
       "language": "en",
       "title": "Research Interests",
-      "description": "",
+      "description": "Fields",
       "url": "/cv.html#cv-research",
       "kind": "section"
     },
     {
       "language": "en",
       "title": "Selected Publications",
-      "description": "",
+      "description": "Recent work",
       "url": "/index.html#home-publications",
       "kind": "section"
     },
     {
       "language": "en",
+      "title": "Some Math",
+      "description": "Contact",
+      "url": "/contact.html#math-notebook",
+      "kind": "section"
+    },
+    {
+      "language": "en",
       "title": "Upcoming Events",
-      "description": "",
+      "description": "Calendar",
       "url": "/index.html#home-upcoming",
       "kind": "section"
     },
@@ -976,43 +1004,50 @@
     },
     {
       "language": "zh",
-      "title": "學術審查資料",
-      "description": "彙整研究、論文、報告、教學與學術背景的審查資料。",
-      "url": "/zh/dossier.html",
-      "kind": "page"
-    },
-    {
-      "language": "zh",
       "title": "學術活動",
-      "description": "學術訪問、學術報告、會議與工作坊",
+      "description": "學術活動 · 學術紀錄 · 學術訪問、學術報告、會議與工作坊",
       "url": "/zh/activities.html",
       "kind": "page"
     },
     {
       "language": "zh",
       "title": "履歷",
-      "description": "學歷、研究領域與獎項",
+      "description": "履歷 · 學術資料 · 學歷、研究領域與獎項",
       "url": "/zh/cv.html",
       "kind": "page"
     },
     {
       "language": "zh",
+      "title": "崔鴻竣 Hung-Chun Tsui",
+      "description": "首頁",
+      "url": "/zh/index.html",
+      "kind": "page"
+    },
+    {
+      "language": "zh",
       "title": "教學經歷",
-      "description": "教學與課程助教經歷",
+      "description": "教學 · 教學紀錄 · 教學與課程助教經歷",
       "url": "/zh/teaching.html",
       "kind": "page"
     },
     {
       "language": "zh",
+      "title": "聯絡",
+      "description": "聯絡",
+      "url": "/zh/contact.html",
+      "kind": "page"
+    },
+    {
+      "language": "zh",
       "title": "論文與預印本",
-      "description": "論文與預印本的完整列表",
+      "description": "論文 · 研究紀錄 · 論文與預印本的完整列表",
       "url": "/zh/publications.html",
       "kind": "page"
     },
     {
       "language": "zh",
       "title": "首頁",
-      "description": "",
+      "description": "首頁",
       "url": "/zh/index.html",
       "kind": "page"
     },
@@ -1081,92 +1116,113 @@
     },
     {
       "language": "zh",
+      "title": "一些數學",
+      "description": "聯絡",
+      "url": "/zh/contact.html#math-notebook",
+      "kind": "section"
+    },
+    {
+      "language": "zh",
       "title": "國立清華大學",
-      "description": "",
+      "description": "機構",
       "url": "/zh/teaching.html#teaching-national-tsing-hua-university",
       "kind": "section"
     },
     {
       "language": "zh",
       "title": "學歷",
-      "description": "",
+      "description": "學位",
       "url": "/zh/cv.html#cv-education",
       "kind": "section"
     },
     {
       "language": "zh",
       "title": "學術報告",
-      "description": "",
+      "description": "演講紀錄",
       "url": "/zh/activities.html#activity-talks",
       "kind": "section"
     },
     {
       "language": "zh",
       "title": "學術活動籌辦",
-      "description": "",
+      "description": "籌辦經歷",
       "url": "/zh/activities.html#activity-organization",
       "kind": "section"
     },
     {
       "language": "zh",
       "title": "學術訪問",
-      "description": "",
+      "description": "訪問經歷",
       "url": "/zh/activities.html#activity-visits",
       "kind": "section"
     },
     {
       "language": "zh",
       "title": "會議與工作坊",
-      "description": "",
+      "description": "參與紀錄",
       "url": "/zh/activities.html#activity-conferences",
       "kind": "section"
     },
     {
       "language": "zh",
       "title": "期刊論文",
-      "description": "",
+      "description": "稿件類型",
       "url": "/zh/publications.html#publication-journal-articles",
       "kind": "section"
     },
     {
       "language": "zh",
       "title": "獎項與榮譽",
-      "description": "",
+      "description": "獎助紀錄",
       "url": "/zh/cv.html#cv-honors",
       "kind": "section"
     },
     {
       "language": "zh",
       "title": "研究領域",
-      "description": "",
+      "description": "研究方向",
       "url": "/zh/cv.html#cv-research",
       "kind": "section"
     },
     {
       "language": "zh",
       "title": "精選論文",
-      "description": "",
+      "description": "近期成果",
       "url": "/zh/index.html#home-publications",
       "kind": "section"
     },
     {
       "language": "zh",
       "title": "聯絡",
-      "description": "",
+      "description": "聯絡資訊",
       "url": "/zh/index.html#contact",
       "kind": "section"
     },
     {
       "language": "zh",
+      "title": "聯絡方式",
+      "description": "聯絡",
+      "url": "/zh/contact.html#contact-details",
+      "kind": "section"
+    },
+    {
+      "language": "zh",
+      "title": "聯絡表單",
+      "description": "聯絡",
+      "url": "/zh/contact.html#contact-form",
+      "kind": "section"
+    },
+    {
+      "language": "zh",
       "title": "近期活動",
-      "description": "",
+      "description": "行程",
       "url": "/zh/index.html#home-upcoming",
       "kind": "section"
     },
     {
       "language": "zh",
       "title": "預印本",
-      "description": "",
+      "description": "稿件類型",
       "url": "/zh/publications.html#publication-preprints",
       "kind": "section"
     },
