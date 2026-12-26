@@ -1122,6 +1122,77 @@
       "index_before": 4,
       "index_after": 4,
       "undo_of": null
+    },
+    {
+      "history_id": "issue-195-op-1",
+      "batch_issue": 195,
+      "applied_at": "2026-12-26T09:31:30.225290Z",
+      "expires_at": "2027-01-02T09:31:30.225290Z",
+      "reverted_by": null,
+      "request_digest": "c95d4f6d5ee504b3e05f65ac6ea7965b01a8f31349fca28f02387cd4f3b1537e",
+      "request_action": "update",
+      "action": "update",
+      "type": "honor",
+      "entry_id": "honor-26158005",
+      "label": {
+        "en": "NSTC Graduate Students Study Abroad Program",
+        "zh": "國科會補助博士生赴國外研究（千里馬計畫）"
+      },
+      "before": {
+        "id": "honor-26158005",
+        "type": "honor",
+        "year": 2026,
+        "order": 0,
+        "title": {
+          "en": "NSTC Graduate Students Study Abroad Program",
+          "zh": "國科會補助博士生赴國外研究（千里馬計畫）"
+        },
+        "organization": {
+          "en": "National Science and Technology Council",
+          "zh": "國家科學及技術委員會"
+        },
+        "url": "",
+        "category_id": "cv-honors",
+        "display_placements": [],
+        "country_numeric": "158",
+        "title_html": {
+          "en": "NSTC Graduate Students Study Abroad Program",
+          "zh": "國科會補助博士生赴國外研究（千里馬計畫）"
+        },
+        "organization_html": {
+          "en": "National Science and Technology Council",
+          "zh": "國家科學及技術委員會"
+        }
+      },
+      "after": {
+        "id": "honor-26158005",
+        "type": "honor",
+        "year": 2027,
+        "order": 0,
+        "title": {
+          "en": "NSTC Graduate Students Study Abroad Program",
+          "zh": "國科會補助博士生赴國外研究（千里馬計畫）"
+        },
+        "organization": {
+          "en": "National Science and Technology Council",
+          "zh": "國家科學及技術委員會"
+        },
+        "url": "",
+        "category_id": "cv-honors",
+        "display_placements": [],
+        "country_numeric": "158",
+        "title_html": {
+          "en": "NSTC Graduate Students Study Abroad Program",
+          "zh": "國科會補助博士生赴國外研究（千里馬計畫）"
+        },
+        "organization_html": {
+          "en": "National Science and Technology Council",
+          "zh": "國家科學及技術委員會"
+        }
+      },
+      "index_before": 4,
+      "index_after": 4,
+      "undo_of": null
     }
   ]
 }
