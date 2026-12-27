@@ -336,6 +336,18 @@ def _home_actions_html(profile: dict[str, Any], lang: str) -> str:
     return '<div class="home-actions">' + "".join(links) + "</div>"
 
 
+# The approved homepage biography, also rendered directly for non-JavaScript readers.
+HOME_ABOUT = {
+    "en": 'I am interested in arithmetic geometry, transcendence number theory, function field arithmetic, especially where these areas intersect. I use <i>t</i>-modules and <i>t</i>-motives to study the arithmetic structures that arise over function fields, as well as related special functions and values, such as multiple polylogarithms and zeta values.',
+    "zh": '我的研究興趣包括算術幾何、超越數論與函數體算術，尤其關注這些領域的交會。我用 <i>t</i>-模組與 <i>t</i>-動機研究函數體上自然出現的算術結構，以及相關的特殊函數與特殊值，例如多重對數函數和 zeta 值。',
+}
+
+
+def render_home_about(lang: str) -> str:
+    heading = "關於我" if lang == "zh" else "About me"
+    return f'<section id="about"><h2 class="sr-only">{heading}</h2><p>{HOME_ABOUT[lang]}</p></section>'
+
+
 def render_home_profile_hero(data: dict[str, Any], lang: str) -> str:
     profile = homepage_profile(data)
     kicker = html.escape(profile["kicker"][lang])

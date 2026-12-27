@@ -797,7 +797,7 @@
         "en": "Hung-Chun Tsui",
         "zh": "崔鴻竣"
       },
-      "default_image": "assets/images/photo-1440.webp",
+      "default_image": "assets/images/og-photo-1200x630.jpg",
       "pages": {
         "home": {
           "title": {
@@ -805,8 +805,8 @@
             "zh": "崔鴻竣｜數學"
           },
           "description": {
-            "en": "Academic website of Hung-Chun Tsui, PhD student in mathematics at National Tsing Hua University.",
-            "zh": "崔鴻竣的學術個人網站，收錄研究、論文、學術活動與教學經歷。"
+            "en": "PhD Student · National Tsing Hua University · arithmetic geometry, transcendence number theory, function field arithmetic · t-modules and t-motives",
+            "zh": "國立清華大學數學系博士生 · 算術幾何、超越數論、函數體算術 · t-模組與 t-動機"
           },
           "og_title": {
             "en": "",
@@ -824,8 +824,8 @@
             "zh": "履歷｜崔鴻竣"
           },
           "description": {
-            "en": "Education, research interests, and honors.",
-            "zh": "學歷、研究領域與獎項"
+            "en": "Hung-Chun Tsui · Research Interests · Education · Honors and Awards",
+            "zh": "崔鴻竣 · 研究領域 · 學歷 · 獎項與榮譽"
           },
           "og_title": {
             "en": "",
@@ -843,8 +843,8 @@
             "zh": "論文與預印本｜崔鴻竣"
           },
           "description": {
-            "en": "A complete list of current papers and preprints.",
-            "zh": "論文與預印本的完整列表"
+            "en": "Hung-Chun Tsui · Journal Articles and Preprints · Multiple zeta values and multiple Eisenstein series · t-modules and t-motives",
+            "zh": "崔鴻竣 · 期刊論文與預印本 · 多重 zeta 值與多重 Eisenstein 級數 · t-模與 t-動機"
           },
           "og_title": {
             "en": "",
@@ -862,8 +862,8 @@
             "zh": "學術活動｜崔鴻竣"
           },
           "description": {
-            "en": "Academic visits, presentations, conferences and workshops.",
-            "zh": "學術訪問、學術報告、會議與工作坊"
+            "en": "Hung-Chun Tsui · Academic Visits · Presentations · Organization · Conferences and Workshops",
+            "zh": "崔鴻竣 · 學術訪問 · 學術報告 · 學術活動籌辦 · 會議與工作坊"
           },
           "og_title": {
             "en": "",
@@ -881,8 +881,8 @@
             "zh": "教學經歷｜崔鴻竣"
           },
           "description": {
-            "en": "Teaching and course-assistant experience.",
-            "zh": "教學與課程助教經歷"
+            "en": "Hung-Chun Tsui · Teaching and course-assistant experience · National Tsing Hua University",
+            "zh": "崔鴻竣 · 教學與課程助教經歷 · 國立清華大學"
           },
           "og_title": {
             "en": "",
@@ -896,8 +896,8 @@
         },
         "contact": {
           "title": {
-            "en": "Contact Form | Hung-Chun Tsui",
-            "zh": "聯絡表單｜崔鴻竣"
+            "en": "Contact | Hung-Chun Tsui",
+            "zh": "聯絡｜崔鴻竣"
           },
           "description": {
             "en": "Contact Hung-Chun Tsui for academic invitations, research correspondence, or other inquiries.",

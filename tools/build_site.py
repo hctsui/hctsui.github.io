@@ -19,7 +19,7 @@ import process_request as core
 from auto_update_ext import activity_finished
 from category_config import categories_for_page, items_for_category, migrate_category_data, normalized_pages
 from chronological_ids import date_key
-from homepage_config import homepage_activities, homepage_publications
+from homepage_config import homepage_activities, homepage_publications, render_home_about
 from markup_config import rich_html as safe_rich_html, stored_rich_html
 from site_settings_config import current_site_settings
 from people_config import link_author_html, link_people_html, load_people
@@ -1649,7 +1649,7 @@ def build(today: date, update_date: bool = True) -> list[Path]:
             categories = categories_for_page(data, page_id)
             if page_id == "home":
                 sections = render_home_sections(data, categories, lang, today)
-                content = apply_home_cover(extract_home_hero(old), data, lang) + sections
+                content = apply_home_cover(extract_home_hero(old), data, lang) + render_home_about(lang) + sections
             elif page.get("page_type") == "course":
                 content = render_course_page(data, page, lang)
             else:

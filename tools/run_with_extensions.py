@@ -122,6 +122,14 @@ def _profile_json_ld(profile: dict, lang: str, page_url: str, english_url: str) 
         # remains language-specific through its own url/inLanguage.
         "url": english_url,
     }
+    from homepage_config import HOME_ABOUT
+    person["description"] = re.sub(r"<[^>]+>", "", HOME_ABOUT[lang])
+    if role := (profile.get("role") or {}).get(lang):
+        person["jobTitle"] = role
+    if affiliation := (profile.get("affiliation") or {}).get(lang):
+        person["affiliation"] = {"@type": "Organization", "name": affiliation}
+    if interests := (profile.get("research_interests") or {}).get(lang):
+        person["knowsAbout"] = interests
     same_as = _profile_same_as(profile)
     if same_as:
         person["sameAs"] = same_as
@@ -201,6 +209,19 @@ def _apply_profile_search_identity() -> None:
 
     data = json.loads(data_file.read_text(encoding="utf-8"))
     profile = homepage_profile(data)
+    personal = data.get("settings", {}).get("personal_profile", {})
+    profile["affiliation"] = personal.get("affiliation", {})
+    profile["role"] = personal.get("position") or profile.get("role", {})
+    # Use only public CV research-interest records, not inferred interests.
+    profile["research_interests"] = {
+        lang: [
+            html.unescape(re.sub(r"<[^>]+>", "", item.get("title_html", {}).get(lang, "")))
+            for item in data.get("profile_items", [])
+            if item.get("type") == "interest" and item.get("category_id") == "cv-research"
+            and item.get("title_html", {}).get(lang)
+        ]
+        for lang in ("en", "zh")
+    }
     urls = _canonical_home_urls(data)
 
     targets = (

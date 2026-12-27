@@ -416,6 +416,13 @@
     },
     {
       "language": "en",
+      "title": "About me",
+      "description": "Home",
+      "url": "/index.html#about",
+      "kind": "section"
+    },
+    {
+      "language": "en",
       "title": "Academic Visits",
       "description": "Visit",
       "url": "/activities.html#activity-visits",
@@ -1217,6 +1224,13 @@
       "title": "近期活動",
       "description": "行程",
       "url": "/zh/index.html#home-upcoming",
+      "kind": "section"
+    },
+    {
+      "language": "zh",
+      "title": "關於我",
+      "description": "首頁",
+      "url": "/zh/index.html#about",
       "kind": "section"
     },
     {

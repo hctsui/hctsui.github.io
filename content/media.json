@@ -42,6 +42,14 @@
       "kind": "images"
     },
     {
+      "path": "assets/images/og-photo-1200x630.jpg",
+      "name": "og-photo-1200x630.jpg",
+      "label": "og photo 1200x630",
+      "extension": ".jpg",
+      "size": 134870,
+      "kind": "images"
+    },
+    {
       "path": "assets/images/photo-1440.webp",
       "name": "photo-1440.webp",
       "label": "photo 1440",
