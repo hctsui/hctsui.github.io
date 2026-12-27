@@ -133,10 +133,10 @@ def build_index() -> dict[str, Any]:
         for page in pages
         for category in categories_for_page(data, str(page.get("id") or ""))
     }
-    rows: list[dict[str, str]] = []
+    rows: list[dict[str, Any]] = []
     seen: set[tuple[str, str, str]] = set()
 
-    def add(lang: str, title: str, desc: str, url: str, kind: str) -> None:
+    def add(lang: str, title: str, desc: str, url: str, kind: str, search_text: str = "") -> None:
         title = re.sub(r"\s+", " ", title).strip()
         desc = re.sub(r"\s+", " ", desc).strip()
         if not title or not url:
@@ -145,7 +145,10 @@ def build_index() -> dict[str, Any]:
         if key in seen:
             return
         seen.add(key)
-        rows.append({"language": lang, "title": title, "description": desc, "url": "/" + url.lstrip("/"), "kind": kind})
+        row = {"language": lang, "title": title, "description": desc, "url": "/" + url.lstrip("/"), "kind": kind}
+        if search_text:
+            row["search_text"] = search_text
+        rows.append(row)
 
     for page in pages:
         for lang in ("en", "zh"):
@@ -153,7 +156,12 @@ def build_index() -> dict[str, Any]:
             if not path:
                 continue
             header = page.get("header") if isinstance(page.get("header"), dict) else {}
-            add(lang, plain((header or {}).get("title") or page.get("name"), lang), " · ".join(x for x in (plain(page.get("name"), lang), plain((header or {}).get("label"), lang), plain((header or {}).get("intro"), lang)) if x), path, "page")
+            # Show only the concise CMS page introduction. Keep the nav label
+            # and header label searchable without printing them a second time.
+            intro = plain(header.get("intro"), lang)
+            page_title = plain(header.get("title") or page.get("name"), lang)
+            context = " · ".join(x for x in (plain(page.get("name"), lang), plain(header.get("label"), lang), intro) if x)
+            add(lang, page_title, intro, path, "page", search_text=context)
             for category in categories_for_page(data, str(page.get("id") or "")):
                 add(lang, plain(category.get("title"), lang), " · ".join(x for x in (plain(category.get("label"), lang), plain(category.get("intro"), lang)) if x), f"{path}#{category.get('id')}", "section")
 
@@ -215,8 +223,44 @@ def build_index() -> dict[str, Any]:
         if key not in resolved_keys:
             resolved.append(row)
             resolved_keys.add(key)
-    resolved.sort(key=lambda row: (row["language"], row["kind"], row["title"].casefold()))
-    return {"schema_version": 1, "items": resolved}
+    # One result per logical page; visible H1 text (including the bilingual
+    # name on Home) stays searchable as an alias rather than a second card.
+    def merge_alias(target: dict[str, Any], other: dict[str, Any]) -> None:
+        aliases = target.setdefault("aliases", [])
+        for title in [other["title"], *other.get("aliases", [])]:
+            if title.casefold() != target["title"].casefold() and title.casefold() not in {a.casefold() for a in aliases}:
+                aliases.append(title)
+        extras = [target.get("search_text", ""), other.get("search_text", ""), other.get("description", "")]
+        target["search_text"] = " · ".join(dict.fromkeys(x for x in extras if x))
+        if not aliases:
+            target.pop("aliases", None)
+
+    unique: list[dict[str, Any]] = []
+    page_targets: dict[tuple[str, str], dict[str, Any]] = {}
+    for row in resolved:
+        key = (row["language"], row["url"])
+        if row["kind"] == "page":
+            if key in page_targets:
+                merge_alias(page_targets[key], row)
+                continue
+            page_targets[key] = row
+        unique.append(row)
+
+    # The homepage and Contact both display the same contact details.
+    # Prefer the dedicated Contact page's actual heading and retain the
+    # homepage heading as a search alias. Leave all other sections and
+    # separately managed records (including identical paper/course names) alone.
+    for lang in ("en", "zh"):
+        prefix = "/zh/" if lang == "zh" else "/"
+        detail = next((row for row in unique if row["language"] == lang and row["kind"] == "section" and row["url"] == prefix + "contact.html#contact-details"), None)
+        if detail is None:
+            continue
+        redundant = [row for row in unique if row["language"] == lang and row["kind"] == "section" and row["url"] == prefix + "index.html#contact"]
+        for row in redundant:
+            merge_alias(detail, row)
+            unique.remove(row)
+    unique.sort(key=lambda row: (row["language"], row["kind"], row["title"].casefold()))
+    return {"schema_version": 1, "items": unique}
 
 def main() -> None:
     OUTPUT.write_text(json.dumps(build_index(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

@@ -160,12 +160,14 @@ document.addEventListener("DOMContentLoaded", () => {
         const matched = items
           .map((item) => {
             const title = normalize(item.title);
+            const aliases = Array.isArray(item.aliases) ? item.aliases.map(normalize) : [];
             const description = normalize(item.description);
+            const searchText = normalize(item.search_text);
             let score = 99;
-            if (title === query) score = 0;
-            else if (title.startsWith(query)) score = 1;
-            else if (title.includes(query)) score = 2;
-            else if (description.includes(query)) score = 3;
+            if (title === query || aliases.includes(query)) score = 0;
+            else if (title.startsWith(query) || aliases.some((alias) => alias.startsWith(query))) score = 1;
+            else if (title.includes(query) || aliases.some((alias) => alias.includes(query))) score = 2;
+            else if (description.includes(query) || searchText.includes(query)) score = 3;
             return { item, score };
           })
           .filter((row) => row.score < 99)

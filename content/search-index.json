@@ -305,51 +305,53 @@
     {
       "language": "en",
       "title": "Activities",
-      "description": "Activities · Academic record · Academic visits, presentations, conferences and workshops.",
+      "description": "Academic visits, presentations, conferences and workshops.",
       "url": "/activities.html",
-      "kind": "page"
+      "kind": "page",
+      "search_text": "Activities · Academic record · Academic visits, presentations, conferences and workshops."
     },
     {
       "language": "en",
       "title": "Contact",
-      "description": "Contact",
+      "description": "",
       "url": "/contact.html",
-      "kind": "page"
+      "kind": "page",
+      "search_text": "Contact"
     },
     {
       "language": "en",
       "title": "Curriculum Vitae",
-      "description": "CV · Academic profile · Education, research interests, and honors.",
+      "description": "Education, research interests, and honors.",
       "url": "/cv.html",
-      "kind": "page"
+      "kind": "page",
+      "search_text": "CV · Academic profile · Education, research interests, and honors."
     },
     {
       "language": "en",
       "title": "Home",
-      "description": "Home",
+      "description": "",
       "url": "/index.html",
-      "kind": "page"
-    },
-    {
-      "language": "en",
-      "title": "Hung-Chun Tsui 崔鴻竣",
-      "description": "Home",
-      "url": "/index.html",
-      "kind": "page"
+      "kind": "page",
+      "search_text": "Home",
+      "aliases": [
+        "Hung-Chun Tsui 崔鴻竣"
+      ]
     },
     {
       "language": "en",
       "title": "Publications and Preprints",
-      "description": "Publications · Research record · A complete list of current papers and preprints.",
+      "description": "A complete list of current papers and preprints.",
       "url": "/publications.html",
-      "kind": "page"
+      "kind": "page",
+      "search_text": "Publications · Research record · A complete list of current papers and preprints."
     },
     {
       "language": "en",
       "title": "Teaching Experience",
-      "description": "Teaching · Teaching record · Teaching and course-assistant experience.",
+      "description": "Teaching and course-assistant experience.",
       "url": "/teaching.html",
-      "kind": "page"
+      "kind": "page",
+      "search_text": "Teaching · Teaching record · Teaching and course-assistant experience."
     },
     {
       "language": "en",
@@ -453,15 +455,9 @@
       "language": "en",
       "title": "Get in touch",
       "description": "Contact",
-      "url": "/index.html#contact",
-      "kind": "section"
-    },
-    {
-      "language": "en",
-      "title": "Get in touch",
-      "description": "Contact",
       "url": "/contact.html#contact-details",
-      "kind": "section"
+      "kind": "section",
+      "search_text": "Contact"
     },
     {
       "language": "en",
@@ -1012,51 +1008,53 @@
     {
       "language": "zh",
       "title": "學術活動",
-      "description": "學術活動 · 學術紀錄 · 學術訪問、學術報告、會議與工作坊",
+      "description": "學術訪問、學術報告、會議與工作坊",
       "url": "/zh/activities.html",
-      "kind": "page"
+      "kind": "page",
+      "search_text": "學術活動 · 學術紀錄 · 學術訪問、學術報告、會議與工作坊"
     },
     {
       "language": "zh",
       "title": "履歷",
-      "description": "履歷 · 學術資料 · 學歷、研究領域與獎項",
+      "description": "學歷、研究領域與獎項",
       "url": "/zh/cv.html",
-      "kind": "page"
-    },
-    {
-      "language": "zh",
-      "title": "崔鴻竣 Hung-Chun Tsui",
-      "description": "首頁",
-      "url": "/zh/index.html",
-      "kind": "page"
+      "kind": "page",
+      "search_text": "履歷 · 學術資料 · 學歷、研究領域與獎項"
     },
     {
       "language": "zh",
       "title": "教學經歷",
-      "description": "教學 · 教學紀錄 · 教學與課程助教經歷",
+      "description": "教學與課程助教經歷",
       "url": "/zh/teaching.html",
-      "kind": "page"
+      "kind": "page",
+      "search_text": "教學 · 教學紀錄 · 教學與課程助教經歷"
     },
     {
       "language": "zh",
       "title": "聯絡",
-      "description": "聯絡",
+      "description": "",
       "url": "/zh/contact.html",
-      "kind": "page"
+      "kind": "page",
+      "search_text": "聯絡"
     },
     {
       "language": "zh",
       "title": "論文與預印本",
-      "description": "論文 · 研究紀錄 · 論文與預印本的完整列表",
+      "description": "論文與預印本的完整列表",
       "url": "/zh/publications.html",
-      "kind": "page"
+      "kind": "page",
+      "search_text": "論文 · 研究紀錄 · 論文與預印本的完整列表"
     },
     {
       "language": "zh",
       "title": "首頁",
-      "description": "首頁",
+      "description": "",
       "url": "/zh/index.html",
-      "kind": "page"
+      "kind": "page",
+      "search_text": "首頁",
+      "aliases": [
+        "崔鴻竣 Hung-Chun Tsui"
+      ]
     },
     {
       "language": "zh",
@@ -1200,17 +1198,14 @@
     },
     {
       "language": "zh",
-      "title": "聯絡",
-      "description": "聯絡資訊",
-      "url": "/zh/index.html#contact",
-      "kind": "section"
-    },
-    {
-      "language": "zh",
       "title": "聯絡方式",
       "description": "聯絡",
       "url": "/zh/contact.html#contact-details",
-      "kind": "section"
+      "kind": "section",
+      "aliases": [
+        "聯絡"
+      ],
+      "search_text": "聯絡資訊"
     },
     {
       "language": "zh",

@@ -31,6 +31,7 @@ PAGE_FILES = [ROOT / p for p in ("index.html", "cv.html", "publications.html", "
 PEOPLE = load_people()
 SITE_ICON_VERSION = "20261220-bw"
 INNER_STYLE_VERSION = "20261220-course-status"
+SITE_SCRIPT_VERSION = "20261227-search"
 INDEXABLE_PAGE_IDS = {"home", "cv", "publications", "activities", "teaching", "contact"}
 
 
@@ -1509,6 +1510,7 @@ def apply_static_asset_paths(text: str, lang: str, page_path: str = "") -> str:
     }
     for pattern, replacement in patterns.items():
         text = re.sub(pattern, replacement, text)
+    text = re.sub(r'(assets/script\.js)(?:\?[^"\']*)?', lambda match: f"{match[1]}?v={SITE_SCRIPT_VERSION}", text)
     # Replace the icon set as a unit on every rebuild, including legacy HTML.
     text = re.sub(r'<link\b[^>]*\brel=["\'](?:shortcut )?icon["\'][^>]*>', '', text, flags=re.I)
     text = re.sub(r'<link\b[^>]*\brel=["\']apple-touch-icon["\'][^>]*>', '', text, flags=re.I)
@@ -1544,7 +1546,7 @@ def render_404_page(data: dict[str, Any], today: date) -> str:
     secondary = {lang: _absolute_url(base, error["secondary_url"][lang]) for lang in ("en", "zh")}
     css_url = _absolute_url(base, "assets/style.css")
     compact_url = _absolute_url(base, "assets/compact.css?v=20261116-contact-hc")
-    script_url = _absolute_url(base, "assets/script.js") + "?v=20261220"
+    script_url = _absolute_url(base, "assets/script.js") + f"?v={SITE_SCRIPT_VERSION}"
     favicon_url = _absolute_url(base, f"assets/images/favicon.ico?v={SITE_ICON_VERSION}")
     touch_url = _absolute_url(base, f"assets/images/carlitz-period-180.png?v={SITE_ICON_VERSION}")
     language_payload = json.dumps({"home": home, "redirect": error["auto_redirect"]}, ensure_ascii=False, separators=(",", ":"))
