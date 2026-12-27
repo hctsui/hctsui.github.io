@@ -157,6 +157,7 @@ def default_general() -> dict[str, Any]:
             "alt": {"en": "Landscape photograph", "zh": "風景照片"},
             "caption": {"en": "Shikanoshima, Fukuoka · September 2025", "zh": "日本福岡志賀島，2025 年 9 月"},
             "object_position": "center center",
+            "gallery": [],
         },
         "navigation": {
             "search_enabled": True,
@@ -165,6 +166,24 @@ def default_general() -> dict[str, Any]:
             "show_contact_shortcut": True,
         },
     }
+
+
+def normalize_cover_gallery(value: Any) -> list[dict[str, Any]]:
+    rows = []
+    for source in value if isinstance(value, list) else []:
+        if not isinstance(source, dict):
+            continue
+        position = _text(source.get("object_position"), 40)
+        if position not in {"center center", "center top", "center bottom", "left center", "right center"}:
+            position = "center center"
+        rows.append({
+            "image": _image_path(source.get("image")),
+            "fallback": _image_path(source.get("fallback")),
+            "alt": _pair(source.get("alt"), {"en": "Landscape photograph", "zh": "風景照片"}, 160),
+            "caption": _pair(source.get("caption"), {"en": "", "zh": ""}, 240),
+            "object_position": position,
+        })
+    return rows
 
 
 def normalize_general(value: Any) -> dict[str, Any]:
@@ -190,6 +209,7 @@ def normalize_general(value: Any) -> dict[str, Any]:
             "alt": _pair(cover.get("alt"), defaults["cover"]["alt"], 160),
             "caption": _pair(cover.get("caption"), defaults["cover"]["caption"], 240),
             "object_position": position,
+            "gallery": normalize_cover_gallery(cover.get("gallery")),
         },
         "navigation": {
             "search_enabled": bool(navigation.get("search_enabled", defaults["navigation"]["search_enabled"])),
@@ -504,6 +524,20 @@ def validate_site_settings(value: Any, data: dict[str, Any] | None = None) -> No
         path = general["cover"][field]
         if path and not path.startswith("assets/images/") and not path.startswith(("http://", "https://")):
             raise ValueError(f"Cover {field} must use assets/images/ or a complete web URL.")
+    gallery = general["cover"]["gallery"]
+    if len(gallery) > 30:
+        raise ValueError("Cover gallery supports at most 30 additional photos.")
+    seen_images = {general["cover"]["image"]}
+    for row in gallery:
+        if not row["image"] or row["image"] in seen_images:
+            raise ValueError("Each cover gallery image must be nonempty and unique.")
+        seen_images.add(row["image"])
+        for field in ("image", "fallback"):
+            path = row[field]
+            if path and not path.startswith(("assets/images/", "http://", "https://")):
+                raise ValueError(f"Cover gallery {field} must use assets/images/ or a complete web URL.")
+        if not all(row["caption"].get(lang) for lang in ("en", "zh")):
+            raise ValueError("Each cover gallery photo needs English and Chinese captions.")
     if not general["identity"]["brand"]["en"] and not general["identity"]["brand"]["zh"]:
         raise ValueError("Navigation brand needs English or Chinese text.")
     seo = normalized["seo"]

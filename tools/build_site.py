@@ -31,7 +31,7 @@ PAGE_FILES = [ROOT / p for p in ("index.html", "cv.html", "publications.html", "
 PEOPLE = load_people()
 SITE_ICON_VERSION = "20261220-bw"
 INNER_STYLE_VERSION = "20261220-course-status"
-SITE_SCRIPT_VERSION = "20261227-search"
+SITE_SCRIPT_VERSION = "20261227-cover"
 INDEXABLE_PAGE_IDS = {"home", "cv", "publications", "activities", "teaching", "contact"}
 
 
@@ -1167,8 +1167,19 @@ def render_home_cover(data: dict[str, Any], lang: str) -> str:
         if candidates:
             srcset = f' srcset="{esc(", ".join(candidates))}" sizes="(max-width: 800px) 100vw, 45vw"'
     candidates = "|".join(dict.fromkeys([image_url, fallback_url]))
+    gallery_choices = []
+    for photo in cover.get("gallery", []):
+        if not photo.get("image"):
+            continue
+        gallery_choices.append({
+            "src": rel(photo["image"]),
+            "fallback": rel(photo["fallback"]) if photo.get("fallback") else "",
+            "alt": photo["alt"][lang], "caption": photo["caption"][lang],
+            "position": photo["object_position"],
+        })
+    gallery_attr = f' data-cover-gallery="{esc(json.dumps(gallery_choices, ensure_ascii=False, separators=(",", ":")))}"' if gallery_choices else ""
     return (
-        '<div class="home-visual"><div class="home-visual-panel"><figure class="home-portrait">'
+        f'<div class="home-visual"><div class="home-visual-panel"><figure class="home-portrait"{gallery_attr}>'
         f'<img alt="{esc(cover["alt"][lang])}" data-photo-candidates="{esc(candidates)}" decoding="async" '
         f'fetchpriority="high" src="{esc(image_url)}"{srcset} style="object-position:{esc(cover["object_position"])}">'
         f'<figcaption>{esc(cover["caption"][lang])}</figcaption></figure></div></div>'

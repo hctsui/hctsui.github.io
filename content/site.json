@@ -1127,7 +1127,8 @@
           "en": "Shikanoshima, Fukuoka · September 2025",
           "zh": "日本福岡志賀島，2025 年 9 月"
         },
-        "object_position": "center center"
+        "object_position": "center center",
+        "gallery": []
       },
       "navigation": {
         "search_enabled": true,

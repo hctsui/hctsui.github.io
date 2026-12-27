@@ -260,17 +260,55 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-/* Try the original JPEG if a generated WebP image cannot be loaded. */
+/* Select one managed cover photo for this page load. Each choice owns
+   its caption, alternate text, crop position, and fallback. */
 document.querySelectorAll("img[data-photo-candidates]").forEach((image) => {
-  const candidates = image.dataset.photoCandidates.split("|").filter(Boolean);
-  let index = Math.max(candidates.indexOf(image.getAttribute("src")), 0);
+  const figure = image.closest("figure.home-portrait");
+  const caption = figure?.querySelector("figcaption");
+  const primary = {
+    src: image.getAttribute("src"),
+    candidates: image.dataset.photoCandidates.split("|").filter(Boolean),
+    srcset: image.getAttribute("srcset"),
+    sizes: image.getAttribute("sizes"),
+    alt: image.getAttribute("alt") || "",
+    caption: caption?.textContent || "",
+    position: image.style.objectPosition,
+  };
+  let options = [];
+  try {
+    const raw = JSON.parse(figure?.dataset.coverGallery || "[]");
+    if (Array.isArray(raw)) options = raw.filter((entry) => entry && typeof entry.src === "string" && entry.src);
+  } catch { /* keep the original static cover */ }
+  const choice = Math.floor(Math.random() * (options.length + 1));
+  let current = primary;
+  let index = Math.max(primary.candidates.indexOf(primary.src), 0);
+  function apply(entry) {
+    current = entry;
+    index = 0;
+    image.removeAttribute("srcset");
+    image.removeAttribute("sizes");
+    image.alt = entry.alt || "";
+    image.style.objectPosition = entry.position || "center center";
+    if (caption) caption.textContent = entry.caption || "";
+    image.dataset.photoCandidates = entry.candidates.join("|");
+    if (entry.srcset) image.setAttribute("srcset", entry.srcset);
+    if (entry.sizes) image.setAttribute("sizes", entry.sizes);
+    image.src = entry.src;
+  }
   image.addEventListener("error", () => {
-    index += 1;
-    if (index < candidates.length) {
+    const next = ++index;
+    if (next < current.candidates.length) {
       image.removeAttribute("srcset");
-      image.src = candidates[index];
+      image.src = current.candidates[next];
+    } else if (current !== primary) {
+      // The primary caption is restored only when the primary photo is restored.
+      apply(primary);
     }
   });
+  if (choice > 0) {
+    const row = options[choice - 1];
+    apply({ ...row, candidates: [...new Set([row.src, row.fallback].filter(Boolean))] });
+  }
 });
 
 /* Publication citation panels, format tabs, and clipboard copy. */
