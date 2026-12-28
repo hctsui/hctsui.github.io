@@ -1193,6 +1193,252 @@
       "index_before": 4,
       "index_after": 4,
       "undo_of": null
+    },
+    {
+      "history_id": "issue-196-op-1",
+      "batch_issue": 196,
+      "applied_at": "2026-12-28T07:33:06.430028Z",
+      "expires_at": "2027-01-04T07:33:06.430028Z",
+      "reverted_by": null,
+      "request_digest": "4fcd852826df83c06cfe0202144cecdc79d60b0ec380f74021aa30d1de333555",
+      "request_action": "update",
+      "action": "update",
+      "type": "publication",
+      "entry_id": "publication-2612009",
+      "label": {
+        "en": "On Periods of Tensor Powers of Rank One Drinfeld Modules",
+        "zh": "秩一 Drinfeld 模張量冪的週期"
+      },
+      "before": {
+        "id": "publication-2612009",
+        "type": "publication",
+        "date": "2026-12-25",
+        "year": 2026,
+        "title": {
+          "en": "On Periods of Tensor Powers of Rank One Drinfeld Modules",
+          "zh": "秩一 Drinfeld 模張量冪的週期"
+        },
+        "authors": {
+          "en": "Oğuz Gezmiş, Fei-Jun Huang, and Hung-Chun Tsui",
+          "zh": "Oğuz Gezmiş, 黃斐浚, 崔鴻竣"
+        },
+        "publication_state": "preprint",
+        "publication_note": {
+          "en": "In preparation",
+          "zh": "撰寫中"
+        },
+        "show_arxiv_in_status": false,
+        "arxiv": "",
+        "arxiv_url": "",
+        "pdf_url": "",
+        "journal": {
+          "journaltitle": "",
+          "shortjournal": "",
+          "date": "",
+          "volume": "",
+          "number": "",
+          "pages": "",
+          "eid": "",
+          "publisher": "",
+          "doi": "",
+          "url": ""
+        },
+        "doi_url": "",
+        "journal_url": "",
+        "code_url": "",
+        "bibtex": "",
+        "bibitem": "",
+        "classification_mode": "auto",
+        "group_id": "preprints",
+        "category_id": "publication-preprints",
+        "group_label": {
+          "en": "",
+          "zh": ""
+        },
+        "links": [],
+        "venue": {
+          "en": "In preparation.",
+          "zh": "撰寫中。"
+        },
+        "title_html": {
+          "en": "On Periods of Tensor Powers of Rank One Drinfeld Modules",
+          "zh": "秩一 Drinfeld 模張量冪的週期"
+        },
+        "authors_html": {
+          "en": "Oğuz Gezmiş, Fei-Jun Huang, and Hung-Chun Tsui",
+          "zh": "Oğuz Gezmiş, 黃斐浚, 崔鴻竣"
+        },
+        "venue_html": {
+          "en": "In preparation.",
+          "zh": "撰寫中。"
+        },
+        "order": 8,
+        "display_placements": []
+      },
+      "after": {
+        "id": "publication-2612009",
+        "type": "publication",
+        "date": "2026-12-28",
+        "year": 2026,
+        "title": {
+          "en": "On Periods of Tensor Powers of Rank One Drinfeld Modules",
+          "zh": "秩一 Drinfeld 模張量冪的週期"
+        },
+        "authors": {
+          "en": "Oğuz Gezmiş, Fei-Jun Huang, and Hung-Chun Tsui",
+          "zh": "Oğuz Gezmiş, 黃斐浚, 崔鴻竣"
+        },
+        "publication_state": "preprint",
+        "publication_note": {
+          "en": "",
+          "zh": ""
+        },
+        "show_arxiv_in_status": true,
+        "arxiv": "",
+        "arxiv_url": "",
+        "pdf_url": "https://files.hctsui.org/papers/2026-on-periods-of-tensor-powers-of-rank-one-drinfeld-modules.pdf",
+        "journal": {
+          "journaltitle": "",
+          "shortjournal": "",
+          "date": "",
+          "volume": "",
+          "number": "",
+          "pages": "",
+          "eid": "",
+          "publisher": "",
+          "doi": "",
+          "url": ""
+        },
+        "doi_url": "",
+        "journal_url": "",
+        "code_url": "",
+        "bibtex": "",
+        "bibitem": "",
+        "classification_mode": "auto",
+        "group_id": "preprints",
+        "category_id": "publication-preprints",
+        "group_label": {
+          "en": "",
+          "zh": ""
+        },
+        "links": [
+          {
+            "label": {
+              "en": "PDF",
+              "zh": "PDF"
+            },
+            "url": "https://files.hctsui.org/papers/2026-on-periods-of-tensor-powers-of-rank-one-drinfeld-modules.pdf"
+          }
+        ],
+        "venue": {
+          "en": "",
+          "zh": ""
+        },
+        "title_html": {
+          "en": "On Periods of Tensor Powers of Rank One Drinfeld Modules",
+          "zh": "秩一 Drinfeld 模張量冪的週期"
+        },
+        "authors_html": {
+          "en": "Oğuz Gezmiş, Fei-Jun Huang, and Hung-Chun Tsui",
+          "zh": "Oğuz Gezmiş, 黃斐浚, 崔鴻竣"
+        },
+        "venue_html": {
+          "en": "",
+          "zh": ""
+        },
+        "order": 8,
+        "display_placements": []
+      },
+      "index_before": 8,
+      "index_after": 8,
+      "undo_of": null
+    },
+    {
+      "history_id": "issue-196-op-2",
+      "batch_issue": 196,
+      "applied_at": "2026-12-28T07:33:06.430028Z",
+      "expires_at": "2027-01-04T07:33:06.430028Z",
+      "reverted_by": null,
+      "request_digest": "a00f513fd5bec7ebf5ae1d067d6c72325e85f872471846ce36392bb323510ff4",
+      "request_action": "reorder",
+      "action": "reorder",
+      "type": "publication",
+      "entry_id": "order:publication",
+      "label": {
+        "en": "publication order",
+        "zh": "排序"
+      },
+      "before": {
+        "kind": "publication",
+        "groups": [
+          {
+            "id": "journal-articles",
+            "label": {
+              "en": "Journal Articles",
+              "zh": "期刊論文"
+            },
+            "preset": true,
+            "entries": [
+              "publication-2604004"
+            ]
+          },
+          {
+            "id": "preprints",
+            "label": {
+              "en": "Preprints",
+              "zh": "預印本"
+            },
+            "preset": true,
+            "entries": [
+              "publication-2610008",
+              "publication-2609007",
+              "publication-2609006",
+              "publication-2609005",
+              "publication-2603003",
+              "publication-2504002",
+              "publication-2504001",
+              "publication-2612009"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "kind": "publication",
+        "groups": [
+          {
+            "id": "journal-articles",
+            "label": {
+              "en": "Journal Articles",
+              "zh": "期刊論文"
+            },
+            "preset": true,
+            "entries": [
+              "publication-2604004"
+            ]
+          },
+          {
+            "id": "preprints",
+            "label": {
+              "en": "Preprints",
+              "zh": "預印本"
+            },
+            "preset": true,
+            "entries": [
+              "publication-2612009",
+              "publication-2610008",
+              "publication-2609007",
+              "publication-2609006",
+              "publication-2609005",
+              "publication-2603003",
+              "publication-2504002",
+              "publication-2504001"
+            ]
+          }
+        ]
+      },
+      "index_before": null,
+      "index_after": null,
+      "undo_of": null
     }
   ]
 }
