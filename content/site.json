@@ -3639,8 +3639,8 @@
         "zh": ""
       },
       "show_arxiv_in_status": true,
-      "arxiv": "",
-      "arxiv_url": "",
+      "arxiv": "2612.44140",
+      "arxiv_url": "https://arxiv.org/abs/2612.44140",
       "pdf_url": "https://files.hctsui.org/papers/2026-on-periods-of-tensor-powers-of-rank-one-drinfeld-modules.pdf",
       "journal": {
         "journaltitle": "",
@@ -3669,6 +3669,13 @@
       "links": [
         {
           "label": {
+            "en": "arXiv",
+            "zh": "arXiv"
+          },
+          "url": "https://arxiv.org/abs/2612.44140"
+        },
+        {
+          "label": {
             "en": "PDF",
             "zh": "PDF"
           },
@@ -3676,8 +3683,8 @@
         }
       ],
       "venue": {
-        "en": "",
-        "zh": ""
+        "en": "arXiv: 2612.44140.",
+        "zh": "arXiv：2612.44140。"
       },
       "title_html": {
         "en": "On Periods of Tensor Powers of Rank One Drinfeld Modules",
@@ -3688,11 +3695,12 @@
         "zh": "Oğuz Gezmiş, 黃斐浚, 崔鴻竣"
       },
       "venue_html": {
-        "en": "",
-        "zh": ""
+        "en": "arXiv: 2612.44140.",
+        "zh": "arXiv：2612.44140。"
       },
       "order": 0,
-      "display_placements": []
+      "display_placements": [],
+      "primary_category": "math.NT"
     }
   ],
   "teaching": [

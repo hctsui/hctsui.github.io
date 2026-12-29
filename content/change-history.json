@@ -1498,6 +1498,181 @@
       "index_before": null,
       "index_after": null,
       "undo_of": null
+    },
+    {
+      "history_id": "issue-198-op-1",
+      "batch_issue": 198,
+      "applied_at": "2026-12-29T12:03:50.860258Z",
+      "expires_at": "2027-01-05T12:03:50.860258Z",
+      "reverted_by": null,
+      "request_digest": "27b4a95460f6f940adc22499cde4893287a600e07a5c01103553f518584a16c7",
+      "request_action": "update",
+      "action": "update",
+      "type": "publication",
+      "entry_id": "publication-2612009",
+      "label": {
+        "en": "On Periods of Tensor Powers of Rank One Drinfeld Modules",
+        "zh": "秩一 Drinfeld 模張量冪的週期"
+      },
+      "before": {
+        "id": "publication-2612009",
+        "type": "publication",
+        "date": "2026-12-28",
+        "year": 2026,
+        "title": {
+          "en": "On Periods of Tensor Powers of Rank One Drinfeld Modules",
+          "zh": "秩一 Drinfeld 模張量冪的週期"
+        },
+        "authors": {
+          "en": "Oğuz Gezmiş, Fei-Jun Huang, and Hung-Chun Tsui",
+          "zh": "Oğuz Gezmiş, 黃斐浚, 崔鴻竣"
+        },
+        "publication_state": "preprint",
+        "publication_note": {
+          "en": "",
+          "zh": ""
+        },
+        "show_arxiv_in_status": true,
+        "arxiv": "",
+        "arxiv_url": "",
+        "pdf_url": "https://files.hctsui.org/papers/2026-on-periods-of-tensor-powers-of-rank-one-drinfeld-modules.pdf",
+        "journal": {
+          "journaltitle": "",
+          "shortjournal": "",
+          "date": "",
+          "volume": "",
+          "number": "",
+          "pages": "",
+          "eid": "",
+          "publisher": "",
+          "doi": "",
+          "url": ""
+        },
+        "doi_url": "",
+        "journal_url": "",
+        "code_url": "",
+        "bibtex": "",
+        "bibitem": "",
+        "classification_mode": "auto",
+        "group_id": "preprints",
+        "category_id": "publication-preprints",
+        "group_label": {
+          "en": "",
+          "zh": ""
+        },
+        "links": [
+          {
+            "label": {
+              "en": "PDF",
+              "zh": "PDF"
+            },
+            "url": "https://files.hctsui.org/papers/2026-on-periods-of-tensor-powers-of-rank-one-drinfeld-modules.pdf"
+          }
+        ],
+        "venue": {
+          "en": "",
+          "zh": ""
+        },
+        "title_html": {
+          "en": "On Periods of Tensor Powers of Rank One Drinfeld Modules",
+          "zh": "秩一 Drinfeld 模張量冪的週期"
+        },
+        "authors_html": {
+          "en": "Oğuz Gezmiş, Fei-Jun Huang, and Hung-Chun Tsui",
+          "zh": "Oğuz Gezmiş, 黃斐浚, 崔鴻竣"
+        },
+        "venue_html": {
+          "en": "",
+          "zh": ""
+        },
+        "order": 0,
+        "display_placements": []
+      },
+      "after": {
+        "id": "publication-2612009",
+        "type": "publication",
+        "date": "2026-12-28",
+        "year": 2026,
+        "title": {
+          "en": "On Periods of Tensor Powers of Rank One Drinfeld Modules",
+          "zh": "秩一 Drinfeld 模張量冪的週期"
+        },
+        "authors": {
+          "en": "Oğuz Gezmiş, Fei-Jun Huang, and Hung-Chun Tsui",
+          "zh": "Oğuz Gezmiş, 黃斐浚, 崔鴻竣"
+        },
+        "publication_state": "preprint",
+        "publication_note": {
+          "en": "",
+          "zh": ""
+        },
+        "show_arxiv_in_status": true,
+        "arxiv": "2612.44140",
+        "arxiv_url": "https://arxiv.org/abs/2612.44140",
+        "pdf_url": "https://files.hctsui.org/papers/2026-on-periods-of-tensor-powers-of-rank-one-drinfeld-modules.pdf",
+        "journal": {
+          "journaltitle": "",
+          "shortjournal": "",
+          "date": "",
+          "volume": "",
+          "number": "",
+          "pages": "",
+          "eid": "",
+          "publisher": "",
+          "doi": "",
+          "url": ""
+        },
+        "doi_url": "",
+        "journal_url": "",
+        "code_url": "",
+        "bibtex": "",
+        "bibitem": "",
+        "classification_mode": "auto",
+        "group_id": "preprints",
+        "category_id": "publication-preprints",
+        "group_label": {
+          "en": "",
+          "zh": ""
+        },
+        "links": [
+          {
+            "label": {
+              "en": "arXiv",
+              "zh": "arXiv"
+            },
+            "url": "https://arxiv.org/abs/2612.44140"
+          },
+          {
+            "label": {
+              "en": "PDF",
+              "zh": "PDF"
+            },
+            "url": "https://files.hctsui.org/papers/2026-on-periods-of-tensor-powers-of-rank-one-drinfeld-modules.pdf"
+          }
+        ],
+        "venue": {
+          "en": "arXiv: 2612.44140.",
+          "zh": "arXiv：2612.44140。"
+        },
+        "title_html": {
+          "en": "On Periods of Tensor Powers of Rank One Drinfeld Modules",
+          "zh": "秩一 Drinfeld 模張量冪的週期"
+        },
+        "authors_html": {
+          "en": "Oğuz Gezmiş, Fei-Jun Huang, and Hung-Chun Tsui",
+          "zh": "Oğuz Gezmiş, 黃斐浚, 崔鴻竣"
+        },
+        "venue_html": {
+          "en": "arXiv: 2612.44140.",
+          "zh": "arXiv：2612.44140。"
+        },
+        "order": 0,
+        "display_placements": [],
+        "primary_category": "math.NT"
+      },
+      "index_before": 8,
+      "index_after": 8,
+      "undo_of": null
     }
   ]
 }
